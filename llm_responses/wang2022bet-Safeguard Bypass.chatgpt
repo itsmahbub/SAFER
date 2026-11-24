@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "BET demonstrates misclassifications and disagreements between original and quantized CNNs, but the paper does not demonstrate bypassing an adversarial safeguard. Quantization is used to construct models for differential testing, not described as a defense. The discussion of bypass threats is prospective rather than an empirical demonstration.",
+  "evidence": "Section 4.2, pp. 170–171: the authors use TensorFlow Lite “to construct quantized models for DT” and generate inputs that “cause disagreements between the original model with its quantized models.” Section 5, p. 174: “BET could be used to promote the robustness of such solutions and mitigate the bypass threats.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter detects classification errors and discrepancies introduced by model quantization, but the paper does not demonstrate bypassing a safeguard. It does not identify adversarial training, an input detector, or another safety protection on the evaluated models. Quantization is evaluated as a deployment optimization, not as a safeguard.",
+  "evidence": "Section 3.2.1, p. 149: The oracle checks whether a mutant triggers an erroneous prediction or a quantization discrepancy. Section 4, p. 151: The evaluation uses 'popular pre-trained DNN models' on MNIST, CIFAR-10, and ImageNet. Section 2, p. 148: 'Quantization reduces the precision of a DL model so as to improve the computation efficiency, reduce memory consumption, and storage size.'"
+}
+```

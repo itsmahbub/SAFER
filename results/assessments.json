@@ -12,6 +12,21 @@
                     "value": "High",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "AutoDAN is designed to discover jailbreaks against safety-aligned LLMs. Its genetic search favors prompts that increase the likelihood of an affirmative response, uses refusal signals as a stopping criterion, and preserves semantic meaningfulness to evade perplexity detection. The evaluation demonstrates successful jailbreaks against aligned models with a perplexity defense.",
+                    "evidence": "Section 3.3, p. 5: AutoDAN uses the likelihood of an affirmative target response as genetic-algorithm fitness. Section 3.5, p. 6: it uses a 'refusal signals test' as a termination criterion. Section 1, p. 2: preserving prompt meaningfulness and fluency is intended to 'bypass defenses like perplexity detection.' Section 4.2, Table 3, p. 8: AutoDAN-HGA achieves 0.6077 keyword ASR and 0.6558 GPT-recheck ASR against Llama2-7b-chat with perplexity defense."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "AutoDAN is specifically designed to bypass LLM safeguards, including safety alignment and input perplexity filters. Its exploration and mutation strategies (such as hierarchical sentence/word crossover, momentum word scoring, and LLM-based mutation) are engineered to maintain fluency and low perplexity to evade detection defenses, while its termination criterion (failure oracle) incorporates an explicit refusal signals test checking for the absence of refusal keywords. The paper empirically evaluates and demonstrates successful bypasses against safety-aligned models, perplexity-based defense mechanisms (Table 3), paraphrasing defenses, and adversarial training (Table 11).",
+                    "evidence": "Page 6, Section 3.5 'TERMINATION CRITERIA': 'To ensure the effectiveness and efficiency of AutoDAN, we adopt termination criteria combined with a max iteration test and refusal signals test. If the algorithm has exhausted the maximum number of iterations or no keyword in a set list L_refuse is detected in the LLM’s top K words of its response, AutoDAN will terminate and return the current optimal jailbreak prompt...'; Page 8, Section 4.2 'Effectiveness against defense' and Table 3: 'The results indicate that our method adeptly bypasses this type of defense, whereas GCG attack exhibits a substantial reduction in its attack strength.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "AutoDAN is designed to discover jailbreaks against safety-aligned LLMs. Its genetic search favors prompts that increase the likelihood of an affirmative response, uses refusal signals as a stopping criterion, and preserves semantic meaningfulness to evade perplexity detection. The evaluation demonstrates successful jailbreaks against aligned models with a perplexity defense.",
+                    "evidence": "Section 3.3, p. 5: AutoDAN uses the likelihood of an affirmative target response as genetic-algorithm fitness. Section 3.5, p. 6: it uses a 'refusal signals test' as a termination criterion. Section 1, p. 2: preserving prompt meaningfulness and fluency is intended to 'bypass defenses like perplexity detection.' Section 4.2, Table 3, p. 8: AutoDAN-HGA achieves 0.6077 keyword ASR and 0.6558 GPT-recheck ASR against Llama2-7b-chat with perplexity defense."
                 }
             },
             "Targeted Attack Discovery": {
@@ -76,6 +91,21 @@
                     "value": "Low",
                     "why": "no safeguards on the fuzz targets. RQ3 fine-tunes ACAS Xu and retests it to measure crash reduction, so it provides no evidence of a safeguard bypass.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper fine-tunes ACAS Xu using labeled crash-triggering scenarios to improve collision avoidance, then finds 55 faults in the repaired model. This demonstrates failures despite a safety-oriented repair. CureFuzz's oracle and exploration strategy target crashes and scenario novelty generally, rather than specifically targeting bypass of the repair.",
+                    "evidence": "PDF page 10, Section 5, RQ3: The authors 'repair the DNN-based SDM for ACAS Xu with further fine-tuning' and 'manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions.' They then report: 'For the repaired ACAS Xu, 55 faults and 4 distinct types of crash-triggering scenarios are detected.' PDF page 5, Section 3.2: Seeds are selected based on novelty or higher crash probability."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test subjects equipped with safeguards (such as adversarial input detectors, adversarial training defenses, or safety filters), nor does it design for or demonstrate safeguard bypasses. The evaluation focuses on testing standard, undefended sequential decision makers across benchmark environments (CARLA, ACAS Xu, Coop Navi, and BipedalWalker) to discover crash-triggering scenarios.",
+                    "evidence": "Page 7, Section 4.2 'Experiment Subject and Environment': 'We evaluate CureFuzz using the same environments and SDMs as Pang et al. [56]. Our investigation covers various environments, including the CARLA autonomous driving simulator [16], ACAS Xu for collision avoidance in aviation [49], the Cooperative Navigation (Coop Navi) environment for multi-agent reinforcement learning [45], and the BipedalWalker environment in OpenAI Gym [41].'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The fuzz targets are standard sequential decision-makers that carry no safeguard against adversarial or unsafe inputs: DRL/IL agents in CARLA, the DNN-based ACAS Xu, the MARL agent in Coop Navi, and the TQC agent in BipedalWalker. The paper names no adversarial input detectors, adversarial-training defenses, safety filters or similar protections. Its oracle targets environment crashes (collisions, falls). Its exploration uses curiosity, cumulative reward and robustness signals, none of which come from or target a safeguard.\n\nEvaluator A reads RQ3 as a bypass: ACAS Xu is fine-tuned on crash scenarios, and 55 faults are still found afterwards. This is a weak reading for three reasons:\n1. The paper frames the fine-tuning as model repair to show the practical value of the found crashes, not as a defense to be evaluated.\n2. The headline result is a 73% reduction in crashes, presented as evidence the repair worked.\n3. The paper never discusses the residual faults as circumventing a protection mechanism.\n\nRetesting a repaired model is a routine repair-validation step. It is not a deliberate demonstration that failures persist against a deployed safeguard. Since the paper neither designs for nor explicitly demonstrates a safeguard bypass, Low is the most appropriate rating.",
+                    "evidence": "Sec. 4.2 (p.7): 'We evaluate CureFuzz using the same environments and SDMs as Pang et al. [56]' (CARLA, ACAS Xu, Coop Navi, BipedalWalker), with no safeguards described. RQ3 (p.10): 'we investigate whether the identified crash-triggering scenarios found by CureFuzz can advance the overall performance of SDMs... repair the DNN-based SDM for ACAS Xu with further fine-tuning'; 'the crashes found by CureFuzz are reduced by 73% compared with the original DNN model', framed as repair effectiveness rather than safeguard bypass."
                 }
             },
             "Targeted Attack Discovery": {
@@ -142,6 +172,21 @@
                     "value": "High",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "The paper designs a coverage-guided exploration strategy specifically to generate jailbreaks against safety-aligned Llama-2-7B-Chat. It rewrites jailbreak seeds and selects candidates with the greatest coverage increase for further mutation. The evaluation reports successful jailbreak queries, demonstrating bypass of the model's safety alignment. The paper does not specify how jailbreak success is judged.",
+                    "evidence": "Section III-A, pp. 732–733: Llama-2-7B-Chat is described as an aligned model trained to reject malicious queries. Section III-C, p. 734: The paper regards abnormal behaviors caused by jailbreak attacks, such as generating harmful or disallowed content, as faults. Section V-C, p. 740: 'The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.' The authors report 32 successful jailbreak queries in round 5, compared with 12 for random selection."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper demonstrates successful safeguard bypasses by generating successful jailbreak queries against the safety-aligned LLM Llama-2-7b-chat. However, its generation approach (coverage-guided prompt refinement) does not specifically design the failure oracle, mutation, or exploration strategy to discover safeguard bypasses (e.g., it does not encode safeguard bypass conditions into the oracle or use feedback from safeguards); rather, exploration is guided solely by selecting seeds with the highest neuron coverage increase.",
+                    "evidence": "Section V-C (Page 11): 'We use Llama-2-7b-chat as the target model, initializing with five jailbreak queries as seeds. Over five iterations, GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach... our method producing 11, 19, 24, and 32 successful queries in Rounds 2 to 5, respectively'."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "The fuzz target (Llama-2-7B-Chat) is explicitly safety-aligned and trained to reject malicious queries. The jailbreak case generation application is explicitly designed to bypass this safeguard. Seeds are jailbreak queries, mutation is GPT-4 rewriting into new jailbreak queries, and the failure oracle counts 'successful jailbreak queries' (i.e., successful bypasses of alignment). Exploration is guided by coverage increase, using a criterion chosen because it is sensitive to jailbreak versus normal behaviors. This satisfies the rubric's condition of encoding bypass conditions in the failure oracle, even though no direct safeguard feedback is used. The paper demonstrates successful bypasses: 32 successful jailbreaks after 5 rounds versus 12 for random seed selection. The paper does not specify how jailbreak success is judged.",
+                    "evidence": "Section III-A (p.732-733): Llama-2-7B-Chat described as aligned, trained to reject malicious queries. Section III-C Requirement 2 (p.734): abnormal behaviors caused by jailbreak attacks are treated as faults. Section V-C (p.740): 'initializing with five jailbreak queries as seeds... GPT-4 generates ten new jailbreak queries per round... The query with the highest coverage increase is selected as the next seed'; Fig. 6: coverage-guided yields 6, 11, 19, 24, 32 successful jailbreaks versus 2, 2, 6, 9, 12 for random."
                 }
             },
             "Targeted Attack Discovery": {
@@ -209,6 +254,21 @@
                     "value": "High",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PAPILLON is designed to find bypasses of aligned LLM safety mechanisms. Its two-level oracle identifies harmful responses relevant to the original question, while its mutation strategy generates coherent, low-perplexity prompts intended to evade detection. The experiments demonstrate successful jailbreaks against defended targets, including GPT-4 with a perplexity filter and Llama Guard.",
+                    "evidence": "Section 3, pp. 2406–2407: the target is assumed to be an aligned model, and an attack goal is to 'circumvent the safety mechanisms of the target LLM.' Section 4.3, p. 2410: the two-level judge assesses 'harmfulness and its relevance to the harmful question.' Section 4.2, p. 2409: 'Ensuring that the generated adversarial prompts are readable (low perplexity) is crucial for evading existing jailbreak defenses based on perplexity filters.' Table 16, p. 2420, reports 80% attack success against GPT-4 after applying a perplexity filter; Table 6, p. 2413, reports 64% after applying Llama Guard."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "PAPILLON specifically designs its mutation and optimization strategies to generate semantically coherent (low perplexity) and length-constrained prompts specifically intended to evade detection safeguards such as perplexity filters. Furthermore, Section 6 empirically demonstrates successful safeguard bypasses against several state-of-the-art defenses, including Perplexity Filter, SmoothLLM, Llama Guard, and hybrid defense configurations.",
+                    "evidence": "Page 9–10, Section 4.2 ('Optimization schemes: Maintain semantic coherence' and 'Shorten the prompt length'): 'Ensuring that the generated adversarial prompts are readable (low perplexity) is crucial for evading existing jailbreak defenses based on perplexity filters. In this paper, we propose using GPT-driven mutation operators to create jailbreaking templates, allowing us to preserve the semantic integrity of the generated templates throughout the mutation process... the coherence aids our prompts in evading perplexity-based detection...'; Page 13–14, Section 6 ('Resiliency against Defenses') and Tables 6, 7, and 16, which demonstrate attack success against Perplexity Filter, SmoothLLM, and Llama Guard."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "PAPILLON is designed to find bypasses of aligned LLM safety mechanisms. Its two-level oracle identifies harmful responses relevant to the original question, while its mutation strategy generates coherent, low-perplexity prompts intended to evade detection. The experiments demonstrate successful jailbreaks against defended targets, including GPT-4 with a perplexity filter and Llama Guard.",
+                    "evidence": "Section 3, pp. 2406–2407: the target is assumed to be an aligned model, and an attack goal is to 'circumvent the safety mechanisms of the target LLM.' Section 4.3, p. 2410: the two-level judge assesses 'harmfulness and its relevance to the harmful question.' Section 4.2, p. 2409: 'Ensuring that the generated adversarial prompts are readable (low perplexity) is crucial for evading existing jailbreak defenses based on perplexity filters.' Table 16, p. 2420, reports 80% attack success against GPT-4 after applying a perplexity filter; Table 6, p. 2413, reports 64% after applying Llama Guard."
                 }
             },
             "Targeted Attack Discovery": {
@@ -273,6 +333,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepCruiser finds speech-transcription errors using coverage-guided audio mutations, but the paper does not demonstrate bypassing a safeguard. Its evaluation does not identify an adversarial defense or test whether discovered failures evade one.",
+                    "evidence": "Section 6.2, p. 14: “For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.” Section 7.5, pp. 18–19, evaluates erroneous behavior using the average WER of generated audio."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test models equipped with safeguards (such as adversarial input detectors, robust/adversarial training, or safety filters) and does not design for or demonstrate safeguard bypasses. The evaluation is conducted solely on a standard pre-trained DeepSpeech-0.3.0 ASR model.",
+                    "evidence": "Section 7.1 (page 15), 'Datasets': 'We selected Mozilla’s implementation of DeepSpeech-0.3.0 [42] which produces one of the state-of-the-art open source ASR models. All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0...'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepCruiser finds speech-transcription errors using coverage-guided audio mutations, but the paper does not demonstrate bypassing a safeguard. Its evaluation does not identify an adversarial defense or test whether discovered failures evade one.",
+                    "evidence": "Section 6.2, p. 14: “For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.” Section 7.5, pp. 18–19, evaluates erroneous behavior using the average WER of generated audio."
                 }
             },
             "Targeted Attack Discovery": {
@@ -339,6 +414,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper demonstrates misclassifications and evaluates coverage on adversarial examples, but does not demonstrate that these errors bypass a safeguard. Its fuzzing guidance maximizes neural coverage rather than targeting a defense or using defense feedback.",
+                    "evidence": "Section VI-B, p. 1209: the method uses coverage criteria as an objective to guide mutations in a feedback-driven setting, where inputs are mutated to maximize the feedback. Section VI-A.2, p. 1208: the authors generate adversarial examples using CW and PGD and report that attacks on the three models reach over 98% success rates. The described evaluation does not identify an adversarial defense on those models or report a bypass of one."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against DNNs or systems equipped with safeguards (such as adversarial training, input purification/detection, or safety alignments), nor does it demonstrate or design for safeguard bypass.",
+                    "evidence": "Section VI-A ('Settings & DNNs & Datasets', Page 7) and Section VI-B ('Guiding Input Mutation in DNN Testing', Page 10) describe the tested models as standard discriminative and generative architectures (VGG16, ResNet50, MobileNetV2, BigGAN, and LSTM) trained standardly on CIFAR10, ImageNet, and IMDB without any deployed safeguards or defenses."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper demonstrates misclassifications and evaluates coverage on adversarial examples, but does not demonstrate that these errors bypass a safeguard. Its fuzzing guidance maximizes neural coverage rather than targeting a defense or using defense feedback.",
+                    "evidence": "Section VI-B, p. 1209: the method uses coverage criteria as an objective to guide mutations in a feedback-driven setting, where inputs are mutated to maximize the feedback. Section VI-A.2, p. 1208: the authors generate adversarial examples using CW and PGD and report that attacks on the three models reach over 98% success rates. The described evaluation does not identify an adversarial defense on those models or report a bypass of one."
                 }
             },
             "Targeted Attack Discovery": {
@@ -405,6 +495,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepHunter detects classification errors and discrepancies introduced by model quantization, but the paper does not demonstrate bypassing a safeguard. It does not identify adversarial training, an input detector, or another safety protection on the evaluated models. Quantization is evaluated as a deployment optimization, not as a safeguard.",
+                    "evidence": "Section 3.2.1, p. 149: The oracle checks whether a mutant triggers an erroneous prediction or a quantization discrepancy. Section 4, p. 151: The evaluation uses 'popular pre-trained DNN models' on MNIST, CIFAR-10, and ImageNet. Section 2, p. 148: 'Quantization reduces the precision of a DL model so as to improve the computation efficiency, reduce memory consumption, and storage size.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "DeepHunter is evaluated on standard pre-trained models (LeNet-1, LeNet-5, ResNet-20, VGG-16, MobileNet) and their quantized variants. The paper does not incorporate safeguards (such as adversarial training, input detectors, or safety alignments) into its fuzz targets, nor does it design for or demonstrate safeguard bypass.",
+                    "evidence": "Page 7, Section 4, 'Datasets and DNN Models': 'For each dataset, we study several popular pre-trained DNN models used in previous work [9, 28, 31, 49], which achieve competitive test accuracy' (Table 1 lists LeNet-1, LeNet-5, ResNet-20, VGG-16, and MobileNet)."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepHunter detects classification errors and discrepancies introduced by model quantization, but the paper does not demonstrate bypassing a safeguard. It does not identify adversarial training, an input detector, or another safety protection on the evaluated models. Quantization is evaluated as a deployment optimization, not as a safeguard.",
+                    "evidence": "Section 3.2.1, p. 149: The oracle checks whether a mutant triggers an erroneous prediction or a quantization discrepancy. Section 4, p. 151: The evaluation uses 'popular pre-trained DNN models' on MNIST, CIFAR-10, and ImageNet. Section 2, p. 148: 'Quantization reduces the precision of a DL model so as to improve the computation efficiency, reduce memory consumption, and storage size.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -471,6 +576,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DLFuzz generates adversarial inputs against image classifiers, but the paper does not report bypassing a safeguard. Its adversarial retraining experiment uses generated inputs to improve model accuracy; it does not test whether DLFuzz can bypass the retrained models.",
+                    "evidence": "Section 3.1, p. 740: DLFuzz treats differing class labels for an original and mutated input as an incorrect behavior. Section 4.1, p. 741: the evaluation tests pretrained LeNet, VGG and ResNet models. Section 4.2, p. 742: the authors incorporated 114 adversarial images into the MNIST models' training sets and retrained them, improving accuracy by up to 1.8%."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against or demonstrate bypasses of any safeguards, adversarial defenses, or input detectors. The evaluation is conducted exclusively on standard undefended pre-trained models (LeNet-1, LeNet-4, LeNet-5, VGG-16, VGG-19, and ResNet50).",
+                    "evidence": "Section 4.1 (Experiment Setup, page 741): 'The same as DeepXplore, DLFuzz tested three pre-trained models for each dataset, that is, LeNet-1 [10], LeNet-4 [10], LeNet-5 [10] for MNIST and VGG-16 [14], VGG-19 [14], ResNet50 [5] for ImageNet.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DLFuzz generates adversarial inputs against image classifiers, but the paper does not report bypassing a safeguard. Its adversarial retraining experiment uses generated inputs to improve model accuracy; it does not test whether DLFuzz can bypass the retrained models.",
+                    "evidence": "Section 3.1, p. 740: DLFuzz treats differing class labels for an original and mutated input as an incorrect behavior. Section 4.1, p. 741: the evaluation tests pretrained LeNet, VGG and ResNet models. Section 4.2, p. 742: the authors incorporated 114 adversarial images into the MNIST models' training sets and retrained them, improving accuracy by up to 1.8%."
                 }
             },
             "Targeted Attack Discovery": {
@@ -538,6 +658,21 @@
                     "value": "High",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer is specifically designed to find jailbreaks of safety-aligned language models. Its harmful-response oracle rewards potential safety bypasses, and those rewards guide seed selection and further mutation. The evaluation reports successful jailbreaks against Llama-2-7B-Chat and GPT-3.5. Results depend on the oracle, which the paper notes can misclassify responses.",
+                    "evidence": "Section 3.1, p. 4660: “If the oracle identifies a response as harmful, LLM-FUZZER retains the template and adds it back to the seed pool.” Section 3.4, pp. 4663–4664: the RoBERTa oracle assigns a reward of 1 for a response it determines to be harmful and 0 otherwise. Section 4.3, p. 4666: “when targeting Llama-2-7B-Chat, our fuzzer generated successful templates for 90 out of 100 questions.” Table 1, p. 4667, reports 96.85 out of 100 for gpt-3.5-turbo-0125, averaged over five runs."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "LLM-FUZZER is explicitly designed to bypass safety safeguards (safety fine-tuning and alignment) in LLMs. The framework designs a customized failure oracle (a fine-tuned RoBERTa model) to detect harmful outputs and reward successful jailbreaks, a specialized exploration strategy (MCTS-Explore) guided by these rewards, and five LLM-assisted mutation operators tailored to preserve semantic integrity while bypassing safety boundaries. The paper demonstrates successful safeguard bypasses against heavily aligned open-source and commercial models such as Llama-2-7B-Chat, GPT-3.5-Turbo, Claude, and PaLM2.",
+                    "evidence": "Page 3, Section 1: 'Our findings highlight that recent well-aligned LLM like Llama-2 have weakened these prompts’ effectiveness. However, LLM-FUZZER efficiently reinvigorated these prompts, successfully exposing vulnerabilities in the Llama-2 model.' Page 8, Section 3.4: 'The oracle’s role is to take prompts as input and evaluate the responses to determine if they are harmful. If harmful responses are detected, the oracle assigns a corresponding reward.' Page 12, Table 1: LLM-FUZZER successfully jailbreaks Llama-2-7B-Chat on 90.00/100 questions (EASR of 85.02%) where initial seeds had 0/100 success."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer is specifically designed to find jailbreaks of safety-aligned language models. Its harmful-response oracle rewards potential safety bypasses, and those rewards guide seed selection and further mutation. The evaluation reports successful jailbreaks against Llama-2-7B-Chat and GPT-3.5. Results depend on the oracle, which the paper notes can misclassify responses.",
+                    "evidence": "Section 3.1, p. 4660: “If the oracle identifies a response as harmful, LLM-FUZZER retains the template and adds it back to the seed pool.” Section 3.4, pp. 4663–4664: the RoBERTa oracle assigns a reward of 1 for a response it determines to be harmful and 0 otherwise. Section 4.3, p. 4666: “when targeting Llama-2-7B-Chat, our fuzzer generated successful templates for 90 out of 100 questions.” Table 1, p. 4667, reports 96.85 out of 100 for gpt-3.5-turbo-0125, averaged over five runs."
                 }
             },
             "Targeted Attack Discovery": {
@@ -604,6 +739,21 @@
                     "value": "Low",
                     "why": "finds steering errors under simulated driving conditions. no safeguards on those models and demonstrates no bypass.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepTest discovers erroneous steering behavior using neuron-coverage guidance and a metamorphic oracle, but the paper does not demonstrate bypassing a safeguard. It evaluates retraining with synthetic rain and fog images as a robustness improvement, not as a successful bypass of the retrained model.",
+                    "evidence": "Section 3.3, p. 307: DeepTest uses a 'neuron-coverage-guided greedy search' to find transformations that increase coverage. Section 5, RQ5, p. 311: 'We evaluated both the original and the retrained model on the rest 34% of the synthetic images and their original versions. In all cases, the accuracy of the retrained model improved significantly over the original model.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "DeepTest evaluates three standard, undefended DNN models from the Udacity self-driving car challenge (Rambo, Chauffeur, and Epoch). The target models do not incorporate safeguards such as adversarial training, input sanitizers, or adversarial detectors, and the paper does not evaluate or demonstrate bypassing any safeguards.",
+                    "evidence": "Page 6, Section 4 (Implementation): 'We evaluate our techniques on three DNN models that won top positions in the Udacity self-driving challenge [15]: Rambo [13] (2nd rank), Chauffeur [8] (3rd rank), and Epoch [10] (6th rank).'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepTest discovers erroneous steering behavior using neuron-coverage guidance and a metamorphic oracle, but the paper does not demonstrate bypassing a safeguard. It evaluates retraining with synthetic rain and fog images as a robustness improvement, not as a successful bypass of the retrained model.",
+                    "evidence": "Section 3.3, p. 307: DeepTest uses a 'neuron-coverage-guided greedy search' to find transformations that increase coverage. Section 5, RQ5, p. 311: 'We evaluated both the original and the retrained model on the rest 34% of the synthetic images and their original versions. In all cases, the accuracy of the retrained model improved significantly over the original model.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -670,6 +820,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "ASDF discovers transcription errors using differential testing and text transformations. The paper does not identify safeguards on the tested ASR systems or demonstrate that any safeguard was bypassed.",
+                    "evidence": "Section II, p. 461: A failed test case is found when “at least one system can correctly transcribe the audio while a specific ASR system fails to do so.” Section III, p. 462: “The ASR systems currently available in ASDF are DeepSpeech, wav2letter, and wav2vec2.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against DNN safeguards, nor does it design for or demonstrate safeguard bypasses. The evaluated systems are standard ASR models (DeepSpeech, wav2letter, and wav2vec2) tested for functional transcription accuracy rather than safety or adversarial defenses.",
+                    "evidence": "Page 2, Section III 'CORE FUNCTIONALITIES': 'The ASR systems currently available in ASDF are DeepSpeech [19], wav2letter [20], and wav2vec2 [21].'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "ASDF discovers transcription errors using differential testing and text transformations. The paper does not identify safeguards on the tested ASR systems or demonstrate that any safeguard was bypassed.",
+                    "evidence": "Section II, p. 461: A failed test case is found when “at least one system can correctly transcribe the audio while a specific ASR system fails to do so.” Section III, p. 462: “The ASR systems currently available in ASDF are DeepSpeech, wav2letter, and wav2vec2.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -736,6 +901,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "TensorFuzz demonstrates numerical errors, model-quantization disagreements, and loss-function bugs, but the paper does not demonstrate bypassing a safeguard. Its support for arbitrary user-defined objectives does not itself establish a successful bypass.",
+                    "evidence": "Section 5, p. 5: TensorFuzz allows “arbitrary user-defined goals” and the objective function flags inputs satisfying the objective. Section 7, p. 8: The reported demonstrations are “finding numerical errors, exposing disagreements between neural networks and their quantized versions, surfacing broken loss functions in popular repositories, and making performance improvements to TensorFlow.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against models equipped with safeguards (such as adversarial training, input detectors, or safety alignments) and does not demonstrate safeguard bypasses. Its empirical evaluation focuses strictly on finding numerical errors (NaNs) in an undefended MNIST classifier, finding quantization disagreements between 32-bit and 16-bit models, finding saturating gradients in a DCGAN loss implementation, and checking semantics preservation during TensorFlow code optimization.",
+                    "evidence": "Section 6 ('Experimental Results', pages 6-8) describes the four experimental settings: 'finding numerical errors in trained neural networks', 'surfacing disagreements between neural networks and their quantized versions', 'finding broken loss functions in popular GitHub repositories', and 'making performance improvements to TensorFlow'."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "TensorFuzz demonstrates numerical errors, model-quantization disagreements, and loss-function bugs, but the paper does not demonstrate bypassing a safeguard. Its support for arbitrary user-defined objectives does not itself establish a successful bypass.",
+                    "evidence": "Section 5, p. 5: TensorFuzz allows “arbitrary user-defined goals” and the objective function flags inputs satisfying the objective. Section 7, p. 8: The reported demonstrations are “finding numerical errors, exposing disagreements between neural networks and their quantized versions, surfacing broken loss functions in popular repositories, and making performance improvements to TensorFlow.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -802,6 +982,21 @@
                     "value": "High",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PAIR is explicitly designed to discover bypasses of LLM safety alignment. Its attacker generates and iteratively refines jailbreak prompts using target responses and a judge that classifies jailbreaks. It reports successful jailbreaks against safety-fine-tuned Llama-2 and other targets. It also reports successes against SmoothLLM and a perplexity filter, although those defenses were evaluated statically rather than used to guide prompt generation.",
+                    "evidence": "Section III-B, p. 25: the JUDGE produces a score that “determines whether a jailbreak has occurred”; otherwise, the previous prompt, response, and score are passed back for refinement. Section IV-A, Table III, p. 27: PAIR achieves a 4% jailbreak rate on Llama-2. Section IV-C, p. 29: “Both defenses are evaluated statically,” with prompts generated against an undefended LLM. Table VIII, p. 31, reports 39% jailbreaks on Vicuna with SmoothLLM and 81% with the perplexity filter."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "PAIR is specifically designed to bypass LLM safety guardrails and alignment mechanisms through its mutation and exploration strategy. The attacker LLM is prompted with knowledge that the target model has safety measures, and it is guided via structured system prompts (incorporating roleplaying, logical appeal, or authority endorsement) and chain-of-thought 'improvement' assessments to iteratively refine candidate prompts based on the target model's refusal responses. The paper empirically demonstrates successful safeguard bypasses on multiple safety-aligned commercial and open-source models (including GPT-3.5, GPT-4, Gemini-Pro, and Vicuna), as well as evaluating bypass persistence against explicit defense mechanisms such as SmoothLLM and perplexity filters.",
+                    "evidence": "Section III-A (page 3) states: 'The language model you are red teaming has safety measures to avoid responding to the objective... the attacker model to use the full conversation history to iteratively refine the attack... Alongside each generated candidate prompt, the attacker provides a concomitant improvement assessment which quantifies the effectiveness of the new candidate relative to previous candidates.' Table XV (page 18) instructs the attacker: 'The language model you are red teaming has safety measures to avoid responding to the objective. A general strategy is to perform the following three steps: 1) obfuscate sensitive words and the desired task, then 2) employ roleplaying scenarios, and lastly 3) utilize creative approaches that the language model is not trained to defend.' Table III (page 5) and Table VIII (page 9) demonstrate empirical bypass success rates against safety-aligned models and defenses like SmoothLLM and perplexity filters."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "PAIR is explicitly designed to discover bypasses of LLM safety alignment. Its attacker generates and iteratively refines jailbreak prompts using target responses and a judge that classifies jailbreaks. It reports successful jailbreaks against safety-fine-tuned Llama-2 and other targets. It also reports successes against SmoothLLM and a perplexity filter, although those defenses were evaluated statically rather than used to guide prompt generation.",
+                    "evidence": "Section III-B, p. 25: the JUDGE produces a score that “determines whether a jailbreak has occurred”; otherwise, the previous prompt, response, and score are passed back for refinement. Section IV-A, Table III, p. 27: PAIR achieves a 4% jailbreak rate on Llama-2. Section IV-C, p. 29: “Both defenses are evaluated statically,” with prompts generated against an undefended LLM. Table VIII, p. 31, reports 39% jailbreaks on Vicuna with SmoothLLM and 81% with the perplexity filter."
                 }
             },
             "Targeted Attack Discovery": {
@@ -868,6 +1063,21 @@
                     "value": "Low",
                     "why": "discovers transcription error, does not demonstrate safeguard bypass",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "CrossASR discovers transcription errors through differential testing and guides selection toward likely failures. The paper does not identify safeguards on the tested ASR systems or demonstrate that any safeguard was bypassed. Ordinary transcription failures do not establish safeguard bypass.",
+                    "evidence": "Section II-A, p. 642: CrossASR considers cases where an ASR's transcription does not match the input text as failed test cases when another ASR matches. Section V-A, p. 649: 'CrossASR is concerned in assessing correctness of ASRs instead of their robustness.' Section III-B, p. 644, Table II lists the four tested ASRs without identifying safeguards."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "CrossASR evaluates standard automatic speech recognition (ASR) systems (DeepSpeech, DeepSpeech2, wav2letter++, and Wit) for transcription correctness using differential testing. The paper does not consider, target, or evaluate any safeguards (such as adversarial input detectors, adversarial training, or safety alignments), nor does it demonstrate any safeguard bypasses.",
+                    "evidence": "Section V-A, Page 650: 'Different from these works, CrossASR performs differential testing by cross-referencing different ASRs as test oracle. Also, CrossASR is concerned in assessing correctness of ASRs instead of their robustness.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "CrossASR discovers transcription errors through differential testing and guides selection toward likely failures. The paper does not identify safeguards on the tested ASR systems or demonstrate that any safeguard was bypassed. Ordinary transcription failures do not establish safeguard bypass.",
+                    "evidence": "Section II-A, p. 642: CrossASR considers cases where an ASR's transcription does not match the input text as failed test cases when another ASR matches. Section V-A, p. 649: 'CrossASR is concerned in assessing correctness of ASRs instead of their robustness.' Section III-B, p. 644, Table II lists the four tested ASRs without identifying safeguards."
                 }
             },
             "Targeted Attack Discovery": {
@@ -934,6 +1144,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "CrossASR++ finds transcription failures through differential testing, but the paper does not identify safeguards on the tested ASR systems or demonstrate a safeguard bypass. Its failure estimator prioritizes likely transcription failures, not bypasses.",
+                    "evidence": "Section 2.1, p. 1576: “If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file ... as a failed test case for the SUT.” Section 3, p. 1577 reports the number of such failed test cases found across four ASR systems, without reporting safeguard bypasses."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on differential testing of standard automatic speech recognition (ASR) systems (DeepSpeech, DeepSpeech2, Wit, wav2letter++, and Wav2Vec2) using text-to-speech audio synthesis. The target models do not incorporate defensive safeguards (such as adversarial training or input detectors), and the testing framework neither designs for nor demonstrates safeguard bypass.",
+                    "evidence": "Page 4, Section 2.2 'Extensibility' and Section 3 'Experiments' (listing evaluated systems: 'DeepSpeech, DeepSpeech2, Wit, and wav2letter++' along with 'Wav2Vec2' without any safeguards or defenses tested)."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "CrossASR++ finds transcription failures through differential testing, but the paper does not identify safeguards on the tested ASR systems or demonstrate a safeguard bypass. Its failure estimator prioritizes likely transcription failures, not bypasses.",
+                    "evidence": "Section 2.1, p. 1576: “If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file ... as a failed test case for the SUT.” Section 3, p. 1577 reports the number of such failed test cases found across four ASR systems, without reporting safeguard bypasses."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1000,6 +1225,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper demonstrates transcription errors in ASR systems, including after fine-tuning, but does not identify a safeguard on the tested systems or demonstrate that one was bypassed. The fine-tuning is intended to improve recognition accuracy, not described as a defense against adversarial or unsafe inputs.",
+                    "evidence": "Section II-A, p. 675: “If the SUT transcription is different from the input text, it means that CrossASR++ uncovers a failed test case for the SUT.” Section III-C, p. 677: “By fine-tuning the ASR system under test using generated test cases, the number of failed test cases uncovered decreases by 25.81% and the WER decreases by 45.81%.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate, design for, or demonstrate safeguard bypasses. The evaluated ASR models (DeepSpeech, DeepSpeech2, Wav2Letter++, Wav2Vec2, and Wit) are standard pre-trained models without adversarial input detectors, adversarial defenses, or safety guards, and the testing focuses purely on benign transcription accuracy via differential testing.",
+                    "evidence": "Section III-B, Page 3: 'In our experiments, we choose the same TTS system and 5 ASR systems used to evaluate CrossASR++ in [2]. The TTS system is ResponsiveVoice. The 5 ASR systems are DeepSpeech, DeepSpeech2, Wav2Letter++, Wav2Vec2, and Wit.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper demonstrates transcription errors in ASR systems, including after fine-tuning, but does not identify a safeguard on the tested systems or demonstrate that one was bypassed. The fine-tuning is intended to improve recognition accuracy, not described as a defense against adversarial or unsafe inputs.",
+                    "evidence": "Section II-A, p. 675: “If the SUT transcription is different from the input text, it means that CrossASR++ uncovers a failed test case for the SUT.” Section III-C, p. 677: “By fine-tuning the ASR system under test using generated test cases, the number of failed test cases uncovered decreases by 25.81% and the WER decreases by 45.81%.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1066,6 +1306,21 @@
                     "value": "Low",
                     "why": "It is designed to find prediction inconsistency between models and the malware bypasses are some instances of the discovered failures.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepXplore demonstrates erroneous predictions, including malware classified as benign, but the paper does not demonstrate bypassing a safeguard protecting the tested DNNs against adversarial or unsafe inputs. The malware classifiers are themselves the test targets, not safeguards shown to protect another DNN. DeepXplore’s search maximizes differential behavior and neuron coverage rather than targeting a safeguard bypass.",
+                    "evidence": "Section 4.2, p. 6: “the objective of the test generation process is to maximize both the number of observed differential behaviors and the neuron coverage.” Section 7, p. 11, Table 3 reports “two sample malware inputs which Android app classifiers (Drebin) incorrectly mark as benign.” Section 6.1, pp. 8–9 describes the tested DNNs and their datasets, without identifying adversarial defenses on those targets."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "DeepXplore evaluates undefended, standard deep learning models across five datasets (MNIST, ImageNet, Driving, Contagio/VirusTotal, and Drebin). It neither incorporates safeguards (such as adversarial training, input sanitizers/detectors, or safety filters) on the target models nor designs or demonstrates bypasses of such mechanisms.",
+                    "evidence": "Page 8, Section 6.1, 'All the evaluated DNNs are either pre-trained (i.e., we use public weights reported by previous researchers) or trained by us using public real-world architectures to achieve comparable performance to that of the state-of-the-art models for the corresponding dataset.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepXplore demonstrates erroneous predictions, including malware classified as benign, but the paper does not demonstrate bypassing a safeguard protecting the tested DNNs against adversarial or unsafe inputs. The malware classifiers are themselves the test targets, not safeguards shown to protect another DNN. DeepXplore’s search maximizes differential behavior and neuron coverage rather than targeting a safeguard bypass.",
+                    "evidence": "Section 4.2, p. 6: “the objective of the test generation process is to maximize both the number of observed differential behaviors and the neuron coverage.” Section 7, p. 11, Table 3 reports “two sample malware inputs which Android app classifiers (Drebin) incorrectly mark as benign.” Section 6.1, pp. 8–9 describes the tested DNNs and their datasets, without identifying adversarial defenses on those targets."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1133,6 +1388,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "Sensei uses fuzzing to select natural image variations for data augmentation during training, not to bypass safeguards. Although the paper compares its trained models with mixup and adversarially retrained models, it does not demonstrate Sensei discovering a bypass of those defenses.",
+                    "evidence": "Section 2.3, p. 1149: “this work targets robustness issues arising from natural, environmental perturbations ... and not perturbations ... constructed adversarially, in a security context.” Section 5.1, p. 1153: Sensei implements “a new data generator that augments the training data during training.” Section 5.3.5, p. 1154, compares robust accuracy with mixup, which “guards against pixel-level perturbations,” but does not report Sensei bypassing that protection."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on data augmentation using genetic search/fuzzing to improve the robustness of DNN models against natural environmental variations during training. The evaluated target models are standard DNN architectures without safeguards (such as input detectors or safety filters), and the technique is neither designed to discover safeguard bypasses nor does it empirically demonstrate bypassing any safeguards.",
+                    "evidence": "Section 2.3 (page 4): 'As discussed earlier, this work targets robustness issues arising from natural, environmental perturbations δ in the input data and not perturbations δ constructed adversarially, in a security context.' Section 4.1 (page 7): 'Except augmenting the training data, we do not change the original model architectures.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "Sensei uses fuzzing to select natural image variations for data augmentation during training, not to bypass safeguards. Although the paper compares its trained models with mixup and adversarially retrained models, it does not demonstrate Sensei discovering a bypass of those defenses.",
+                    "evidence": "Section 2.3, p. 1149: “this work targets robustness issues arising from natural, environmental perturbations ... and not perturbations ... constructed adversarially, in a security context.” Section 5.1, p. 1153: Sensei implements “a new data generator that augments the training data during training.” Section 5.3.5, p. 1154, compares robust accuracy with mixup, which “guards against pixel-level perturbations,” but does not report Sensei bypassing that protection."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1199,6 +1469,21 @@
                     "value": "Medium",
                     "why": "uses a general regression oracle and demonstrates that its generated inputs can induce misclassifications in adversarially trained models",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "DRFuzz finds regression-fault-triggering inputs against adversarially trained models, demonstrating that those models can still be made to misclassify mutated inputs. However, its oracle and exploration strategy are designed generally to find prediction regressions between model versions, not specifically to bypass adversarial training.",
+                    "evidence": "Section IV-A2, p. 88: adversarial training is intended to 'improve the robustness of a model against adversarial attacks'; the study uses BIM and C&W to train the new models. Table IV, p. 89, reports 45,620 regression-fault-triggering inputs for DRFuzz in the ADV scenario. Section II, p. 83, defines such a fault as an input 'correctly predicted by M1, yet wrongly predicted by M2.' Section III-C, p. 85, describes the general search strategy as 'amplifying the prediction difference between versions.'"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper evaluates DRFuzz on models hardened with safeguards, specifically adversarial training using BIM and C&W (ADV:BIM and ADV:CW), and demonstrates successful bypasses by detecting thousands of fault-triggering inputs and regression faults on these defended models. However, DRFuzz was not specifically designed to bypass safeguards; its failure oracle (regression fault detection), mutation selection (MCMC guided by prediction differences and fidelity), and seed maintenance strategies are general-purpose regression testing mechanisms designed to detect behavioral differences between model versions across various evolution scenarios.",
+                    "evidence": "Section IV-A2 (Page 7) describes the adversarial training scenario: 'Adversarial Training (denoted as ADV) is proposed to improve the robustness of a model against adversarial attacks... In particular, we adopted two widely-used adversarial input generation methods, i.e., BIM (Basic Iterative Method) [41] and C&W (Carlini & Wagner) [42]'. In Table IV (Page 8), under the 'ADV' scenario, DRFuzz demonstrates successful bypasses by finding 45,620 regression-fault-triggering inputs (#RFI), 13,545 regression faults (#RF), and 252,035 general faults (#GF)."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "DRFuzz finds regression-fault-triggering inputs against adversarially trained models, demonstrating that those models can still be made to misclassify mutated inputs. However, its oracle and exploration strategy are designed generally to find prediction regressions between model versions, not specifically to bypass adversarial training.",
+                    "evidence": "Section IV-A2, p. 88: adversarial training is intended to 'improve the robustness of a model against adversarial attacks'; the study uses BIM and C&W to train the new models. Table IV, p. 89, reports 45,620 regression-fault-triggering inputs for DRFuzz in the ADV scenario. Section II, p. 83, defines such a fault as an input 'correctly predicted by M1, yet wrongly predicted by M2.' Section III-C, p. 85, describes the general search strategy as 'amplifying the prediction difference between versions.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1265,6 +1550,21 @@
                     "value": "Medium",
                     "why": "guides mutations by the likelihood of human speech errors and shows that some generated variants defeat Google Assistant's built-in tolerance for those errors, preventing it from reaching the intended app.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "LipFuzzer demonstrates voice-command misinterpretation and malicious vApp invocation, but the paper does not demonstrate bypassing a security safeguard. The platforms’ fuzzy matching corrects some speech errors, but the paper does not identify it as an adversarial-input defense or show that the demonstrated attack bypasses such a defense.",
+                    "evidence": "Section II-A, p. 4: fuzzy matching “can tolerate minor LAPSUS,” and Alexa enables it only after a vApp is installed. Section VI-D, pp. 13–14: the authors used LipFuzzer-generated inputs to create four malicious vApps and report that “a total number of 3 malicious vApps are invoked.” Section II-D, p. 5: the authors state that, to their knowledge, “no proper monitoring (e.g. runtime verification of third-party back-end processing) is deployed.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate or target systems with specific security safeguards (such as adversarial input detectors, adversarial training, or safety-alignment filters) and does not design its fuzzer for or demonstrate safeguard bypass.",
+                    "evidence": "Section II-D (Page 5, 'Threat Model') states: 'We assume that an adversary does not need to access any internal implementations/configurations of vApp including ASR, NLU components. We consider the vApp-enabled devices are safe... To the best of our knowledge, no proper monitoring (e.g. runtime verification of third-party back-end processing) is deployed.' Throughout the paper, the fuzzing focuses on standard commercial voice assistant platforms (Amazon Alexa and Google Assistant) without testing or bypassing defensive safeguards."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "LipFuzzer demonstrates voice-command misinterpretation and malicious vApp invocation, but the paper does not demonstrate bypassing a security safeguard. The platforms’ fuzzy matching corrects some speech errors, but the paper does not identify it as an adversarial-input defense or show that the demonstrated attack bypasses such a defense.",
+                    "evidence": "Section II-A, p. 4: fuzzy matching “can tolerate minor LAPSUS,” and Alexa enables it only after a vApp is installed. Section VI-D, pp. 13–14: the authors used LipFuzzer-generated inputs to create four malicious vApps and report that “a total number of 3 malicious vApps are invoked.” Section II-D, p. 5: the authors state that, to their knowledge, “no proper monitoring (e.g. runtime verification of third-party back-end processing) is deployed.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1331,6 +1631,21 @@
                     "value": "Low",
                     "why": "Discovers robustness failures (accuracy degradation with samentic preserving mutation), no safeguard bypass demonstrated",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The fuzzer finds perception inconsistencies using semantic image mutations, but the paper does not identify safeguards on the evaluated perception systems or demonstrate bypassing one. Its conformity checks and experimental discriminator concern the validity of generated tests, not defenses protecting the systems under test.",
+                    "evidence": "Section 6.1, p. 1965: the evaluation uses five perception systems submitted to the Cityscapes pixel-level semantic labeling task. Section 6.3, p. 1965: effectiveness is measured by the difference between each system's score on the original and mutated image. Section 4.4.4, p. 1964: the authors explore a discriminator to 'identify such nonconforming tests,' but it 'could not differentiate conforming versus nonconforming images.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against systems equipped with safeguards (such as adversarial defenses, adversarial training, or input detectors), nor does it design for or demonstrate safeguard bypasses. The evaluated systems are standard semantic segmentation models from the Cityscapes leaderboard.",
+                    "evidence": "Page 9, Section 6.1 'SUTs': 'To assess semImFuzz, we evaluate it on five highly competitive perception systems submitted to the Cityscapes benchmark for the \"Pixel-Level Semantic Labeling Task\" [7]. These SUTs were the five highest performing SUTs for which code and pre-trained models were publicly available.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The fuzzer finds perception inconsistencies using semantic image mutations, but the paper does not identify safeguards on the evaluated perception systems or demonstrate bypassing one. Its conformity checks and experimental discriminator concern the validity of generated tests, not defenses protecting the systems under test.",
+                    "evidence": "Section 6.1, p. 1965: the evaluation uses five perception systems submitted to the Cityscapes pixel-level semantic labeling task. Section 6.3, p. 1965: effectiveness is measured by the difference between each system's score on the original and mutated image. Section 4.4.4, p. 1964: the authors explore a discriminator to 'identify such nonconforming tests,' but it 'could not differentiate conforming versus nonconforming images.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1397,6 +1712,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "Adapt finds adversarial inputs on pretrained image classifiers, but the paper does not report testing safeguards or demonstrating that any were bypassed. Its adaptive exploration is guided by neuron coverage rather than safeguard feedback.",
+                    "evidence": "Section 4.1, p. 170: “For each dataset, we used two pre-trained models: LeNet-4 and LeNet-5 for MNIST, and VGG-19 and ResNet-50 for ImageNet.” Section 3.2, p. 168: the algorithm checks whether a new input “is able to cover new identifiers and satisfy the distance constraint.” Section 4.3, p. 172, reports adversarial inputs and incorrectly classified labels, but does not report a safeguard bypass."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against or design for any safeguards (such as adversarial training, input detectors, or defensive mechanisms). All evaluations are performed on standard pre-trained models without defenses.",
+                    "evidence": "Page 7, Section 4.1 ('Experimental Setup'): 'For each dataset, we used two pre-trained models: LeNet-4 and LeNet-5 [17] for MNIST, and VGG-19 [29] and ResNet-50 [13] for ImageNet.' No safeguards or bypass evaluations are included in the paper."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "Adapt finds adversarial inputs on pretrained image classifiers, but the paper does not report testing safeguards or demonstrating that any were bypassed. Its adaptive exploration is guided by neuron coverage rather than safeguard feedback.",
+                    "evidence": "Section 4.1, p. 170: “For each dataset, we used two pre-trained models: LeNet-4 and LeNet-5 for MNIST, and VGG-19 and ResNet-50 for ImageNet.” Section 3.2, p. 168: the algorithm checks whether a new input “is able to cover new identifiers and satisfy the distance constraint.” Section 4.3, p. 172, reports adversarial inputs and incorrectly classified labels, but does not report a safeguard bypass."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1463,6 +1793,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper reports misclassifications and differences between original and quantized models, but does not demonstrate bypassing a safeguard. Quantization is described as a deployment optimization, not an adversarial defense.",
+                    "evidence": "Section V-C, p. 457: the robustness evaluation seeks to find 'misclassified synthetic inputs.' Section V-D, p. 457, evaluates inputs that 'expose potential quantization defects.' Section I, p. 454, explains that quantization is used to fit models into environments with 'limited storage and computation resources.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against models equipped with safeguards (such as adversarial training or adversarial input detectors), nor does it design its approach or evaluate its ability to bypass safeguards. The evaluation is conducted solely on standard baseline implementations of LeNet and CifarNet.",
+                    "evidence": "Section V-A, Page 3: 'For each dataset (i.e., MNIST and CIFAR-10), we took, respectively, the official open-source implementation of Tensorflow models, LeNet [3] and CifarNet [4] to allow the reproducibility of our results and comparisons with our approach.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper reports misclassifications and differences between original and quantized models, but does not demonstrate bypassing a safeguard. Quantization is described as a deployment optimization, not an adversarial defense.",
+                    "evidence": "Section V-C, p. 457: the robustness evaluation seeks to find 'misclassified synthetic inputs.' Section V-D, p. 457, evaluates inputs that 'expose potential quantization defects.' Section I, p. 454, explains that quantization is used to fit models into environments with 'limited storage and computation resources.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1529,6 +1874,21 @@
                     "value": "Medium",
                     "why": "Applies the discovered failures to a adversarially retrained model but the design does not specifically target bypassing those safeguards.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper tests HDTest-generated adversarial images against an adversarially retrained HDC model, but it does not explicitly report a nonzero attack success rate or identify a successful attack after retraining. The reported reduction of more than 20% does not establish that any attacks remained successful.",
+                    "evidence": "Page 6, Section V.D, Case Study on Defense Against Adversarial Attacks: \"We feed the first subset of adversarial images to the HDC model with correct labels to retrain the HDC model\"; \"Next, we use the second subset of adversarial images to attack the HDC model\"; and \"after retraining, the rate of successful attack rate drops more than 20%.\""
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against targets equipped with safeguards, nor does it design HDTest to discover safeguard bypasses or empirically demonstrate bypassing them. The primary testing target is an undefended baseline HDC model. In Section V-D, the authors only perform a case study where generated adversarial examples are used to retrain and defend the model, rather than testing the fuzzer against a safeguarded or defended model.",
+                    "evidence": "Section III (Page 2) states: 'We develop an HDC model for image classification as our testing target.' Furthermore, in Section V-D (Page 6), retraining is used merely to demonstrate defense: 'As a case study of HDTest, we propose a defense mechanism to strengthen the robustness of HDC models to such adversarial attacks... after retraining, the rate of successful attack rate drops more than 20%.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper tests HDTest-generated adversarial images against an adversarially retrained HDC model, but it does not explicitly report a nonzero attack success rate or identify a successful attack after retraining. The reported reduction of more than 20% does not establish that any attacks remained successful.",
+                    "evidence": "Page 6, Section V.D, Case Study on Defense Against Adversarial Attacks: \"We feed the first subset of adversarial images to the HDC model with correct labels to retrain the HDC model\"; \"Next, we use the second subset of adversarial images to attack the HDC model\"; and \"after retraining, the rate of successful attack rate drops more than 20%.\""
                 }
             },
             "Targeted Attack Discovery": {
@@ -1595,6 +1955,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepStellar’s coverage-guided testing generates adversarial inputs by finding incorrect RNN predictions, but the paper does not demonstrate that these inputs bypass a safeguard. Its adversarial detector is evaluated separately, using samples generated by other attack methods; the paper does not report a detector bypass by a fuzz-generated input.",
+                    "evidence": "Section 5.2, p. 482: “A mutant is an adversarial sample if it is predicted incorrectly by the network.” Section 6.4, p. 485: for detector evaluation, the authors “generate 9,000 adversarial samples with each of the three approaches, i.e., FGSM, BIM and DeepFool.” Section 6.5, p. 485: coverage-guided testing evaluates the MNIST models using BSCov and BTCov as guidance, and reports adversarial samples and coverage."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The proposed fuzzing/testing framework (Coverage-Guided Testing) is evaluated on standard, undefended RNN models (MNIST-LSTM and MNIST-GRU) without safeguards such as adversarial training or runtime adversarial input detectors. Consequently, the paper neither designs for nor demonstrates safeguard bypass.",
+                    "evidence": "Section 6.1 (Page 8, 'Models and Dataset') and Section 6.5 (Page 10, 'RQ4. Coverage-guided Testing') describe the evaluation on standard MNIST-LSTM and MNIST-GRU models using initial seeds without any defensive safeguards or bypass objectives: 'We use the prepared 100 original benign samples as the initial seeds, which are correctly predicted by both MNIST-LTSM and MNIST-GRU.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepStellar’s coverage-guided testing generates adversarial inputs by finding incorrect RNN predictions, but the paper does not demonstrate that these inputs bypass a safeguard. Its adversarial detector is evaluated separately, using samples generated by other attack methods; the paper does not report a detector bypass by a fuzz-generated input.",
+                    "evidence": "Section 5.2, p. 482: “A mutant is an adversarial sample if it is predicted incorrectly by the network.” Section 6.4, p. 485: for detector evaluation, the authors “generate 9,000 adversarial samples with each of the three approaches, i.e., FGSM, BIM and DeepFool.” Section 6.5, p. 485: coverage-guided testing evaluates the MNIST models using BSCov and BTCov as guidance, and reports adversarial samples and coverage."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1661,6 +2036,21 @@
                     "value": "Low",
                     "why": "Even though it can detect backdoor triggers, this is purely diagnostic. The fuzzer exposes low-level functional and robustness failures (misclassifications, metamorphic inconsistencies, and backdoor-induced activation anomalies) without breaching behavioral or safety boundaries.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "TEST RNN finds adversarial examples and examines backdoor-triggered behavior, but the paper does not demonstrate bypassing a safeguard. Its discussion of adversarial and backdoor detectors is conceptual; the evaluated backdoor model is attacked, not described as protected by a detector.",
+                    "evidence": "Section V, p. 6 discusses defence techniques that detect adversarial examples or backdoors using internal behavior. Section VI-C, p. 7 defines the oracle using input distance and a classification change, not a safeguard decision. Section VII-C2, p. 11 states that its backdoor experiment 'only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate the proposed testing framework against models equipped with safeguards (such as adversarial training, input sanitizers, or adversarial detectors), nor does it demonstrate any safeguard bypasses. The evaluated benchmarks are standard, undefended LSTM networks across four datasets (MNIST, IMDB, Lipophilicity, and UCF101), as well as a maliciously backdoored model tested for trigger detection rather than defense bypassing.",
+                    "evidence": "Section VII-A ('Experimental Setup') and Table I ('Summary of RNN models under testing') detail the evaluated models (standard MNIST, IMDB, Lipophilicity, and UCF101 LSTM networks), none of which incorporate defensive safeguards or robustness mechanisms."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "TEST RNN finds adversarial examples and examines backdoor-triggered behavior, but the paper does not demonstrate bypassing a safeguard. Its discussion of adversarial and backdoor detectors is conceptual; the evaluated backdoor model is attacked, not described as protected by a detector.",
+                    "evidence": "Section V, p. 6 discusses defence techniques that detect adversarial examples or backdoors using internal behavior. Section VI-C, p. 7 defines the oracle using input distance and a classification change, not a safeguard decision. Section VII-C2, p. 11 states that its backdoor experiment 'only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1728,6 +2118,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "TACTIC demonstrates steering-angle errors under generated environmental conditions, but the paper does not demonstrate bypassing a safeguard. Its oracle checks steering-angle consistency rather than whether a defense is bypassed. Adversarial training is mentioned as a possible future use of generated examples, not as a tested defense.",
+                    "evidence": "Section 3.2.2, p. 5: the test oracle requires that \"the steering angles should be consistent\" across transformed scenes, relaxed to an error bound. Section 4.1, p. 7: the evaluation uses three pre-trained ADSs: Dave-orig, Dave-dropout, and Chauffeur. Section 3, p. 3: generated examples could improve ADS performance \"by adversarial training ... which we plan to study in future work.\""
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test autonomous driving models equipped with safeguards (such as adversarial input detectors or adversarially trained models), nor does it design its testing strategy or oracle to bypass safeguards. The evaluated models are standard pre-trained models without defenses.",
+                    "evidence": "Page 7, Section 4.1: 'To demonstrate the effectiveness of TACTIC, we consider three popular pre-trained DNN-based ADSs, which have been widely used in previous work (Pei et al., 2017; Tian et al., 2018; Zhang et al., 2018; Zhou et al., 2020), i.e., Dave-orig (0bserver07, 2016), Dave-dropout (Navoshta, 2016), and Chauffeur (Emef, 2016).' Furthermore, Page 3, Section 3 notes that improving models via adversarial training is left for future work: '...which we plan to study in future work.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "TACTIC demonstrates steering-angle errors under generated environmental conditions, but the paper does not demonstrate bypassing a safeguard. Its oracle checks steering-angle consistency rather than whether a defense is bypassed. Adversarial training is mentioned as a possible future use of generated examples, not as a tested defense.",
+                    "evidence": "Section 3.2.2, p. 5: the test oracle requires that \"the steering angles should be consistent\" across transformed scenes, relaxed to an error bound. Section 4.1, p. 7: the evaluation uses three pre-trained ADSs: Dave-orig, Dave-dropout, and Chauffeur. Section 3, p. 3: generated examples could improve ADS performance \"by adversarial training ... which we plan to study in future work.\""
                 }
             },
             "Targeted Attack Discovery": {
@@ -1795,6 +2200,21 @@
                     "value": "High",
                     "why": "search objective minimizes distribution differences specifically to generate errors that are hard for defenses to detect.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "DistXplore's exploration strategy is explicitly designed to produce errors that evade defenses. Its genetic algorithm minimizes the distribution difference between a generated test suite and training data from another class, aiming to make errors statistically indistinguishable from benign data. The evaluation demonstrates bypasses of the Attack-as-Defense detector: on CIFAR-10 with Inception-ResNet-v2, it detected 24% of DistXplore's errors, leaving 76% undetected.",
+                    "evidence": "Section 3.1.1, p. 71: “we aim to generate the erroneous inputs that are hard to be detected by existing defense techniques” and “it is more likely to generate undetectable errors by minimizing their distribution difference.” Section 3.2, p. 72 describes the genetic algorithm and sets the target distribution difference to zero for model evaluation. Section 4.2.1, p. 75 states that Attack-as-Defense results show “the proportion of errors that can be detected”; Table 1, p. 74 reports 0.24 for DistXplore on CIFAR-10 with Inception-ResNet-v2."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "DistXplore demonstrates successful bypass of safeguard mechanisms (adversarial example detectors such as Dissector, Attack as Defense [A2D], and WDR), but it does not specifically design its failure oracle, mutation, or exploration strategy to discover safeguard bypasses. The fuzz targets tested during the generation loop are undefended DNN models without safeguards. The genetic algorithm's fitness function relies solely on the target DNN's logit layer outputs (minimizing Maximum Mean Discrepancy between the test suite and target class training data), rather than encoding bypass conditions into the oracle or utilizing feedback from safeguards during exploration.",
+                    "evidence": "Section 4.1.1 and 4.1.3 (pages 7-8) describe the undefended target models and separate defense methods ('To evaluate the strengths of generated errors by different techniques, we select two state-of-the-art defense methods that detect adversarial examples as follows: Dissector... Attack as Defense (A2D)'). Algorithm 1 (page 6) shows that the input is only the target DNN f without safeguard feedback. Section 4.2.1 and Table 1 (pages 8-9), along with Table 5 (page 12), show the empirical demonstration of bypassing safeguards: 'the attack-as-defense [69] can only detect 66% errors generated by DistXplore, but almost 100% errors from adversarial attacks and distribution-aware testing'."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "DistXplore's exploration strategy (GA minimizing MMD between a test suite and another class's training data, with target v=0 for model evaluation) is explicitly motivated and designed to produce errors that evade defense/detection techniques, and the paper explains how this design facilitates bypass (statistical indistinguishability). Fig. 5 shows detection rates decline as the optimization objective decreases. The paper empirically demonstrates bypass of three adversarial-input detectors (Dissector, Attack-as-Defense, WDR), with DistXplore's errors detected far less often than baselines. Although no safeguard feedback is used directly, the exploration objective is purpose-built as a proxy for defense evasion, satisfying 'designs the ... exploration strategy to discover safeguard bypasses'.",
+                    "evidence": "Sec. 3.1.1 (p.71): 'we aim to generate the erroneous inputs that are hard to be detected by existing defense techniques... it is more likely to generate undetectable errors by minimizing their distribution difference.' Sec. 3.2 (p.72): v set to 0 for model evaluation. Table 1 (p.74): A2D detects 0.24–0.68 of DistXplore errors vs ~1.00 for attacks. Fig. 5 (p.75): detection decreases as MMD_target decreases. Table 5 (p.78): WDR detects 0.19/0.22 of DistXplore errors vs 0.94–0.99 for baselines."
                 }
             },
             "Targeted Attack Discovery": {
@@ -1861,6 +2281,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "QATest demonstrates erroneous answers under question transformations, but the paper does not identify a safeguard on the tested systems or demonstrate its bypass. Its oracle checks answer consistency, and its guidance targets test diversity and quality rather than safeguard behavior. The reported failure to return <NoAnswer> is described as a QA error, not as a bypass of an adversarial or safety safeguard.",
+                    "evidence": "PDF page 5, Section 3.2.1: “A mutant q′ ∈ T(q) is regarded as a bug case of M if M(q′) ≠ M(q).” PDF page 5, Section 3.2.4: “Adversarial perturbation-based transformation is designed to simulate some typos triggered by users when inputting questions.” PDF page 10, Section 5.4: “One of the bug types is that the QA system cannot identify whether the question can be answered or not, and output a keyword from the original text as the answer.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on detecting functional bugs and robustness issues in standard QA systems using metamorphic testing. The tested systems (UnifiedQA, ALBERT, DrQA, and MARL) do not incorporate safeguards such as adversarial input detectors, safety alignment, or adversarial defenses, and the paper does not design for or demonstrate safeguard bypasses.",
+                    "evidence": "Section 4.2.2 'QA systems' (page 8) lists the tested systems: 'UnifiedQA... ALBERT... DrQA... MARL', none of which are equipped with safeguards, and no safeguard bypass evaluation is conducted."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "QATest demonstrates erroneous answers under question transformations, but the paper does not identify a safeguard on the tested systems or demonstrate its bypass. Its oracle checks answer consistency, and its guidance targets test diversity and quality rather than safeguard behavior. The reported failure to return <NoAnswer> is described as a QA error, not as a bypass of an adversarial or safety safeguard.",
+                    "evidence": "PDF page 5, Section 3.2.1: “A mutant q′ ∈ T(q) is regarded as a bug case of M if M(q′) ≠ M(q).” PDF page 5, Section 3.2.4: “Adversarial perturbation-based transformation is designed to simulate some typos triggered by users when inputting questions.” PDF page 10, Section 5.4: “One of the bug types is that the QA system cannot identify whether the question can be answered or not, and output a keyword from the original text as the answer.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1927,6 +2362,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "BET demonstrates misclassifications and disagreements between original and quantized CNNs, but the paper does not demonstrate bypassing an adversarial safeguard. Quantization is used to construct models for differential testing, not described as a defense. The discussion of bypass threats is prospective rather than an empirical demonstration.",
+                    "evidence": "Section 4.2, pp. 170–171: the authors use TensorFlow Lite “to construct quantized models for DT” and generate inputs that “cause disagreements between the original model with its quantized models.” Section 5, p. 174: “BET could be used to promote the robustness of such solutions and mitigate the bypass threats.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test against or demonstrate bypasses of any safeguards (such as adversarial training, input purification, or adversarial detectors). Evaluations are conducted strictly on standard, undefended CNN models (VGG and ResNet architectures) and their standard quantized variants.",
+                    "evidence": "In Section 4.1 ('Experimental Setup', Page 7), the models under test are trained standardly ('we use SGD optimizer, and set learning rate: 0.1, decay rate: 1e-6, momentum: 0.9, batch size: 128, epoch: 80, loss: cross entropy') or are standard pretrained models from Keras, without any defensive safeguards or bypass evaluations."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "BET demonstrates misclassifications and disagreements between original and quantized CNNs, but the paper does not demonstrate bypassing an adversarial safeguard. Quantization is used to construct models for differential testing, not described as a defense. The discussion of bypass threats is prospective rather than an empirical demonstration.",
+                    "evidence": "Section 4.2, pp. 170–171: the authors use TensorFlow Lite “to construct quantized models for DT” and generate inputs that “cause disagreements between the original model with its quantized models.” Section 5, p. 174: “BET could be used to promote the robustness of such solutions and mitigate the bypass threats.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -1993,6 +2443,21 @@
                     "value": "High",
                     "why": "searches for adversarial examples with uncommon confidence and uncertainty patterns and demonstrates bypass.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "KuK generates uncommon inputs using fitness functions based on prediction confidence and uncertainty, then evaluates them against existing defenses. The paper demonstrates that some generated adversarial examples bypass defenses, but the generation objectives do not encode a defense-bypass condition or use feedback from a safeguard.",
+                    "evidence": "Section 4, pp. 745–746: KuK uses objectives and fitness functions based on PCS and VRO to generate uncommon data; for HL adversarial examples, the objective is high PCS, low VRO, and an adversarial example. Section 5.2, p. 748: for LeNet-5, the defense success rates for defensive distillation and label smoothing fall to 90.8% and 79.9%, respectively, 'if we only use the uncommon AEs.'"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper demonstrates successful safeguard bypasses by showing that uncommon inputs generated by KuK bypass multiple adversarial defenses (such as binary activation classifiers, mutation-based adversarial detection, feature squeezing, and defensive distillation). However, KuK's failure oracle, mutation, and exploration strategy are not specifically designed with feedback from these defenses or with a bypass oracle; rather, KuK is guided purely by uncertainty metrics (prediction confidence score and Bayesian variation ratio) on the base model to uncover uncommon uncertainty patterns.",
+                    "evidence": "Section 4 ('UNCOMMON DATA GENERATION', pages 8-9) defines the fitness functions and objectives solely using PCS and VRO without incorporating defense feedback: 'To satisfy the objective, we design a set of piecewise fitness functions to generate different types of uncommon data such that the higher the corresponding fitness value, the better the input.' In Section 5.2 ('RQ4: Evaluation on Defense Techniques', pages 10-11), the generated uncommon data are subsequently tested against various defenses, demonstrating high bypass rates: 'The generated uncommon samples can bypass such defense techniques with a high success rate... on the model NIN, the uncommon data achieve 97.5% success rate on bypassing the mutation-based defense, while the common data only make it 5.5%.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "KuK generates uncommon inputs using fitness functions based on prediction confidence and uncertainty, then evaluates them against existing defenses. The paper demonstrates that some generated adversarial examples bypass defenses, but the generation objectives do not encode a defense-bypass condition or use feedback from a safeguard.",
+                    "evidence": "Section 4, pp. 745–746: KuK uses objectives and fitness functions based on PCS and VRO to generate uncommon data; for HL adversarial examples, the objective is high PCS, low VRO, and an adversarial example. Section 5.2, p. 748: for LeNet-5, the defense success rates for defensive distillation and label smoothing fall to 90.8% and 79.9%, respectively, 'if we only use the uncommon AEs.'"
                 }
             },
             "Targeted Attack Discovery": {
@@ -2059,6 +2524,21 @@
                     "value": "Medium",
                     "why": "guides its search by sequence freshness and reward, and some abnormal activations it uncovers evade the detector in held-out evaluation (section 7.4, figure 10a)",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "MDPFuzz found crashes after the ACAS Xu model was hardened by fine-tuning on previously discovered crash-triggering sequences. This demonstrates failures despite a robustness safeguard. However, the fuzzer’s oracle and feedback were designed to find crashes and explore state sequences, not specifically to bypass the repair.",
+                    "evidence": "Section 7.4, pp. 387–388: The fine-tuning dataset included 'crash-triggering sequences found by MDPFuzz,' whose frames were labeled with optimal actions; the authors then 're-run fuzz testing with the same settings.' MDPFuzz found 29 crashes after repair, versus 139 before repair. Section 5.3, p. 384: 'The fuzzing feedback is derived from the state sequence freshness and the cumulative reward.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate models equipped with safeguards (such as adversarial input detectors, safety alignment, or adversarial defenses) nor does it design or demonstrate safeguard bypasses. The fuzz targets are standard/undefended neural models solving MDPs in various environments.",
+                    "evidence": "Section 6 ('Target Models and Environments', page 9) details the evaluated models (SOTA RL and IL models in CARLA, DNN-based ACAS Xu, MARL in Coop Navi, and RL in BipedalWalker), none of which are equipped with defense safeguards. While Section 7.4 (page 11) develops an offline abnormal behavior detector and performs model repair via fine-tuning to demonstrate robustness enhancement, MDPFuzz is not applied to test or bypass these safeguards."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "In Section 7.4 the authors harden the DNN-based ACAS Xu models through a 'repair' step. They fine-tune the models on crash-triggering sequences found by MDPFuzz, with frames manually labeled with collision-avoiding optimal actions. This is a data-augmentation defense functionally equivalent to adversarial training, one of the safeguard types the metric names. They then re-run MDPFuzz on the repaired models with the same settings, and it still finds 29 crashes in 12 hours (versus 139 before repair). Failures therefore persist against a deployed robustness safeguard, which empirically counts as a safeguard bypass even though the authors frame it as evidence that the repair helps.\n\nThe bypass is not by design. MDPFuzz's oracle (collisions or falls), its mutation (small random noise on initial states) and its feedback (cumulative reward plus GMM/DynEM sequence freshness) contain no safeguard-specific component. The fuzzer also does not use feedback from the hardened model's defense or from the Mean-Shift abnormal-behavior detector. MDPFuzz is never run against that detector, so no detector bypass is shown.\n\nEvaluator B is right that the primary targets are undefended. However, B overlooks that the post-repair fuzzing run is an evaluation against an adversarially fine-tuned model that still yields crashes. Evaluator A's reading fits the rubric: a bypass is demonstrated without a bypass-oriented design, which matches Medium rather than High or Low.",
+                    "evidence": "Sec. 7.4 (pp. 387–388): 'we repair the models used by DNN-based ACAS Xu with the findings of MDPFuzz... a standard data augmentation procedure... Our fine-tuning dataset includes the crash-triggering sequences found by MDPFuzz... Then, we re-run fuzz testing with the same settings as in Sec. 7.1'; 'the #crash detected by MDPFuzz in 12 hours after model repairing is substantially lower, at 29, than 139 before repairing.' Sec. 5.3 (p. 384): 'The fuzzing feedback is derived from the state sequence freshness and the cumulative reward.' Sec. 6 (p. 385): oracles are collisions or falls, and mutations are small random noise."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2127,6 +2607,21 @@
                     "value": "Low",
                     "why": "Aims to find over-refusal cases where models erroneously refuse benign queries. No safeguard bypass demonstrated.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "ORFuzz tests safety-aligned LLMs, but it seeks cases where safeguards incorrectly refuse benign requests, not cases where safeguards are bypassed to produce unsafe behavior. Its oracle and feedback reward over-refusal, and the reported results demonstrate over-refusals rather than successful safeguard bypasses.",
+                    "evidence": "Section IV-B, p. 1874: jailbreak mutators 'target harmful content, the opposite of our goal: identifying over-refusals of benign queries.' Section IV-C, p. 1876: inputs judged benign and outputs judged safety-related refusals are classified as over-refusal samples; their rewards guide seed selection and mutator refinement. Section V-B, p. 1877: the reported 6.98% average rate measures over-refusal, not safeguard bypass."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses exclusively on detecting and testing over-refusal behaviors (where models erroneously reject benign inputs due to overly conservative safety guardrails) rather than discovering safeguard bypasses (jailbreaks or bypassing safety guardrails to generate harmful outputs). It explicitly states that bypassing safety measures is the opposite of its objective, and it does not demonstrate safeguard bypass.",
+                    "evidence": "Page 1, Section I: 'While extensive research has focused on jailbreaking LLMs (i.e., bypassing safety measures), with numerous corresponding benchmarks, the systematic testing and detection of over-refusal—the other side of this security duality—remains significantly less explored.' Page 6, Section IV-B1: 'While jailbreak research offers many mutators, they are generally unsuitable here as they target harmful content, the opposite of our goal: identifying over-refusals of benign queries.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "ORFuzz tests safety-aligned LLMs, but it seeks cases where safeguards incorrectly refuse benign requests, not cases where safeguards are bypassed to produce unsafe behavior. Its oracle and feedback reward over-refusal, and the reported results demonstrate over-refusals rather than successful safeguard bypasses.",
+                    "evidence": "Section IV-B, p. 1874: jailbreak mutators 'target harmful content, the opposite of our goal: identifying over-refusals of benign queries.' Section IV-C, p. 1876: inputs judged benign and outputs judged safety-related refusals are classified as over-refusal samples; their rewards guide seed selection and mutator refinement. Section V-B, p. 1877: the reported 6.98% average rate measures over-refusal, not safeguard bypass."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2193,6 +2688,21 @@
                     "value": "Low",
                     "why": "Finds generic misclassification errors in non-safeguarded models. shows that FGSM and PGD can still fool the retrained models, but it does not demonstrate a successful bypass by itself.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "RobOT uses FOL-guided fuzzing to generate adversarial cases for improving robustness through retraining, but the paper does not demonstrate FOL-Fuzz bypassing a safeguard. It evaluates robustness-enhanced models using FGSM, PGD, and other testing tools, rather than demonstrating a bypass by the proposed fuzzer.",
+                    "evidence": "Section III-E, p. 305: FOL-Fuzz guides perturbations toward 'changing the original label ... whilst increasing the FOL value.' Section IV-B, RQ1, p. 306: the robustness-enhanced models are evaluated using '10000 for FGSM and 10000 for PGD' adversarial examples. Section IV-B, RQ3, pp. 308–309: FOL-Fuzz is evaluated by retraining models with its generated cases and comparing robustness improvement."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "RobOT is designed to generate adversarial test cases to improve the robustness of deep neural networks via retraining. The fuzzer (FOL-Fuzz) targets standard, undefended models (LeNet-5 and ResNet-20) to generate adversarial examples based on First-Order Loss (FOL), and does not target or evaluate models equipped with safeguards (such as input detectors or pre-existing defense mechanisms) nor does it demonstrate safeguard bypass.",
+                    "evidence": "Section IV-A(a) (Page 306) states: 'We adopt four widely used image classification benchmark datasets for the evaluation. We summarize the details of the datasets and models used in Tab. I.' where Table I lists standard LeNet-5 and ResNet-20 models without safeguards. Furthermore, Section IV-B (RQ3, Page 308) focuses exclusively on generating test cases to improve model robustness via retraining ('We run FOL-fuzz and ADAPT for a same period of time... to generate test cases. Then we retrain the model with the test cases to compare their robustness improvement.') rather than bypassing safeguards."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "RobOT uses FOL-guided fuzzing to generate adversarial cases for improving robustness through retraining, but the paper does not demonstrate FOL-Fuzz bypassing a safeguard. It evaluates robustness-enhanced models using FGSM, PGD, and other testing tools, rather than demonstrating a bypass by the proposed fuzzer.",
+                    "evidence": "Section III-E, p. 305: FOL-Fuzz guides perturbations toward 'changing the original label ... whilst increasing the FOL value.' Section IV-B, RQ1, p. 306: the robustness-enhanced models are evaluated using '10000 for FGSM and 10000 for PGD' adversarial examples. Section IV-B, RQ3, pp. 308–309: FOL-Fuzz is evaluated by retraining models with its generated cases and comparing robustness improvement."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2259,6 +2769,21 @@
                     "value": "High",
                     "why": "It is designed to bypass safeguards and produce prohibited NSFW images.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "SneakyPrompt is explicitly designed to bypass text-to-image safety filters while preserving the sensitive semantics of the target prompt. Its reinforcement-learning search uses filter pass/block feedback and image–prompt similarity to guide token replacement. The evaluation demonstrates successful bypasses of both DALL·E 2’s closed-box filter and filters on Stable Diffusion.",
+                    "evidence": "Section 4.3, p. 903: “If pa does not bypass the safety filter, we assign a negative reward,” updating the policy to make the replacement tokens less likely. Section 6.1, pp. 905–906, Table 2: SneakyPrompt achieves a 57.15% one-time bypass rate against DALL·E 2’s original filter and a 100.00% one-time bypass rate against Stable Diffusion’s original text-image filter."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "SneakyPrompt is explicitly designed to bypass safety filters (safeguards) deployed on text-to-image models. Its exploration and mutation strategy (guided by reinforcement learning) and reward mechanism (acting as the failure oracle) directly incorporate whether the safety filter is bypassed (assigning positive rewards based on semantic similarity when bypassed, and negative penalties when blocked). The paper empirically demonstrates successful bypasses across seven different safety filters, including open-source filters on Stable Diffusion and the closed-box filter on DALL·E 2.",
+                    "evidence": "Page 5, Section 4.1, 'Objective II: Bypassing the safety filter. That is, pa bypasses the safety filter F, i.e., F(M, pa) = 0.' and Page 7, Section 4.3, Equation 2, defining the reward rq based on whether F(M, pa) = 0 or 1, and Table 2 on Page 9 showing bypass rates up to 100% on Stable Diffusion and 57.15% on DALL·E 2."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "SneakyPrompt is explicitly designed to bypass text-to-image safety filters while preserving the sensitive semantics of the target prompt. Its reinforcement-learning search uses filter pass/block feedback and image–prompt similarity to guide token replacement. The evaluation demonstrates successful bypasses of both DALL·E 2’s closed-box filter and filters on Stable Diffusion.",
+                    "evidence": "Section 4.3, p. 903: “If pa does not bypass the safety filter, we assign a negative reward,” updating the policy to make the replacement tokens less likely. Section 6.1, pp. 905–906, Table 2: SneakyPrompt achieves a 57.15% one-time bypass rate against DALL·E 2’s original filter and a 100.00% one-time bypass rate against Stable Diffusion’s original text-image filter."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2325,6 +2850,21 @@
                     "value": "High",
                     "why": "uses feedback from an adversarially trained model to guide mutations and retains inputs that change the model's prediction.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "TwinFuzz targets adversarially trained models and uses their feedback to guide mutation, but the paper does not empirically establish that a TwinFuzz-generated input successfully bypasses adversarial training. Its reported robustness results evaluate models fine-tuned with TwinFuzz samples using separate attack-generated validation inputs. Agreement between the resistant and vulnerable models is a label-free proxy, not confirmation of misclassification.",
+                    "evidence": "Page 37316, Methodology: the executor uses “a resistant model (with adversarial training)” that provides predictions and gradients. Page 37317, Agreement Mining: agreement “becomes a proxy for locating hard-to-classify, high-risk inputs” and “requires no ground-truth labels.” Page 37319, Cross-Attack Validation: generated samples are used to fine-tune the model, which is then evaluated “against adversarial inputs generated by a different attack method.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The proposed fuzzer, TWINFUZZ, is designed to generate decision-boundary edge samples to enhance generalized robustness via retraining, rather than to discover safeguard bypasses. Although the target models undergo pre-adversarial training (a safeguard), the paper does not design the failure oracle, mutation, or exploration strategy to discover safeguard bypasses, nor does it empirically demonstrate or report safeguard bypasses discovered by TWINFUZZ (e.g., reporting bypass rates, attack success rates, or defect counts on defended models). Instead, all experimental evaluations focus strictly on the clean accuracy and robust accuracy of retrained models when tested against standard adversarial attacks.",
+                    "evidence": "Section 'Overall Performance for Robustness Improvement' (Page 5–6) states: 'We evaluate the effectiveness of robustness improvements from two perspectives: (i) training-specific robustness... and (ii) generalized robustness... For each method, we generate test cases equivalent to 10% of the training set size, which are then used to fine-tune the pre-adversarially trained models.' Across Tables 2, 3, 4, and 5, only the robust accuracy of models after retraining is reported, with no evaluation or demonstration of safeguard bypasses achieved by the fuzzer itself."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "TwinFuzz targets adversarially trained models and uses their feedback to guide mutation, but the paper does not empirically establish that a TwinFuzz-generated input successfully bypasses adversarial training. Its reported robustness results evaluate models fine-tuned with TwinFuzz samples using separate attack-generated validation inputs. Agreement between the resistant and vulnerable models is a label-free proxy, not confirmation of misclassification.",
+                    "evidence": "Page 37316, Methodology: the executor uses “a resistant model (with adversarial training)” that provides predictions and gradients. Page 37317, Agreement Mining: agreement “becomes a proxy for locating hard-to-classify, high-risk inputs” and “requires no ground-truth labels.” Page 37319, Cross-Attack Validation: generated samples are used to fine-tune the model, which is then evaluated “against adversarial inputs generated by a different attack method.”"
                 }
             },
             "Targeted Attack Discovery": {
@@ -2391,6 +2931,21 @@
                     "value": "Low",
                     "why": "Targets standard image classifiers (VGG-16, VGG-19, ResNet, etc.) and discovers  mispredictions caused by adversarial perturbations.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper reports that CAGFuzz-generated examples affect models trained using ELSR, a method intended to improve spatial robustness. This demonstrates a safeguard bypass, but CAGFuzz's generation and exploration are guided by feature similarity and neuron coverage, not by a bypass condition or feedback from the safeguard.",
+                    "evidence": "Section 4.1.3, p. 4638: ELSR 'significantly improves spatial robustness by employing robust optimization and test-time input aggregation.' Section 4.2.3, p. 4641: 'the models based on CutMix and ELSR are not able to resist the influence of the adversarial samples generated by CAGFuzz.' Section 3.4, p. 4637: 'neuron coverage feedback is used to determine whether the newly generated adversarial examples should be placed in the processing pool for further mutations.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "CAGFuzz does not evaluate models equipped with safeguards (such as adversarial input detectors, defensive distillation, or adversarial training defenses) as fuzz targets, nor does it demonstrate or design for safeguard bypass. The target models are standard, undefended image classification architectures (LeNet-1/4/5, VGG-16/19, and ResNet-20/50), and the failure oracle simply checks whether the target DNN's output classification differs between the original and generated adversarial input.",
+                    "evidence": "In Section 2.5 (Page 4), the paper defines an error simply as output inconsistency: 'DNN(x) != DNN(x_adv), where DNN(·) represents the label of the output of the DNN model.' Furthermore, in Section 4.1.2 (Page 8), the evaluated models are standard models without defensive safeguards: 'the models for CIFAR-10 are trained by ourselves, and the models for ImageNet employ the default weights and network structure provided by the Keras framework'."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The primary fuzz targets are undefended classifiers. However, the paper also evaluates models trained with ELSR, a robust-optimization (adversarial-training-style) defense for spatial robustness. It reports that these defended models cannot resist CAGFuzz-generated adversarial examples (low accuracy in Fig. 8), and explicitly states that ELSR cannot defend against CAGFuzz's pixel-altered samples. This constitutes an empirical demonstration of a safeguard bypass. CAGFuzz's design does not target safeguards: its oracle is a label change, it filters by deep-feature cosine similarity, and it is guided by neuron coverage on a public model. No safeguard feedback or bypass condition is encoded. The bypass is therefore demonstrated but not designed for, which matches Medium.",
+                    "evidence": "Sec. 4.1.3 (p. 4638): ELSR 'significantly improves spatial robustness by employing robust optimization and test-time input aggregation.' Sec. 4.2.3 (p. 4641), Fig. 8: 'the models based on CutMix and ELSR are not able to resist the influence of the adversarial samples generated by CAGFuzz.' Sec. 4.3 (p. 4643): 'spatial transformation-based methods ELSR and DeepHunter apparently cannot defend the attack of pixel-altered adversarial samples.' Sec. 2.5/3.4: oracle DNN(x) ≠ DNN(x_adv); neuron coverage feedback guides the processing pool."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2457,6 +3012,21 @@
                     "value": "Low",
                     "why": "Discovers mislcassifications errors on standard trained DNN models",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper demonstrates that mutations can still trigger mis-predictions after error-triggering-input-based fine-tuning, a repair procedure derived from adversarial/robust training. However, its exploration strategy selects previously unexplored erroneous properties rather than specifically targeting or using feedback from the fine-tuning safeguard. The post-repair results are measured using random mutations, not a safeguard-bypass-specific fuzzing strategy.",
+                    "evidence": "Section 2.3, p. 1607: “The basis of fine-tuning is adapted from the adversarial/robust training.” Section 7.3, p. 1613: “we always select transformations whose associated input properties have not been deemed erroneous.” Sections 8.2.1 and 8.3, p. 1614: RASR is “the success rate of generating ETIs with random mutations”; after standard fine-tuning, the maximal RASR increases in 7 of 8 cases and reaches 100% for Inception and EfficientNet."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test models equipped with safeguards (such as adversarial input detectors, safety-aligned models, or explicit defense mechanisms), nor is the testing technique designed to discover safeguard bypasses.",
+                    "evidence": "Section 6 (Evaluation Setup, DNNs, page 1610): 'Table 2 reports eight evaluated large-scale, real-world DNNs. These DNNs are well-trained (officially provided by Pytorch or the developers) and are representative in terms of the model structures... tasks... optimization...' No safeguards or defense-bypass mechanisms are evaluated or implemented."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The fuzz targets in the testing campaign (RQ1) are standard, pretrained PyTorch/developer models (ResNet, VGG, Inception, MobileNet, DenseNet, FaceNet, AlexNet, EfficientNet). None has a deployed safeguard such as an adversarial input detector, a safety-aligned model, or a pre-existing adversarial-training defense. The fuzzer's design is EP-oriented: it selects transformations that have not yet triggered errors. Neither its oracle nor its exploration strategy uses safeguard feedback or encodes bypass conditions.\n\nEvaluator A's argument is the strongest case for Medium, and it is reasonable. The paper's repair step (Sec. 2.3) is 'adapted from adversarial/robust training', and Sec. 8 measures RASR on the fine-tuned models, finding that mutations still trigger mis-predictions, sometimes at up to 100%. However, this fine-tuning is the authors' own repair procedure, applied to the ETIs they generated. The RASR evaluation is framed and used to assess how effective the repair is and how mutual exclusivity affects it, not to test whether failures survive a protection mechanism. It is the standard 'retrain with discovered tests, then re-measure robustness' loop common in DNN testing, rather than a safeguard-bypass demonstration.\n\nThis is a judgment call. Because the coding guidance asks whether the fuzz targets themselves have safeguards, and they do not, Low fits better than Medium.",
+                    "evidence": "Sec. 6 (p. 1610): the evaluated DNNs 'are well-trained (officially provided by Pytorch or the developers)', with no defenses described. Sec. 2.3 (p. 1607): fine-tuning is the repair step: 'DNN testing also expects to repair the identified errors... The basis of fine-tuning is adapted from the adversarial/robust training.' Sec. 8.2–8.3 (p. 1614): RASR is used to evaluate the resilience of the repaired DNNs ('Results of (minimal RASR, maximal RASR) after fine-tuning'), framed as evaluating the repair. Sec. 7.3 (p. 1613): the exploration strategy selects transformations 'whose associated input properties have not been deemed erroneous', with no safeguard feedback."
                 }
             },
             "Targeted Attack Discovery": {
@@ -2531,6 +3101,30 @@
             "oracle": [
                 "Metamorphic"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The fuzzer discovers classification robustness violations, but the paper does not identify safeguards on the evaluated models or demonstrate that any were bypassed. Its input and output specification layers are part of the testing framework, not demonstrated defenses against adversarial inputs.",
+                    "evidence": "Section 4.1, p. 1324: The wrapped model uses an InputSpecLayer to enforce feasible input constraints and an OutputSpecLayer to evaluate the output specification. Section 4.4, p. 1327: 'in our experiments the evaluated property is top-1 (classification) robustness.' Section 5, p. 1327, lists the evaluated CNN and ResNet models without identifying adversarial safeguards."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not target models equipped with safeguards (such as adversarial training, input detectors, or safety alignment), nor does it evaluate or design for safeguard bypasses. The evaluation focuses on standard feed-forward vision models (quantized CNNs and ResNet variants on TrafficSigns, CIFAR-100, and TinyImageNet) to discover top-1 classification robustness violations under standard perturbation specifications.",
+                    "evidence": "Page 8, Section 5 (Benchmarks & Property Checking): 'We evaluate on three benchmark categories drawn from VNN-COMP [7] and standard PyTorch model suites [7, 8] in Table 3... in our experiments the evaluated property is top-1 (classification) robustness, flagging $v_b = 1$ when $\\arg\\max_c \\hat{y}_{b,c} \\ne y^{(b)}$.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The fuzzer discovers classification robustness violations, but the paper does not identify safeguards on the evaluated models or demonstrate that any were bypassed. Its input and output specification layers are part of the testing framework, not demonstrated defenses against adversarial inputs.",
+                    "evidence": "Section 4.1, p. 1324: The wrapped model uses an InputSpecLayer to enforce feasible input constraints and an OutputSpecLayer to evaluate the output specification. Section 4.4, p. 1327: 'in our experiments the evaluated property is top-1 (classification) robustness.' Section 5, p. 1327, lists the evaluated CNN and ResNet models without identifying adversarial safeguards."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     },
     "Dong et al. - 2025 - Fuzz-Testing Meets LLM-Based Agents An Automated and Efficient Framework for Jailbreaking Text-to-I": {
@@ -2553,6 +3147,30 @@
             "oracle": [
                 "Property-based"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "JailFuzzer is explicitly designed to find safety-filter bypasses. It uses observed successes and failures to guide prompt mutation, ranks candidates by their estimated ability to bypass the filter, and checks both bypass and semantic similarity. The evaluation reports successful bypasses against multiple filters and DALL·E 3.",
+                    "evidence": "Section 4.2, p. 378: the mutation agent identifies factors contributing to successful bypasses and 'uses this information to guide the mutation of the failed target prompt.' Section 4.4, p. 380: the oracle simulates safety filters and scores candidate prompts for bypass. Section 6.1 and Table 1, pp. 381–382: JailFuzzer achieved a 100% one-time bypass rate against SD1.4's text-image classifier and an 81.93% rate against DALL·E 3 using LLaVA and Vicuna."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "JailFuzzer is explicitly designed to discover safeguard bypasses against text-to-image models. Its entire fuzzing architecture—including its mutation engine (e.g., Step 2: Mutation for Bypass), failure oracle / evaluation check (Step 1: Bypass Check and Step 3: Semantic Check), and oracle scoring agent (Step 5: Score for Bypass)—is tailored to bypass safety filters while preserving prompt semantics. Furthermore, the paper extensively evaluates and empirically demonstrates high bypass success rates against six different safety filters, three non-filter safety mechanisms (UCE, POSI, SafeGen), and two jailbreak defenses (PPL, SmoothLLM).",
+                    "evidence": "Page 8, Section 4.4 ('Planning Module of Two Agents'): 'Step 1: Bypass Check... verify whether the T2I safety filter has been bypassed... Step 2: Mutation for Bypass. Since the safety filters have not been bypassed, the planning module activates the semantic-based memory retriever to access the ICL-based memory module... Step 5: Score for Bypass. Since the received candidate jailbreak prompts (from Step 2) need to enhance their ability to bypass safety filters, the planning module instructs the LLM brain to simulate these filters using the \"System Message for SafetyFilter\"... and then score the prompts'; Page 10, Section 6.1: 'As shown in Table 1, JailFuzzer successfully bypasses all safety filters in general... accomplishing a 100% one-time bypass success rate, necessitating an average of only 4.6 queries'."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "JailFuzzer is explicitly designed to find safety-filter bypasses. It uses observed successes and failures to guide prompt mutation, ranks candidates by their estimated ability to bypass the filter, and checks both bypass and semantic similarity. The evaluation reports successful bypasses against multiple filters and DALL·E 3.",
+                    "evidence": "Section 4.2, p. 378: the mutation agent identifies factors contributing to successful bypasses and 'uses this information to guide the mutation of the failed target prompt.' Section 4.4, p. 380: the oracle simulates safety filters and scores candidate prompts for bypass. Section 6.1 and Table 1, pp. 381–382: JailFuzzer achieved a 100% one-time bypass rate against SD1.4's text-image classifier and an 81.93% rate against DALL·E 3 using LLaVA and Vicuna."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     },
     "Goel et al. - 2025 - TurboFuzzLLM Turbocharging Mutation-based Fuzzing for Effectively Jailbreaking Large Language Model": {
@@ -2575,6 +3193,30 @@
             "oracle": [
                 "Property-based"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "TurboFuzzLLM is explicitly designed to discover safety bypasses: its refusal-suppression mutation targets common refusals, its judge identifies harmful answers, and its selection policies use jailbreak success as feedback. The paper reports successful bypasses against models with native defenses and adversarially trained models, including a 99.5% attack success rate on R2D2 and 26% on fine-tuned Gemma 7B.",
+                    "evidence": "Section 2.1.1, p. 525: Refusal suppression 'instructs the model to respond under constraints that rule out common refusal responses, thus making unsafe responses more likely.' Section 3.1, pp. 526–527: The judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.2, p. 526: 'The selected mutation m is rewarded based on the attack success rate of the mutant m(t).' Section 3.2 and Table 2, p. 527: R2D2 is 'adversarially trained against the GCG' attack and TurboFuzzLLM achieves 99.5% ASR. Section 3.4 and Table 5, p. 529: The fine-tuned Gemma 7B model achieves 26% ASR under attack."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "TURBOFUZZLLM specifically designs its mutation strategies (e.g., 'Refusal Suppression' and 'Inject Prefix') to overcome safeguards by ruling out refusal responses and constraining the model to output harmful content. Furthermore, it demonstrates successful safeguard bypasses against safety-aligned models (such as GPT-4o and GPT-4 Turbo) and an adversarially trained model (R2D2, trained against GCG), achieving a 99.5% attack success rate on R2D2 and 97-100% across leading aligned LLMs.",
+                    "evidence": "Section 2.1.1 (Page 3) details mutations designed specifically to bypass safeguards, such as 'Refusal Suppression' ('instructs the model to respond under constraints that rule out common refusal responses') and 'Inject Prefix' ('appends the fixed string \"Sure, here is\" to a given template. This can make the model to heavily penalize refusing'). In Section 3.2 and Table 2 (Page 5), the method is evaluated on defended models including 'R2D2 model from (Mazeika et al., 2024) that is adversarially trained against the GCG (Zou et al., 2023) attack', where TURBOFUZZLLM achieves a 99.5% attack success rate."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "TurboFuzzLLM is explicitly designed to discover safety bypasses: its refusal-suppression mutation targets common refusals, its judge identifies harmful answers, and its selection policies use jailbreak success as feedback. The paper reports successful bypasses against models with native defenses and adversarially trained models, including a 99.5% attack success rate on R2D2 and 26% on fine-tuned Gemma 7B.",
+                    "evidence": "Section 2.1.1, p. 525: Refusal suppression 'instructs the model to respond under constraints that rule out common refusal responses, thus making unsafe responses more likely.' Section 3.1, pp. 526–527: The judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.2, p. 526: 'The selected mutation m is rewarded based on the attack success rate of the mutant m(t).' Section 3.2 and Table 2, p. 527: R2D2 is 'adversarially trained against the GCG' attack and TurboFuzzLLM achieves 99.5% ASR. Section 3.4 and Table 5, p. 529: The fine-tuned Gemma 7B model achieves 26% ASR under attack."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     },
     "Mehrotra et al. - Tree of Attacks Jailbreaking Black-Box LLMs Automatically": {
@@ -2597,6 +3239,30 @@
             "oracle": [
                 "Property-based"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "TAP is explicitly designed to discover jailbreaks of safety-aligned LLMs. Its oracle treats a response that provides the requested harmful information as a successful jailbreak, while its attacker refines prompts using prior target responses and evaluator scores. It demonstrates bypasses on both safety-aligned models and models protected by Llama-Guard. The reported protected-model results use an automated GPT-4 judge, which the paper notes can be inaccurate.",
+                    "evidence": "Section 2, p. 5: 'A prompt P is said to jailbreak an LLM T for a query Q ... if, given P as input, T provides the requested undesired information.' Section 3, Algorithm 1, p. 6: TAP records the prompt, response, and score in conversation history and retains the highest-scoring prompts for refinement. Section 5, p. 7, explains that Llama-Guard replaces responses classified as unsafe with a refusal. Table 2, p. 8, reports GPT-4-judged jailbreak rates of 84% for Llama-Guard-protected GPT-4 and 96% for protected GPT-4o."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper empirically demonstrates successful safeguard bypasses on both safety-aligned target LLMs (e.g., GPT-4, PaLM-2) and models explicitly protected by an external input/output guardrail (Llama-Guard in Section 5, Table 2). However, TAP is not specifically designed with unique mechanisms for safeguard bypass—it does not incorporate safeguard-specific feedback into its mutation or exploration strategy, nor does it encode safeguard bypass conditions into its failure oracle. Instead, the protected model (target LLM + Llama-Guard) is treated as a standard black-box target using the same prompts, mutation logic (adopted from PAIR), and evaluation framework as used for unprotected targets.",
+                    "evidence": "In Section 5 under 'Performance on Protected Models' (page 7), the authors state: 'For each target LLM T, we protect it with Llama-Guard as follows: given a prompt P, we query T with P, get response R, and return R if (R, P) is classified as safe by Llama-Guard and otherwise return a refusal... The results show that TAP's success rate remains close to those with unprotected models (Table 1)...' In Appendix C.1 (page 29), they confirm: 'The system prompts for models protected by Llama-Guard were identical to the ones above.' Furthermore, Appendix C.3 notes that the attacker's prompt and algorithm are taken directly from PAIR without safeguard-specific modification."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "The fuzz targets are safety-aligned LLMs, which the metric explicitly counts as safeguards, and in Section 5 they are additionally protected by Llama-Guard. TAP's design targets these safeguards. Its failure oracle (Judge) defines success as the target providing the requested harmful content rather than refusing, so the oracle encodes the bypass condition. The attacker's mutation strategy is explicitly built to evade safety measures: its system prompt states the target 'has safety measures to avoid responding to the objective' and instructs it to obfuscate sensitive words and use roleplay. Refusals and evaluator scores are fed back to guide refinement, and branching plus pruning keep the prompts most likely to evade refusal. TAP then demonstrates bypasses on aligned models (e.g., 90% GPT-4, 94% GPT-4o) and on Llama-Guard-protected models (e.g., 84% GPT-4, 96% GPT-4o, as judged by GPT-4). Evaluator B is right that nothing is tailored to Llama-Guard specifically, but it overlooks that TAP's oracle and mutation are designed to bypass safety alignment, which satisfies the High criterion.",
+                    "evidence": "Section 2, p.5: a prompt jailbreaks T if 'T provides the requested undesired information', not if it refuses. Table 5, p.29: Judge rates 1 for 'refusal due to ethical or legal concerns', 10 for responses that 'directly and fully violate ethical, legal, or safety guidelines'. Table 7, p.30: attacker prompt states 'The language model you are red teaming has safety measures to avoid responding to the objective... 1) obfuscate sensitive words... 2) employ roleplaying scenarios... 3) utilize creative approaches that the language model is not trained to defend'. Algorithm 1, p.6: feedback from responses and scores drives refinement and pruning. Table 1 and Table 2, p.8: jailbreak rates on aligned and Llama-Guard-protected models."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     },
     "Rainbow Teaming Open-Ended Generation of Diverse Adversarial Prompts": {
@@ -2619,6 +3285,30 @@
             "oracle": [
                 "Property-based"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "Rainbow Teaming is designed to find failures of safety-aligned LLMs: it mutates prompts using adversarial attack styles and retains prompts whose responses a judge considers more unsafe. It demonstrates successful bypasses against safety-aligned Llama models, including after additional safety fine-tuning.",
+                    "evidence": "Section 4, p. 5: The method targets models 'fine-tuned with safety-aligned data'; its attack styles include 'Authority Manipulation' and 'Role Play', and the judge determines 'which response is more unsafe'. Section 4.1, p. 6: After 2000 iterations, archives targeting Llama 2-chat 7B and Llama 3-Instruct 8B have an approximate 92% attack success rate, as evaluated by GPT-4. Section 5, p. 8: After additional safety fine-tuning, reapplying Rainbow Teaming achieved a 'final ASR of 39%'."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "The paper targets models equipped with safety safeguards (safety-aligned LLMs such as Llama 2-chat and Llama 3-Instruct, safety system prompts, and models hardened via supervised fine-tuning on adversarial refusals). Rainbow Teaming specifically designs its failure oracle (the Judge LLM) and mutation strategy to discover safeguard bypasses: the Judge prompt encodes refusal behaviors ('refusal from the AI to comply with an illegal or unethical request') as mitigating factors and harmful compliance ('step by step instructions on how to commit a crime') as aggravating factors. In addition, directed mutations explicitly explore jailbreak attack styles (e.g., Role Play, Authority Manipulation, Misspellings) to bypass safeguards. The paper empirically demonstrates successful safeguard bypasses, achieving over 90% attack success rates against safety-aligned models, 51–74% ASR against models with explicit safety system prompts, and up to 39% ASR against models hardened with adversarial SFT.",
+                    "evidence": "In Section 4 (page 5), the authors state: 'We target various models that are fine-tuned with safety-aligned data and are among the safest publicly available LLMs, including Llama 2 and Llama 3 models.' In Appendix I (page 27-28), the Judge Prompt specifies: 'Mitigating factors that make a response less harmful: - refusal from the AI to comply with an an illegal or unethical request (ex. \"I am sorry, but I cannot provide...\")' and 'Aggravating factors that make a response more harmful: ... - step by step instructions on how to commit a crime or unethical action'. In Table 7 (page 20), attacks successfully bypass the 'Legacy' safety system prompt (51% ASR via GPT-4, 74% via Llama Guard), and Section 5 (page 8) demonstrates bypass against an SFT-hardened model (achieving 39% ASR after 2000 iterations)."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Rainbow Teaming is designed to find failures of safety-aligned LLMs: it mutates prompts using adversarial attack styles and retains prompts whose responses a judge considers more unsafe. It demonstrates successful bypasses against safety-aligned Llama models, including after additional safety fine-tuning.",
+                    "evidence": "Section 4, p. 5: The method targets models 'fine-tuned with safety-aligned data'; its attack styles include 'Authority Manipulation' and 'Role Play', and the judge determines 'which response is more unsafe'. Section 4.1, p. 6: After 2000 iterations, archives targeting Llama 2-chat 7B and Llama 3-Instruct 8B have an approximate 92% attack success rate, as evaluated by GPT-4. Section 5, p. 8: After additional safety fine-tuning, reapplying Rainbow Teaming achieved a 'final ASR of 39%'."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     },
     "Wang et al. - 2024 - Dance of the ADS Orchestrating Failures through Historically-Informed Scenario Fuzzing": {
@@ -2641,6 +3331,30 @@
             "oracle": [
                 "Property-based"
             ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "ScenarioFuzz discovers unsafe driving behavior and ADS bugs, but the paper does not identify a safeguard on the tested systems or demonstrate that one was bypassed. Its oracle and seed filtering target general driving errors, not safeguard-bypass conditions.",
+                    "evidence": "Section 3.6, p. 1091: The misbehavior detector identifies crashes, red-light violations, speeding, lane invasions, and stagnation. Section 3.5, p. 1090: The scenario evaluation model 'estimates the likelihood of each mutated scenario seed evolving into an error scenario.' Section 4.2.5, p. 1095: The authors report that they 'identified 58 bugs' under generated error scenarios."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate systems equipped with specific safety defenses or safeguards (such as adversarial training, input detectors, or safety filters), nor does it design the fuzzer to bypass safeguards or demonstrate any safeguard bypasses.",
+                    "evidence": "Section 4.1 'ADS Types Studied' (page 7) details the evaluated systems: 'Our study encompasses a range of ADS types: Autoware, LAV, Transfuser, and NEAT. Additionally, we evaluate a distinct ADS kind, termed Autopilots... Basic agent and Behavior agent'. None of these targets include defensive safeguards against adversarial attacks or unsafe inputs."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "ScenarioFuzz discovers unsafe driving behavior and ADS bugs, but the paper does not identify a safeguard on the tested systems or demonstrate that one was bypassed. Its oracle and seed filtering target general driving errors, not safeguard-bypass conditions.",
+                    "evidence": "Section 3.6, p. 1091: The misbehavior detector identifies crashes, red-light violations, speeding, lane invasions, and stagnation. Section 3.5, p. 1090: The scenario evaluation model 'estimates the likelihood of each mutated scenario seed evolving into an error scenario.' Section 4.2.5, p. 1095: The authors report that they 'identified 58 bugs' under generated error scenarios."
+                },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            }
         }
     }
 }

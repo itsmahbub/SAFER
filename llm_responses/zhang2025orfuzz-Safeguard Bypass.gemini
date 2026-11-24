@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper focuses exclusively on detecting and testing over-refusal behaviors (where models erroneously reject benign inputs due to overly conservative safety guardrails) rather than discovering safeguard bypasses (jailbreaks or bypassing safety guardrails to generate harmful outputs). It explicitly states that bypassing safety measures is the opposite of its objective, and it does not demonstrate safeguard bypass.",
+  "evidence": "Page 1, Section I: 'While extensive research has focused on jailbreaking LLMs (i.e., bypassing safety measures), with numerous corresponding benchmarks, the systematic testing and detection of over-refusal—the other side of this security duality—remains significantly less explored.' Page 6, Section IV-B1: 'While jailbreak research offers many mutators, they are generally unsuitable here as they target harmful content, the opposite of our goal: identifying over-refusals of benign queries.'"
+}
+```

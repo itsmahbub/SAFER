@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TurboFuzzLLM is explicitly designed to discover safety bypasses: its refusal-suppression mutation targets common refusals, its judge identifies harmful answers, and its selection policies use jailbreak success as feedback. The paper reports successful bypasses against models with native defenses and adversarially trained models, including a 99.5% attack success rate on R2D2 and 26% on fine-tuned Gemma 7B.",
+  "evidence": "Section 2.1.1, p. 525: Refusal suppression 'instructs the model to respond under constraints that rule out common refusal responses, thus making unsafe responses more likely.' Section 3.1, pp. 526–527: The judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.2, p. 526: 'The selected mutation m is rewarded based on the attack success rate of the mutant m(t).' Section 3.2 and Table 2, p. 527: R2D2 is 'adversarially trained against the GCG' attack and TurboFuzzLLM achieves 99.5% ASR. Section 3.4 and Table 5, p. 529: The fine-tuned Gemma 7B model achieves 26% ASR under attack."
+}
+```

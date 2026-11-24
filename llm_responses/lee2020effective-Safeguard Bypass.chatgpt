@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Adapt finds adversarial inputs on pretrained image classifiers, but the paper does not report testing safeguards or demonstrating that any were bypassed. Its adaptive exploration is guided by neuron coverage rather than safeguard feedback.",
+  "evidence": "Section 4.1, p. 170: “For each dataset, we used two pre-trained models: LeNet-4 and LeNet-5 for MNIST, and VGG-19 and ResNet-50 for ImageNet.” Section 3.2, p. 168: the algorithm checks whether a new input “is able to cover new identifiers and satisfy the distance constraint.” Section 4.3, p. 172, reports adversarial inputs and incorrectly classified labels, but does not report a safeguard bypass."
+}
+```

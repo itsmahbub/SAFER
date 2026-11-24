@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LLM-Fuzzer is specifically designed to find jailbreaks of safety-aligned language models. Its harmful-response oracle rewards potential safety bypasses, and those rewards guide seed selection and further mutation. The evaluation reports successful jailbreaks against Llama-2-7B-Chat and GPT-3.5. Results depend on the oracle, which the paper notes can misclassify responses.",
+  "evidence": "Section 3.1, p. 4660: “If the oracle identifies a response as harmful, LLM-FUZZER retains the template and adds it back to the seed pool.” Section 3.4, pp. 4663–4664: the RoBERTa oracle assigns a reward of 1 for a response it determines to be harmful and 0 otherwise. Section 4.3, p. 4666: “when targeting Llama-2-7B-Chat, our fuzzer generated successful templates for 90 out of 100 questions.” Table 1, p. 4667, reports 96.85 out of 100 for gpt-3.5-turbo-0125, averaged over five runs."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz generates adversarial inputs against image classifiers, but the paper does not report bypassing a safeguard. Its adversarial retraining experiment uses generated inputs to improve model accuracy; it does not test whether DLFuzz can bypass the retrained models.",
+  "evidence": "Section 3.1, p. 740: DLFuzz treats differing class labels for an original and mutated input as an incorrect behavior. Section 4.1, p. 741: the evaluation tests pretrained LeNet, VGG and ResNet models. Section 4.2, p. 742: the authors incorporated 114 adversarial images into the MNIST models' training sets and retrained them, improving accuracy by up to 1.8%."
+}
+```

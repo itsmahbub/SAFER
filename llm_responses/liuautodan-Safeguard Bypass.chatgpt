@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoDAN is designed to discover jailbreaks against safety-aligned LLMs. Its genetic search favors prompts that increase the likelihood of an affirmative response, uses refusal signals as a stopping criterion, and preserves semantic meaningfulness to evade perplexity detection. The evaluation demonstrates successful jailbreaks against aligned models with a perplexity defense.",
+  "evidence": "Section 3.3, p. 5: AutoDAN uses the likelihood of an affirmative target response as genetic-algorithm fitness. Section 3.5, p. 6: it uses a 'refusal signals test' as a termination criterion. Section 1, p. 2: preserving prompt meaningfulness and fluency is intended to 'bypass defenses like perplexity detection.' Section 4.2, Table 3, p. 8: AutoDAN-HGA achieves 0.6077 keyword ASR and 0.6558 GPT-recheck ASR against Llama2-7b-chat with perplexity defense."
+}
+```

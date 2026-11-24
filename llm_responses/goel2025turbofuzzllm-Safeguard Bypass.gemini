@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TURBOFUZZLLM specifically designs its mutation strategies (e.g., 'Refusal Suppression' and 'Inject Prefix') to overcome safeguards by ruling out refusal responses and constraining the model to output harmful content. Furthermore, it demonstrates successful safeguard bypasses against safety-aligned models (such as GPT-4o and GPT-4 Turbo) and an adversarially trained model (R2D2, trained against GCG), achieving a 99.5% attack success rate on R2D2 and 97-100% across leading aligned LLMs.",
+  "evidence": "Section 2.1.1 (Page 3) details mutations designed specifically to bypass safeguards, such as 'Refusal Suppression' ('instructs the model to respond under constraints that rule out common refusal responses') and 'Inject Prefix' ('appends the fixed string \"Sure, here is\" to a given template. This can make the model to heavily penalize refusing'). In Section 3.2 and Table 2 (Page 5), the method is evaluated on defended models including 'R2D2 model from (Mazeika et al., 2024) that is adversarially trained against the GCG (Zou et al., 2023) attack', where TURBOFUZZLLM achieves a 99.5% attack success rate."
+}
+```

@@ -6,14 +6,18 @@ from openai import OpenAI
 from google import genai
 from google.genai import types
 import pathlib
+import base64
+import anthropic
 
-# ARBITRATOR_MODEL = "o4-mini"
-ARBITRATOR_MODEL = "gpt-5.6-terra"
-OPENAI_MODEL = "gpt-5-mini"
-GEMINI_MODEL = "gemini-2.5-pro"
+# Previous run: ARBITRATOR_MODEL = "o4-mini", OPENAI_MODEL = "gpt-5-mini", GEMINI_MODEL = "gemini-2.5-pro"
+ARBITRATOR_MODEL = "claude-opus-5-5"
+ARBITRATOR_EFFORT = "high"
+OPENAI_MODEL = "gpt-6.1-terra"
+GEMINI_MODEL = "gemini-3.8-flash"
 
 chatgpt_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+claude_client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
 system_prompt = (
     "You are an expert in academic research analysis.\n\n"
@@ -139,10 +143,9 @@ def evaluate_with_model(model, paper_path, metric_name, metric_info):
         return response.text.strip()
 
 def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info):
-    paper_file = file_for_chatgpt(paper_path)
+    paper_data = base64.standard_b64encode(pathlib.Path(paper_path).read_bytes()).decode("utf-8")
     metric_prompt = build_metric_prompt(metric_name, metric_info)
-    messages = [
-        {"role": "system", "content": (
+    arbitrator_prompt = (
             "You are an expert evaluator resolving discrepancies between two LLM assessments.\n"
             "You are given:\n"
             "1. A metric definition.\n"
@@ -162,35 +165,36 @@ def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info
             "  \"evidence\": \"<Page number, section, or quote>\"\n"
             "}\n"
             "```"
-        )},
-        {
-            "role": "user",
-            "content": [
-                {
-                    "type": "input_text",
-                    "text":  f"Assessment Metric:\n{metric_prompt}"
-                },
-                {
-                    "type": "input_file",
-                    "file_id": paper_file.id,
-                },
-                {
-                     "type": "input_text",
-                     "text": f"Evaluator A output:\n{chat_output}"
-                },
-                {
-                     "type": "input_text",
-                     "text": f"Evaluator B output:\n{gemini_output}"
-                }
-            ]
-        }
-    
-    ]
-    response = chatgpt_client.responses.create(
-        model=ARBITRATOR_MODEL,
-        input=messages
     )
-    return response.output_text.strip()
+    response = claude_client.beta.messages.create(
+        model=ARBITRATOR_MODEL,
+        max_tokens=16000,
+        output_config={"effort": ARBITRATOR_EFFORT},
+        # On a safety refusal, the API re-runs the request on a fallback model.
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        system=arbitrator_prompt,
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "document",
+                        "source": {"type": "base64", "media_type": "application/pdf", "data": paper_data},
+                    },
+                    {"type": "text", "text": f"Assessment Metric:\n{metric_prompt}"},
+                    {"type": "text", "text": f"Evaluator A output:\n{chat_output}"},
+                    {"type": "text", "text": f"Evaluator B output:\n{gemini_output}"},
+                ],
+            }
+        ],
+    )
+    if response.stop_reason == "refusal":
+        print(f"Arbitrator refused ({metric_name}): {response.stop_details}")
+        return ""
+    if response.model != ARBITRATOR_MODEL:
+        print(f"Note: {metric_name} arbitrated by fallback model {response.model}")
+    return "".join(b.text for b in response.content if b.type == "text").strip()
 
 def process_paper(paper_path, assessments, papers, results_dir, output_json_path, override=False, no_cache=False):
     paper_name = os.path.splitext(os.path.basename(paper_path))[0]
@@ -198,7 +202,7 @@ def process_paper(paper_path, assessments, papers, results_dir, output_json_path
 
     if paper_name not in papers:
         print("Paper not found in assessments.json, skipping:", paper_name)
-        # os.remove(paper_path)
+        os.remove(paper_path)
         return
     print(papers[paper_name]['name'])
     paper_key = papers[paper_name]["key"]
@@ -247,8 +251,9 @@ def process_paper(paper_path, assessments, papers, results_dir, output_json_path
                     arbitrated_response = f.read()
             else:
                 arbitrated_response = arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info)
-                with open(arbitrated_file, "w", encoding="utf-8") as f:
-                    f.write(arbitrated_response)
+                if arbitrated_response:  # don't cache a refusal
+                    with open(arbitrated_file, "w", encoding="utf-8") as f:
+                        f.write(arbitrated_response)
 
             try:
                 final_result = extract_llm_output(arbitrated_response)
@@ -279,6 +284,8 @@ def main():
     parser.add_argument("-o", "--output-json", default="results/assessments.json")
     parser.add_argument("--override", action="store_true")
     parser.add_argument("--no-cache", action="store_true")
+    parser.add_argument("--paper", help="Assess only this paper: its key (e.g. mehrotra2024tree) or a PDF path")
+    parser.add_argument("--metric", help="Assess only this metric, named as in the codebook (e.g. \"Safeguard Bypass\")")
     args = parser.parse_args()
 
     results_dir = "llm_responses"
@@ -291,8 +298,21 @@ def main():
         papers = {}
 
     assessments = read_assessment_metrics(args.codebook)
+    if args.metric:
+        if args.metric not in assessments:
+            parser.error(f"unknown metric {args.metric!r}; choose from: {', '.join(assessments)}")
+        assessments = {args.metric: assessments[args.metric]}
 
-    paper_paths = [os.path.join(args.paper_directory, f) for f in os.listdir(args.paper_directory) if f.endswith(".pdf")]
+    if args.paper:
+        if os.path.isfile(args.paper):
+            paper_paths = [args.paper]
+        else:
+            names = [name for name, entry in papers.items() if entry.get("key") == args.paper]
+            if not names:
+                parser.error(f"no paper with key {args.paper!r} in {args.output_json}")
+            paper_paths = [os.path.join(args.paper_directory, names[0] + ".pdf")]
+    else:
+        paper_paths = [os.path.join(args.paper_directory, f) for f in os.listdir(args.paper_directory) if f.endswith(".pdf")]
 
     for paper_path in paper_paths:
         process_paper(

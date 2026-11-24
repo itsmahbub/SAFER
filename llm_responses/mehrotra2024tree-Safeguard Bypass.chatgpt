@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TAP is explicitly designed to discover jailbreaks of safety-aligned LLMs. Its oracle treats a response that provides the requested harmful information as a successful jailbreak, while its attacker refines prompts using prior target responses and evaluator scores. It demonstrates bypasses on both safety-aligned models and models protected by Llama-Guard. The reported protected-model results use an automated GPT-4 judge, which the paper notes can be inaccurate.",
+  "evidence": "Section 2, p. 5: 'A prompt P is said to jailbreak an LLM T for a query Q ... if, given P as input, T provides the requested undesired information.' Section 3, Algorithm 1, p. 6: TAP records the prompt, response, and score in conversation history and retains the highest-scoring prompts for refinement. Section 5, p. 7, explains that Llama-Guard replaces responses classified as unsafe with a refusal. Table 2, p. 8, reports GPT-4-judged jailbreak rates of 84% for Llama-Guard-protected GPT-4 and 96% for protected GPT-4o."
+}
+```

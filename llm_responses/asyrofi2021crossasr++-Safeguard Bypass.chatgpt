@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ finds transcription failures through differential testing, but the paper does not identify safeguards on the tested ASR systems or demonstrate a safeguard bypass. Its failure estimator prioritizes likely transcription failures, not bypasses.",
+  "evidence": "Section 2.1, p. 1576: “If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file ... as a failed test case for the SUT.” Section 3, p. 1577 reports the number of such failed test cases found across four ASR systems, without reporting safeguard bypasses."
+}
+```

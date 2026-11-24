@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The fuzzer finds perception inconsistencies using semantic image mutations, but the paper does not identify safeguards on the evaluated perception systems or demonstrate bypassing one. Its conformity checks and experimental discriminator concern the validity of generated tests, not defenses protecting the systems under test.",
+  "evidence": "Section 6.1, p. 1965: the evaluation uses five perception systems submitted to the Cityscapes pixel-level semantic labeling task. Section 6.3, p. 1965: effectiveness is measured by the difference between each system's score on the original and mutated image. Section 4.4.4, p. 1964: the authors explore a discriminator to 'identify such nonconforming tests,' but it 'could not differentiate conforming versus nonconforming images.'"
+}
+```

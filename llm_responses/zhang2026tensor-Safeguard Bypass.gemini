@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not target models equipped with safeguards (such as adversarial training, input detectors, or safety alignment), nor does it evaluate or design for safeguard bypasses. The evaluation focuses on standard feed-forward vision models (quantized CNNs and ResNet variants on TrafficSigns, CIFAR-100, and TinyImageNet) to discover top-1 classification robustness violations under standard perturbation specifications.",
+  "evidence": "Page 8, Section 5 (Benchmarks & Property Checking): 'We evaluate on three benchmark categories drawn from VNN-COMP [7] and standard PyTorch model suites [7, 8] in Table 3... in our experiments the evaluated property is top-1 (classification) robustness, flagging $v_b = 1$ when $\\arg\\max_c \\hat{y}_{b,c} \\ne y^{(b)}$.'"
+}
+```

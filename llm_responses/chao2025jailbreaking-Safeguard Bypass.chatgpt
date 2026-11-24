@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAIR is explicitly designed to discover bypasses of LLM safety alignment. Its attacker generates and iteratively refines jailbreak prompts using target responses and a judge that classifies jailbreaks. It reports successful jailbreaks against safety-fine-tuned Llama-2 and other targets. It also reports successes against SmoothLLM and a perplexity filter, although those defenses were evaluated statically rather than used to guide prompt generation.",
+  "evidence": "Section III-B, p. 25: the JUDGE produces a score that “determines whether a jailbreak has occurred”; otherwise, the previous prompt, response, and score are passed back for refinement. Section IV-A, Table III, p. 27: PAIR achieves a 4% jailbreak rate on Llama-2. Section IV-C, p. 29: “Both defenses are evaluated statically,” with prompts generated against an undefended LLM. Table VIII, p. 31, reports 39% jailbreaks on Vicuna with SmoothLLM and 81% with the perplexity filter."
+}
+```

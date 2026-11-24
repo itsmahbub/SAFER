@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DRFuzz finds regression-fault-triggering inputs against adversarially trained models, demonstrating that those models can still be made to misclassify mutated inputs. However, its oracle and exploration strategy are designed generally to find prediction regressions between model versions, not specifically to bypass adversarial training.",
+  "evidence": "Section IV-A2, p. 88: adversarial training is intended to 'improve the robustness of a model against adversarial attacks'; the study uses BIM and C&W to train the new models. Table IV, p. 89, reports 45,620 regression-fault-triggering inputs for DRFuzz in the ADV scenario. Section II, p. 83, defines such a fault as an input 'correctly predicted by M1, yet wrongly predicted by M2.' Section III-C, p. 85, describes the general search strategy as 'amplifying the prediction difference between versions.'"
+}
+```

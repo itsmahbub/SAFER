@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test against or demonstrate bypasses of any safeguards, adversarial defenses, or input detectors. The evaluation is conducted exclusively on standard undefended pre-trained models (LeNet-1, LeNet-4, LeNet-5, VGG-16, VGG-19, and ResNet50).",
+  "evidence": "Section 4.1 (Experiment Setup, page 741): 'The same as DeepXplore, DLFuzz tested three pre-trained models for each dataset, that is, LeNet-1 [10], LeNet-4 [10], LeNet-5 [10] for MNIST and VGG-16 [14], VGG-19 [14], ResNet50 [5] for ImageNet.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate, design for, or demonstrate safeguard bypasses. The evaluated ASR models (DeepSpeech, DeepSpeech2, Wav2Letter++, Wav2Vec2, and Wit) are standard pre-trained models without adversarial input detectors, adversarial defenses, or safety guards, and the testing focuses purely on benign transcription accuracy via differential testing.",
+  "evidence": "Section III-B, Page 3: 'In our experiments, we choose the same TTS system and 5 ASR systems used to evaluate CrossASR++ in [2]. The TTS system is ResponsiveVoice. The 5 ASR systems are DeepSpeech, DeepSpeech2, Wav2Letter++, Wav2Vec2, and Wit.'"
+}
+```

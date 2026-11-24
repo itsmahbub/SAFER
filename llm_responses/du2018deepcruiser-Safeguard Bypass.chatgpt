@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepCruiser finds speech-transcription errors using coverage-guided audio mutations, but the paper does not demonstrate bypassing a safeguard. Its evaluation does not identify an adversarial defense or test whether discovered failures evade one.",
+  "evidence": "Section 6.2, p. 14: “For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.” Section 7.5, pp. 18–19, evaluates erroneous behavior using the average WER of generated audio."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "ASDF discovers transcription errors using differential testing and text transformations. The paper does not identify safeguards on the tested ASR systems or demonstrate that any safeguard was bypassed.",
+  "evidence": "Section II, p. 461: A failed test case is found when “at least one system can correctly transcribe the audio while a specific ASR system fails to do so.” Section III, p. 462: “The ASR systems currently available in ASDF are DeepSpeech, wav2letter, and wav2vec2.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "LipFuzzer demonstrates voice-command misinterpretation and malicious vApp invocation, but the paper does not demonstrate bypassing a security safeguard. The platforms’ fuzzy matching corrects some speech errors, but the paper does not identify it as an adversarial-input defense or show that the demonstrated attack bypasses such a defense.",
+  "evidence": "Section II-A, p. 4: fuzzy matching “can tolerate minor LAPSUS,” and Alexa enables it only after a vApp is installed. Section VI-D, pp. 13–14: the authors used LipFuzzer-generated inputs to create four malicious vApps and report that “a total number of 3 malicious vApps are invoked.” Section II-D, p. 5: the authors state that, to their knowledge, “no proper monitoring (e.g. runtime verification of third-party back-end processing) is deployed.”"
+}
+```

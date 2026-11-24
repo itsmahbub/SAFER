@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test autonomous driving models equipped with safeguards (such as adversarial input detectors or adversarially trained models), nor does it design its testing strategy or oracle to bypass safeguards. The evaluated models are standard pre-trained models without defenses.",
+  "evidence": "Page 7, Section 4.1: 'To demonstrate the effectiveness of TACTIC, we consider three popular pre-trained DNN-based ADSs, which have been widely used in previous work (Pei et al., 2017; Tian et al., 2018; Zhang et al., 2018; Zhou et al., 2020), i.e., Dave-orig (0bserver07, 2016), Dave-dropout (Navoshta, 2016), and Chauffeur (Emef, 2016).' Furthermore, Page 3, Section 3 notes that improving models via adversarial training is left for future work: '...which we plan to study in future work.'"
+}
+```

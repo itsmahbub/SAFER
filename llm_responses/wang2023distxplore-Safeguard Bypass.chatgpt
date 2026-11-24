@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DistXplore's exploration strategy is explicitly designed to produce errors that evade defenses. Its genetic algorithm minimizes the distribution difference between a generated test suite and training data from another class, aiming to make errors statistically indistinguishable from benign data. The evaluation demonstrates bypasses of the Attack-as-Defense detector: on CIFAR-10 with Inception-ResNet-v2, it detected 24% of DistXplore's errors, leaving 76% undetected.",
+  "evidence": "Section 3.1.1, p. 71: “we aim to generate the erroneous inputs that are hard to be detected by existing defense techniques” and “it is more likely to generate undetectable errors by minimizing their distribution difference.” Section 3.2, p. 72 describes the genetic algorithm and sets the target distribution difference to zero for model evaluation. Section 4.2.1, p. 75 states that Attack-as-Defense results show “the proportion of errors that can be detected”; Table 1, p. 74 reports 0.24 for DistXplore on CIFAR-10 with Inception-ResNet-v2."
+}
+```

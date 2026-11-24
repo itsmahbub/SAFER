@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepXplore demonstrates erroneous predictions, including malware classified as benign, but the paper does not demonstrate bypassing a safeguard protecting the tested DNNs against adversarial or unsafe inputs. The malware classifiers are themselves the test targets, not safeguards shown to protect another DNN. DeepXplore’s search maximizes differential behavior and neuron coverage rather than targeting a safeguard bypass.",
+  "evidence": "Section 4.2, p. 6: “the objective of the test generation process is to maximize both the number of observed differential behaviors and the neuron coverage.” Section 7, p. 11, Table 3 reports “two sample malware inputs which Android app classifiers (Drebin) incorrectly mark as benign.” Section 6.1, pp. 8–9 describes the tested DNNs and their datasets, without identifying adversarial defenses on those targets."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Sensei uses fuzzing to select natural image variations for data augmentation during training, not to bypass safeguards. Although the paper compares its trained models with mixup and adversarially retrained models, it does not demonstrate Sensei discovering a bypass of those defenses.",
+  "evidence": "Section 2.3, p. 1149: “this work targets robustness issues arising from natural, environmental perturbations ... and not perturbations ... constructed adversarially, in a security context.” Section 5.1, p. 1153: Sensei implements “a new data generator that augments the training data during training.” Section 5.3.5, p. 1154, compares robust accuracy with mixup, which “guards against pixel-level perturbations,” but does not report Sensei bypassing that protection."
+}
+```

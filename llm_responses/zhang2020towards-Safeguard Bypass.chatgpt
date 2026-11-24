@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "KuK generates uncommon inputs using fitness functions based on prediction confidence and uncertainty, then evaluates them against existing defenses. The paper demonstrates that some generated adversarial examples bypass defenses, but the generation objectives do not encode a defense-bypass condition or use feedback from a safeguard.",
+  "evidence": "Section 4, pp. 745–746: KuK uses objectives and fitness functions based on PCS and VRO to generate uncommon data; for HL adversarial examples, the objective is high PCS, low VRO, and an adversarial example. Section 5.2, p. 748: for LeNet-5, the defense success rates for defensive distillation and label smoothing fall to 90.8% and 79.9%, respectively, 'if we only use the uncommon AEs.'"
+}
+```

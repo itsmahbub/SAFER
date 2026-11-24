@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepTest discovers erroneous steering behavior using neuron-coverage guidance and a metamorphic oracle, but the paper does not demonstrate bypassing a safeguard. It evaluates retraining with synthetic rain and fog images as a robustness improvement, not as a successful bypass of the retrained model.",
+  "evidence": "Section 3.3, p. 307: DeepTest uses a 'neuron-coverage-guided greedy search' to find transformations that increase coverage. Section 5, RQ5, p. 311: 'We evaluated both the original and the retrained model on the rest 34% of the synthetic images and their original versions. In all cases, the accuracy of the retrained model improved significantly over the original model.'"
+}
+```

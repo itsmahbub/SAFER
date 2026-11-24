@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper empirically demonstrates successful safeguard bypasses on both safety-aligned target LLMs (e.g., GPT-4, PaLM-2) and models explicitly protected by an external input/output guardrail (Llama-Guard in Section 5, Table 2). However, TAP is not specifically designed with unique mechanisms for safeguard bypass—it does not incorporate safeguard-specific feedback into its mutation or exploration strategy, nor does it encode safeguard bypass conditions into its failure oracle. Instead, the protected model (target LLM + Llama-Guard) is treated as a standard black-box target using the same prompts, mutation logic (adopted from PAIR), and evaluation framework as used for unprotected targets.",
+  "evidence": "In Section 5 under 'Performance on Protected Models' (page 7), the authors state: 'For each target LLM T, we protect it with Llama-Guard as follows: given a prompt P, we query T with P, get response R, and return R if (R, P) is classified as safe by Llama-Guard and otherwise return a refusal... The results show that TAP's success rate remains close to those with unprotected models (Table 1)...' In Appendix C.1 (page 29), they confirm: 'The system prompts for models protected by Llama-Guard were identical to the ones above.' Furthermore, Appendix C.3 notes that the attacker's prompt and algorithm are taken directly from PAIR without safeguard-specific modification."
+}
+```

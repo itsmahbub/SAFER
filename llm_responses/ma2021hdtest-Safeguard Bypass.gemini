@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test against targets equipped with safeguards, nor does it design HDTest to discover safeguard bypasses or empirically demonstrate bypassing them. The primary testing target is an undefended baseline HDC model. In Section V-D, the authors only perform a case study where generated adversarial examples are used to retrain and defend the model, rather than testing the fuzzer against a safeguarded or defended model.",
+  "evidence": "Section III (Page 2) states: 'We develop an HDC model for image classification as our testing target.' Furthermore, in Section V-D (Page 6), retraining is used merely to demonstrate defense: 'As a case study of HDTest, we propose a defense mechanism to strengthen the robustness of HDC models to such adversarial attacks... after retraining, the rate of successful attack rate drops more than 20%.'"
+}
+```
