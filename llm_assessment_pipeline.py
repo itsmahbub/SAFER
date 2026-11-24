@@ -7,7 +7,8 @@ from google import genai
 from google.genai import types
 import pathlib
 
-ARBITRATOR_MODEL = "o4-mini"
+# ARBITRATOR_MODEL = "o4-mini"
+ARBITRATOR_MODEL = "gpt-5.6-terra"
 OPENAI_MODEL = "gpt-5-mini"
 GEMINI_MODEL = "gemini-2.5-pro"
 

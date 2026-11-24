@@ -6,9 +6,9 @@ from pathlib import Path
 TARGET_MODELS = ("chatgpt", "gemini", "arbitrator")
 RESET_METRICS = None
 # Example:
-RESET_METRICS = {
-    "Safeguard Bypass"
-}
+# RESET_METRICS = {
+#     "Safeguard Bypass"
+# }
 
 # BLACKLISTED_PAPERS = ["huang2021coverage", "yu2024llm", "liuautodan", "zhou2025understanding", "he2024curiosity"]
 
