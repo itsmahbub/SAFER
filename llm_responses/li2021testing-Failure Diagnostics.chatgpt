@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The evaluation characterizes discovered steering-angle errors by environmental type and error severity. This reveals conditions associated with more failures, but does not trace those failures to an underlying model weakness. Neuron coverage is used to guide and evaluate testing, rather than to diagnose individual failures.",
+  "evidence": "Page 8, Section 4.2, Table 1: For NBC-guided TACTIC on Dave-orig, the reported number of errors at a 30° bound is 14,561.1 for snow at night, 8,627.7 for night, and 22.7 for sunshine. Page 4, Section 3.2 notes that a style vector is 'difficult for interpretation' and may encode a mixture of environmental features."
+}
+```

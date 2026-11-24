@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The paper analyzes discovered failures and links them to specific weaknesses in loss implementations. It traces a NaN to extreme logits breaking an intentionally unsafe loss calculation, and a DCGAN failure to an incorrectly implemented loss producing saturating gradients. The latter reproduces a previously known issue.",
+  "evidence": "Section 6, Figure 2, p. 7: “Inspecting the classifier when exposed to the image on the right, we see that the NaN surfaces because there was one logit with a very positive value and one logit with a very negative value, which broke the loss calculation.” Section 6, p. 8: “The input was one in which the output of the discriminator had too high a magnitude, which caused the incorrectly implemented loss function to have saturating gradients.”"
+}
+```

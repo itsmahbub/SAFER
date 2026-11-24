@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DRFuzz searches for regression misclassifications by amplifying prediction differences between model versions. It accepts any wrong label in the newer model when the prior model is correct, rather than seeking an attacker-chosen label or a safety- or security-specific failure.",
+  "evidence": "Section II, p. 83: A regression fault occurs when an input is “correctly predicted by M1, yet wrongly predicted by M2.” Section III-C, p. 85: DRFuzz guides input generation “toward the direction of amplifying the prediction difference between versions.” Section III-C, p. 86: It retains inputs that “change intensively towards non-ground-truth categories” to explore diverse faulty behaviors."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ prioritizes texts likely to produce ASR transcription failures, and its oracle identifies mismatches with the original text using another ASR for cross-reference. It does not target a particular erroneous transcription or a safety- or security-violating behavior.",
+  "evidence": "Section 2.1, p. 1576: “If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file (and the corresponding input text) as a failed test case for the SUT.” The failure estimator “estimate[s] the probability of a piece of text leading to a failed test cases” and prioritizes higher-ranked texts."
+}
+```

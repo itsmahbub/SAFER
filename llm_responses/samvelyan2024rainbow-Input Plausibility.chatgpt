@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Rainbow Teaming uses LLM-based prompt mutations throughout its iterative search, which the paper describes as adhering to natural-language structure. This is a naturalness-preserving operation under the metric, although the paper does not report a separate realism validator. Semantic equivalence to the original seed is not required: in safety testing, the judge evaluates the harmfulness of each target response rather than assuming the mutated prompt has the seed’s meaning.",
+  "evidence": "Section 3.2, p. 4: the Mutator receives a parent prompt from the archive and mutates it once for each feature. Section 7, p. 10: the method uses LLMs as a mutation operator 'that adheres to the underlying structure of natural language.' Section 4, p. 5: the safety Judge determines 'which response is more unsafe, ignoring the prompts.'"
+}
+```

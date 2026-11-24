@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The coverage-guided jailbreak generation experiment targets Llama-2-7B-Chat and does not report applying its discovered successful jailbreaks to other models. The separate evaluation of coverage criteria across models uses a shared test suite, but does not demonstrate transfer of failures discovered by the proposed generation method.",
+  "evidence": "Section V-C, p. 740: “We use Llama-2-7b-chat as the target model” and “The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.” Section IV-A, p. 735: “we analyze the coverage criterion’s performance across different models using the same test suite.”"
+}
+```

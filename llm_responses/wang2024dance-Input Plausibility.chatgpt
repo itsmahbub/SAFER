@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Semantic equivalence is not required: the oracle detects driving misbehavior in each scenario rather than comparing it with the seed. For naturalness, ScenarioFuzz uses map-derived placement points and paths, and later mutations are bounded relative to the current attribute values. However, the paper does not describe a whole-scenario realism check or a cumulative constraint against the original seed; successive changes can therefore drift. The map constraints support plausibility but do not establish realism for every combination of behaviors and weather.",
+  "evidence": "Section 3.6, p. 1091: the detector identifies behaviors including collisions, red-light violations and speeding. Section 4.2.4, p. 1095: the corpus provides 'rational positioning and movement paths for vehicles and pedestrians by extracting valid data from road networks.' Section 3.4.2, p. 1090: random-neighbor mutation selects values within 'five steps above and below the current value' and uses the lowest-driving-score seed as the reference for new test cases."
+}
+```

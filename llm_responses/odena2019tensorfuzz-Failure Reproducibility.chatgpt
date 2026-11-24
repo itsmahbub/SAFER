@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "TensorFuzz partially enforces image input constraints by clipping mutated images to the training input range. However, the paper does not specify rounding to serialized pixel precision or demonstrate that failures persist after saving and reloading images.",
+  "evidence": "Section 5, 'Mutator', p. 5: 'The first is to just add white noise of a user-configurable variance to the input.' It also states: 'In both types of image mutation we clip the image after mutation so that it lies in the same range as the inputs used to train the neural network being fuzzed.'"
+}
+```

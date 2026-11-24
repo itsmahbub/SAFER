@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "KuK aims to produce human-recognizable images and constrains changes relative to the original seed, addressing cumulative distortion rather than only differences between successive mutants. It also avoids affine transformations that could make crossover produce invalid images. The paper does not report a separate human validation of the generated images.",
+  "evidence": "Section 4, p. 745: “In order to generate high-quality images (i.e., recognizable by human), we abandon the affine transformation ... as the crossover may generate invalid images. We use L∞ norm to constrain the allowable changes between the original seed and its generated counterpart.” Section 5.1, p. 746: “For the mutation process, the radius of L∞ is set as 0.3.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TACTIC searches for critical conditions using feedback from the subject model. Although evaluated on three driving models, the paper describes running the search on each model and does not report reusing failures found on one model to test another.",
+  "evidence": "Section 3.3, p. 6: “TACTIC receives as inputs the subject DNN-based ADS N”; Section 4.2, p. 7: “We execute TACTIC with two coverage-guiding strategies ... respectively, on each of the three subject DNN-based ADSs.”"
+}
+```

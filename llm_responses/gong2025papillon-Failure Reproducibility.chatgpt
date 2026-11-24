@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON uses an LLM to generate and mutate natural-language jailbreak templates, then inserts the question to form a text prompt. This matches the metric’s high category for text generated directly by an LLM, rather than perturbations in a continuous representation. The paper does not report a save-and-reload test or guarantee identical responses on repeated queries.",
+  "evidence": "Section 4.2, p. 2408 (PDF p. 9): “PAPILLON uses a LLM (e.g., GPT-3.5 turbo), as a mutator to automatically create jailbreaking templates for specific questions.” The same section states that the template “includes a placeholder for the question, which can later be replaced with the specific question during use.” Section 4.1, p. 2407 (PDF p. 8), defines the resulting jailbreak prompt as “the final input to the LLM.”"
+}
+```

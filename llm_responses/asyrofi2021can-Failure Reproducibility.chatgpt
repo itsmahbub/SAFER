@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CrossASR++ uses a TTS system to generate an audio file from text and feeds that file to the ASR systems. This matches the metric’s High category for audio synthesized directly by a TTS engine, rather than perturbations applied to an in-memory continuous representation. The paper does not report a separate save-and-reload reproducibility experiment.",
+  "evidence": "Section II-A, p. 675: “it first employs a TTS system to synthesize an audio file from the text. The generated audio file is then fed to all ASR systems inside CrossASR++.” Section III-B, p. 676: “The TTS system is ResponsiveVoice.”"
+}
+```

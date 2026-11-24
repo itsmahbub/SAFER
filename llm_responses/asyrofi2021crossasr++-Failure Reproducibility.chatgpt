@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CrossASR++ uses TTS to generate audio files from text and tests those files with ASR systems, rather than introducing perturbations into an in-memory continuous representation. This matches the metric's High category for audio synthesized by TTS engines. The paper does not specify the audio format or report a separate save-and-reload reproducibility experiment.",
+  "evidence": "Section 2.1, p. 1576: 'TTS is used to generate an audio file for each piece of selected text' and 'we use all ASR systems ... to convert the audio files back to texts.' Section 3, p. 1577: 'For both RQs, we use ResponsiveVoice as TTS.'"
+}
+```

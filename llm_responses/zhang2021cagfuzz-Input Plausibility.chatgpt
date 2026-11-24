@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "CAGFuzz assumes that mutations retain the original image's classification, and aims for small, visually indistinguishable perturbations. It uses cycle-consistency loss to constrain reconstruction and deep-feature cosine similarity to screen mutants. However, the fuzzing algorithm compares each mutant with its immediate parent, and coverage-increasing mutants can become parents in later iterations. It does not specify a check against the initial seed to control cumulative drift. The overview describes a 0.9 similarity threshold, although the pseudocode specifies top-k selection without explicitly applying that threshold.",
+  "evidence": "Section 4.2.2, p. 4639: an adversarial example should be classified correctly because its original example is correctly classified. Section 3.2.2, p. 4636: the authors 'control the degree of mutations through the cycle consistency loss.' Section 3.1, p. 4634: cosine similarity above 0.9 is treated as consistent deep features. Algorithm 1, p. 4635, lines 7–17: 'data = AEG(parent)', 'FeatureExtraction(parent, data)', selection of top-k examples, and addition of coverage-increasing data to the processing pool."
+}
+```

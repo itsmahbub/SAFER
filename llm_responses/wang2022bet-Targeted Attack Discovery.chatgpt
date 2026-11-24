@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "BET can steer its search toward a specified classifier label: its objective function increases the score of a selected label, and users can prioritize labels for particular testing goals. Although its default evaluation counts general misclassifications and cycles through labels, the method supports targeted exploration.",
+  "evidence": "Section 3.3, pp. 167–168: “If the objective function targets a specific label, the testing process will be led to enter the decision boundary of this specific label”; “We also allow users to prioritize labels as they want to support ad-hoc testing cases,” such as prioritizing inputs that are misclassified as managers. Equation 6 defines the single-model objective as SOF(x) = C(x)[l_i]."
+}
+```

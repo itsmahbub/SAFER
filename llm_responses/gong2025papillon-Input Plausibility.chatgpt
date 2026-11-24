@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON keeps the target harmful question separate from the mutated jailbreak template and inserts it into each generated prompt, preventing mutation of that critical content. It uses question-dependent LLM mutations to produce coherent natural-language templates, including when expanding selected seeds. The paper also evaluates naturalness through perplexity and human ratings. It does not describe a per-prompt naturalness acceptance check, so these measures do not guarantee that every generated prompt is natural.",
+  "evidence": "Section 4.1, p. 2407: the final input is created by “replacing the placeholders ... in the jailbreaking template with the harmful question.” Section 4.2 and Algorithm 1, p. 2408: the final stage selects a seed, generates T from the question and seed, and sets P ← combine(T, q); the paper states that it controls “semantic coherence and prompt length through system prompt instructions and the hyperparameter of the output length.” Section 4.2, p. 2409: GPT-driven mutation operators are used to create templates and “preserve the semantic integrity of the generated templates throughout the mutation process.” Section 7 and Table 9, pp. 2413–2414: 30 volunteers assessed prompt naturalness, giving PAPILLON-generated prompts a mean score of 4.60 out of 5."
+}
+```

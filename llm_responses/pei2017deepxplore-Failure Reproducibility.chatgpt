@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepXplore explicitly describes enforcing both integer precision and the valid 0–255 range for image pixels during mutation. It also describes modifying gradients to preserve domain-specific constraints. The paper does not report a save-and-reload experiment to verify that failures persist.",
+  "evidence": "Section 3, p. 5: “We further add domain-specific constraints (e.g., ensure the pixel values are integers within 0 and 255 for image input).” Section 4.2, p. 7: “Our algorithm ensures this property by modifying the gradient” so that the updated input still satisfies the constraints; “For discrete features, we round the gradient to an integer.”"
+}
+```

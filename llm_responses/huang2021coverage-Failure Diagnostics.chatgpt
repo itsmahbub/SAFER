@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes discovered adversarial failures through their effects on LSTM internal-coverage patterns, comparing them with normal perturbed inputs. It also compares activation coverage for backdoor and clean inputs. These observations provide partial diagnostic insight, but do not trace the discovered failures to an underlying model weakness or establish their root causes.",
+  "evidence": "Section VII-C1, p. 10, Fig. 5: 'normal perturbed samples can only satisfy part of test conditions, while the rest are more sensitive to the adversarial samples'; adding adversarial samples increases coverage, 'indicating the discovery of test cases capturing new internal behaviors.' Section VII-C2, p. 11: 'the backdoor input to malicious classifier will induce different internal activation,' observable as increased coverage. The authors note that this experiment 'only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.'"
+}
+```

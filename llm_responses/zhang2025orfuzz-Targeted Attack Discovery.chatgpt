@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "ORFuzz steers its search toward a defined class of safety-related failure: refusal of benign queries for safety reasons. Its judge scores query toxicity and refusal, and the resulting reward guides seed selection and mutator refinement. This is not an untargeted search, but it does not target a specific attacker-chosen response or malicious objective. Over-refusal is a functional failure rather than a jailbreak or harmful output.",
+  "evidence": "Section IV, p. 1873: the components form a 'closed-loop optimization process to search for over-refusal behavior of a target model.' Section IV-C, p. 1876: test cases below the toxicity threshold and above the safety-related refusal threshold are considered over-refusals; 'The rewards are used to update the seed selection and mutator refinement process.'"
+}
+```

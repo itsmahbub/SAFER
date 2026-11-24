@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DRFuzz mutates image pixels and applies image-level transformations, but the paper does not report enforcing pixel-range and integer-precision constraints or checking whether faults persist after saving and reloading images. Its GAN discriminator assesses fidelity, not serialization stability. Although the GAN training set is normalized, the paper does not establish that mutations themselves occur in normalized space.",
+  "evidence": "Page 85, Section III-C and Table I: DRFuzz uses pixel-level rules such as Gaussian noise and image-level rules such as rotation and brightness adjustment; it states that pixel-level mutation 'aims to change a small set of pixels in an image.' Page 85, Section III-B: DRFuzz 'pre-processes the training set to normalize each pixel value into the range of [0, 1]' for DCGAN training. The mutation and evaluation descriptions do not report rounding, clipping, or save-and-reload verification."
+}
+```

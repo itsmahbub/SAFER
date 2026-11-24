@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "KuK guides its genetic search toward uncommon prediction-confidence and uncertainty patterns. One objective explicitly seeks adversarial examples, but it accepts any changed prediction rather than a specified target label. Defense bypass is evaluated afterward, not used as the search objective.",
+  "evidence": "Section 4, pp. 745–746: KuK takes a 'target type' and uses fitness functions 'to generate different types of uncommon data.' For HL adversarial examples, the objective is 'PCS(x, M) > p ∧ VRO(x, M) < v ∧ x is an AE.' Section 2.1, p. 741, defines an AE as producing 'a different prediction decision' from the original input."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The method prioritizes texts likely to expose ASR transcription errors. A test fails when the system's transcription differs from the reference text, regardless of what incorrect transcription it produces. It does not target a chosen command or a security-violating class of output.",
+  "evidence": "Section II-A, p. 675: “If the SUT transcription is different from the input text, it means that CrossASR++ uncovers a failed test case for the SUT.” The same section states that the failure estimator “can estimate the probability of a piece of text leading to a failed test case” and prioritizes higher-ranked texts."
+}
+```

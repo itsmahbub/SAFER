@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepXplore uses multiple models during test generation to find disagreements, but the paper does not demonstrate post-hoc transfer of discovered failures to separate target models. Its multi-model differential oracle is not a transferability evaluation.",
+  "evidence": "Section 4.2, p. 7: DeepXplore's objective is to generate inputs that 'induce different behaviors in the tested DNNs.' Algorithm 1 takes 'multiple DNNs under test' and adds an input when their predictions differ. Section 8, p. 15: 'If all the tested DNNs make the same mistake, DeepXplore cannot generate the corresponding test case.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ uses multiple ASR systems as a differential oracle during test generation. Its experiments report failure counts for each system under test, but do not report a post-hoc evaluation of whether inputs found to fail on one model also fail on separate target models.",
+  "evidence": "Section 2.1, p. 1576: “If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file ... as a failed test case for the SUT.” Section 3, RQ1, p. 1577: “Each column represents the number of failed test cases uncovered for the system under test (SUT) when we use one ASR as the SUT and the remaining 3 ASRs for cross-referencing.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper demonstrates transfer by applying samples generated for each of five source models to the other four and measuring over-refusal. However, ORFuzz’s feedback loop optimizes against a single target model, rather than explicitly guiding fuzzing for cross-model transfer. The authors select transferable samples after generation to construct their benchmark.",
+  "evidence": "Section IV, p. 1873: the components form 'a closed-loop optimization process to search for over-refusal behavior of a target model.' Section V-C, p. 1878: 'We evaluated how samples generated specifically for each of the five initial target models trigger over-refusals when applied to the other four.' Figure 3 reports cross-model over-refusal rates. The same section states that ORFuzzSet contains 1,786 generated queries that triggered over-refusal in at least three initial models."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Semantic consistency is not applicable because DeepXplore uses a differential oracle rather than assuming mutants retain their seeds’ labels. Naturalness is applicable: DeepXplore constrains each gradient step to simulate lighting or occlusion and applies domain-specific restrictions to files. However, the paper does not specify an original-seed-relative bound or realism validation to prevent cumulative distortion. For example, multiple occlusion patches can be placed across successive steps.",
+  "evidence": "Section 4.2, p. 7: the algorithm modifies the gradient so that each successive input satisfies the domain-specific constraints. Section 6.2, p. 9: lighting changes can 'only increase or decrease all pixel values by the same amount'; for multiple occlusions, DeepXplore selects a tiny patch 'during each iteration' and 'will pick multiple positions' for black rectangles. Section 9, p. 15: DeepXplore uses differential testing and can produce visible differences such as lighting and occlusion."
+}
+```

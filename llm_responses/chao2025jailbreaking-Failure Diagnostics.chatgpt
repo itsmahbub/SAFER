@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes discovered jailbreaks by harmful-behavior category and target model, and compares success across attack strategies. These analyses identify patterns in failures but do not establish their underlying model or training-data causes.",
+  "evidence": "Section IV-A, p. 28, and Figure 4, p. 29: “We plot the jailbreak % for PAIR per each model and category from JBB-Behaviors”; each square represents the jailbreak percentage for a target model and behavior category. Section IV-E, p. 30: “the role-playing approach is most effective, given that it finds 82 out of the 88 successful jailbreaks for Vicuna.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "QATest uses a metamorphic oracle that assumes transformed questions retain the same meaning. It applies intended meaning-preserving transformations and filters each mutant using ROUGE-1 against its immediate seed. It also prioritizes low-perplexity questions for seed feedback to promote naturalness. However, the ROUGE-1 check is not a semantic guarantee, and the paper does not describe checking mutants against the original seed across an entire mutation chain. Perplexity is a seed-selection priority, not a realism threshold for every generated test, so cumulative drift remains possible.",
+  "evidence": "PDF p. 4, Section 3.1 and Algorithm 1: 'quality_score ← Rouge1(s, s′)' after generating s′ from seed s; acceptable mutants can be added to the test and seed sets. Section 3.2.1 states that q′ 'has the same intent and meaning as q' and the system should give the same answer. PDF pp. 6–7, Section 3.3.2: 'the authenticity of the generated questions may decrease as the iteration batch increases'; QATest selects the question with the lowest perplexity in each generated batch for feedback. PDF p. 11, Section 6.3: 'it is impossible to guarantee the reliability of the generated question without manual inspection.'"
+}
+```

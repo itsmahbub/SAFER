@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper reports failure counts for different ASR systems and tool configurations, but does not analyze the content or patterns of the failures, model-internal signals, or underlying model vulnerabilities. The failure estimator is used to prioritize tests, not to diagnose discovered failures.",
+  "evidence": "Section 3, p. 1577: “Each column represents the number of failed test cases uncovered for the system under test.” Section 2.1, p. 1576: “This estimator can estimate the probability of a piece of text leading to a failed test cases.” Section 3, p. 1578 compares failure counts under different visibility settings and estimators."
+}
+```

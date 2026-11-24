@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "BET mutates raw pixel values as integers, reducing the risk of perturbations being lost through rounding. The paper reports a 0% inactivation rate after discretization, but does not specify how pixel values are kept within [0,255] or demonstrate persistence after saving and reloading image files. Thus, it does not establish enforcement of all relevant format constraints.",
+  "evidence": "Section 3.5, p. 170: BET adds either +ε or −ε to each input byte. Section 4.3, pp. 171–172: the paper defines inactivation as error-inducing inputs becoming ineffective after discretization and states, 'The Inact-Rate of BET is 0.0%. The perturbations are directly added on pixel values as integers.'"
+}
+```

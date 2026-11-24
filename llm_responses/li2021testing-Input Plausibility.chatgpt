@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TACTIC generates each test scene from the original scene’s content representation while searching over environmental styles, rather than repeatedly transforming previously generated images. Its MUNIT-based translation is designed to retain scene content and produce realistic environmental conditions. The paper also evaluates realism in a user study, although it does not report per-image semantic or realism checks during the search.",
+  "evidence": "Section 3.1, p. 4: MUNIT recombines the original content vector with a style vector, producing scenes that have 'the same content' but different environmental conditions. Section 3.2.2, p. 5: the metamorphic oracle expects steering angles to remain consistent for scenes transformed from the same original. Section 3.3, p. 6: the search evolves style vectors, while fitness is evaluated using transformations of the original driving scenes. Section 4.3, pp. 8–9: a user study assessed realism; the paper reports that 44% of TACTIC scene pairs could not be distinguished from real-world scenes in human perception."
+}
+```

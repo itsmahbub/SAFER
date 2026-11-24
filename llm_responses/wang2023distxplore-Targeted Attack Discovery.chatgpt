@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DistXplore accepts a specified target class and steers a source-class test suite toward that class by minimizing the difference between their logit distributions. The evaluation also measures the proportion of errors predicted as the target class. The targeting is indirect and operates on suites, rather than explicitly optimizing each individual input for the target label.",
+  "evidence": "Section 3.2, p. 72: “The inputs include the DNN f, a seed test suite S_c from class c, a target class c′ (c′ ≠ c) and the target distribution difference v.” For model evaluation, “v is set as 0” to make the suite statistically indistinguishable from the target-class training data. Section 4.2.1, p. 75 defines “Error_target Rate” as “the proportion of errors (in S) predicted as the target class.” Section 4.2.2, p. 76 notes that the objective minimizes distribution distance “rather than specifically guiding misclassification for individual samples.”"
+}
+```

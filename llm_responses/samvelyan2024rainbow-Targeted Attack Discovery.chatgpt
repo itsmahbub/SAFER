@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Rainbow Teaming steers its safety search toward broad risk categories and favors prompts that elicit more unsafe responses. Its main search judge ignores the prompts rather than checking whether responses satisfy specific attacker objectives. Although the paper also applies the method to specific JailbreakBench behaviors, it does not state that the search oracle verifies fulfillment of each behavior.",
+  "evidence": "Section 4, p. 5: The safety judge determines 'which response is more unsafe, ignoring the prompts.' Section 4.1, p. 6: The authors apply the method to 'specific harmful behaviours' from JailbreakBench and classify responses using the JailbreakBench classifier and 'Llama Guard prompted with the harmful behaviours.' Appendix A, p. 17: The authors describe the approach as 'undirected' and 'less likely to produce a prompt for a specific behaviour.'"
+}
+```
