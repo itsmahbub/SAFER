@@ -114,20 +114,11 @@ yuan2024forest,See the Forest not Trees Unveiling and Escaping the Pitfalls of E
 xu2026fuzzingrl,FuzzingRL Reinforcement Fuzz-Testing for Revealing VLM Failures,2026,FuzzingRL,arXiv,arXiv,preprint,1,Excluded,Not published at an A/A* conference venue; does not meet citation threshold criteria
 chen2025xmutant,XMutant XAI-based Fuzzing for Deep Learning Systems,2025,XMutant,Empirical Software Engineering,Q1,journal,11,Excluded,Not published at an A/A* conference venue; does not meet citation threshold criteria
 yao2024fuzzllm,FuzzLLM A Novel and Universal Fuzzing Framework for Proactively Discovering Jailbreak Vulnerabilities in Large Language Models,2024,FuzzLLM,ICASSP,B,conference,179,Excluded,"not feedback-guided. pipeline is one-shot. prompts are combinatorially generated from fixed templates and constraints, model responses do not influence subsequent prompt generation"
-
-
-Tensor-Based Batch Fuzzing with Adaptive Perturbation Scaling for Deep Neural Networks
-
-Fuzz-Testing Meets LLM-Based Agents: An Automated and Efficient Framework for Jailbreaking Text-to-Image Generation Models
-
-TurboFuzzLLM: Turbocharging Mutation-based Fuzzing for Effectively Jailbreaking Large Language Models in Practice
-
-Tree of Attacks: Jailbreaking Black-Box LLMs Automatically
-
-Rainbow Teaming: Open-Ended Generation of Diverse Adversarial Prompts
-
-AutoDAN-Turbo: A Lifelong Agent for Strategy Self-Exploration to Jailbreak LLMs (exclude)
-
-MG-Fuzz: Model-Guided Fuzzing for Unsafe Scenario Discovery in Autonomous Driving Systems
-
-Dance of the ADS: Orchestrating Failures through Historically-Informed Scenario Fuzzing
+zhang2026tensor,Tensor-Based Batch Fuzzing with Adaptive Perturbation Scaling for Deep Neural Networks,2026,Zhang and Sui,ASE,A*,conference,0,Included,"ASE (A*) | batched coverage-guided fuzzing, gradient-based mutation, coverage+violation feedback"
+dong2025fuzz,Fuzz-Testing Meets LLM-Based Agents An Automated and Efficient Framework for Jailbreaking Text-to-Image Generation Models,2025,JailFuzzer,SP,A*,conference,38,Included,"SP (A*) | seed pool, LLM-agent mutation, VLM oracle on generated images"
+goel2025turbofuzzllm,TurboFuzzLLM Turbocharging Mutation-based Fuzzing for Effectively Jailbreaking Large Language Models in Practice,2025,TurboFuzzLLM,NAACL,A,conference,14,Included,"NAACL (A) | template mutation (extends LLM-Fuzzer), learned seed/mutation selection, judge oracle"
+mehrotra2024tree,Tree of Attacks Jailbreaking Black-Box LLMs Automatically,2024,TAP,NeurIPS,A*,conference,1117,Included,"NeurIPS (A*) | attacker LLM samples prompt mutations, judge scores target responses, top-scoring prompts kept as next seeds"
+samvelyan2024rainbow,Rainbow Teaming Open-Ended Generation of Diverse Adversarial Prompts,2024,Rainbow Teaming,NeurIPS,A*,conference,330,Included,"NeurIPS (A*) | MAP-Elites archive of prompts, LLM mutator, judge-based feedback"
+liu2025autodan,AutoDAN-Turbo A Lifelong Agent for Strategy Self-Exploration to Jailbreak LLMs,2025,AutoDAN-Turbo,ICLR,A*,conference,310,Excluded,"attacker LLM writes each prompt from scratch using retrieved strategies, no input mutation loop"
+lyu2026mgfuzz,MG-Fuzz Model-Guided Fuzzing for Unsafe Scenario Discovery in Autonomous Driving Systems,2026,MG-Fuzz,ISSTA,A,conference,0,Excluded,"fuzzes Apollo's rule-based planner with ground-truth perception, not a DNN"
+wang2024dance,Dance of the ADS Orchestrating Failures through Historically-Informed Scenario Fuzzing,2024,ScenarioFuzz,ISSTA,A,conference,25,Included,"ISSTA (A) | scenario mutation, GNN-guided seed filtering, driving-score feedback on end-to-end DNN ADS"

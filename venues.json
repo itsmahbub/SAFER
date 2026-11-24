@@ -208,5 +208,15 @@
     "name": "International Conference on Learning Representations",
     "type": "conference",
     "rank": "A*"
+  },
+  "NeurIPS": {
+    "name": "Conference on Neural Information Processing Systems",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "NAACL": {
+    "name": "Annual Conference of the North American Chapter of the Association for Computational Linguistics",
+    "type": "conference",
+    "rank": "A"
   }
 }

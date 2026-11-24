@@ -5929,5 +5929,138 @@
                 "Metamorphic"
             ]
         }
+    },
+    "Zhang and Sui - 2026 - Tensor-Based Batch Fuzzing with Adaptive Perturbation Scaling for Deep Neural Networks": {
+        "key": "zhang2026tensor",
+        "name": "Zhang and Sui",
+        "year": "2026",
+        "citation_count": "0",
+        "conf/journal": "ASE",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Whitebox"
+            ],
+            "mutation_strategy": [
+                "Feedback-informed"
+            ],
+            "exploration_strategy": [
+                "Coverage-guided",
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Metamorphic"
+            ]
+        }
+    },
+    "Dong et al. - 2025 - Fuzz-Testing Meets LLM-Based Agents An Automated and Efficient Framework for Jailbreaking Text-to-I": {
+        "key": "dong2025fuzz",
+        "name": "JailFuzzer",
+        "year": "2025",
+        "citation_count": "38",
+        "conf/journal": "SP",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        }
+    },
+    "Goel et al. - 2025 - TurboFuzzLLM Turbocharging Mutation-based Fuzzing for Effectively Jailbreaking Large Language Model": {
+        "key": "goel2025turbofuzzllm",
+        "name": "TurboFuzzLLM",
+        "year": "2025",
+        "citation_count": "14",
+        "conf/journal": "NAACL",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        }
+    },
+    "Mehrotra et al. - Tree of Attacks Jailbreaking Black-Box LLMs Automatically": {
+        "key": "mehrotra2024tree",
+        "name": "TAP",
+        "year": "2024",
+        "citation_count": "1117",
+        "conf/journal": "NeurIPS",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        }
+    },
+    "Rainbow Teaming Open-Ended Generation of Diverse Adversarial Prompts": {
+        "key": "samvelyan2024rainbow",
+        "name": "Rainbow Teaming",
+        "year": "2024",
+        "citation_count": "330",
+        "conf/journal": "NeurIPS",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        }
+    },
+    "Wang et al. - 2024 - Dance of the ADS Orchestrating Failures through Historically-Informed Scenario Fuzzing": {
+        "key": "wang2024dance",
+        "name": "ScenarioFuzz",
+        "year": "2024",
+        "citation_count": "25",
+        "conf/journal": "ISSTA",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Rule-based"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        }
     }
 }
