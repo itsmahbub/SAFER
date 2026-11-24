@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "DeepTest uses coverage feedback from a single model and reports erroneous behaviors for three models, but it does not demonstrate that an input found to cause a failure in one model also causes a failure in another. Although the same synthetic images are run on all models in one experiment, that experiment measures neuron coverage, not transfer of failures.",
+  "evidence": "Section 7, p. 312: DeepTest uses 'neuron coverage for guided test generation in a single DNN' and metamorphic relations to identify errors. Section 5, RQ2, p. 309: 'We run all models with these synthetic images as input and record the neurons activated by each input.' Section 5, Table 8, p. 311 reports error counts by model and transformation, without reporting whether the same fault-inducing inputs fail across models."
+}
+```

@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "TEST RNN guides mutations toward uncovered LSTM structural and temporal coverage conditions, not attacker-chosen outputs. Its oracle flags a nearby input when its classification differs from the original, without requiring a particular target label. The backdoor experiment measures coverage sensitivity to supplied backdoor samples rather than steering generation toward a specific backdoor objective.",
+  "evidence": "Section VI-B, p. 7: The fitness function estimates “the distance to the satisfaction of an un-fulfilled test condition.” Section VI-C, p. 7: A test case fails the oracle when it is within the norm-ball of a known sample and “has a different classification from x.” Section VII-C2, p. 11: The backdoor experiment “only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.”"
+}
+```

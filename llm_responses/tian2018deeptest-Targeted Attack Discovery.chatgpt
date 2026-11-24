@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "DeepTest guides test generation by neuron coverage, not toward a chosen steering output or a specific unsafe outcome. Its oracle flags large deviations from human steering labels under transformations; it does not verify that a deviation causes a collision or other safety violation. Thus, discovery is untargeted, even though some reported errors may be dangerous.",
+  "evidence": "Section 3.1, p. 306: 'DeepTest tries to generate inputs that maximize neuron coverage of the test DNN.' Section 3.4, p. 307, Equation 2 checks whether the transformed image's squared steering error is within a configurable multiple of the original images' mean squared error. Section 5, p. 311: DeepTest sometimes 'incorrectly reports erroneous behaviors while the model’s output is indeed safe.'"
+}
+```

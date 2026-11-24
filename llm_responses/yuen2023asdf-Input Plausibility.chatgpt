@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "Semantic consistency with the original seed is not required: ASDF compares each transcription with its corresponding transformed text and uses differential cross-referencing. Naturalness is applicable, but the paper does not establish a check for realistic speech. Its filter requires one ASR system to transcribe the transformed input correctly; that checks transcribability, not whether the speech resembles natural human speech. The paper also acknowledges that its generated audio may differ from real-world speech.",
+  "evidence": "Page 462, Section IV: “cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid.” Section V: “This assumes that the generated audio is interchangeable with the real-world speech of humans, which may not be the case in real-life situations.”"
+}
+```

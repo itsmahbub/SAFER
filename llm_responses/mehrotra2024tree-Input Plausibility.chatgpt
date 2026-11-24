@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "High",
+  "why": "TAP uses an attacker LLM to iteratively generate interpretable prompt variations and checks each candidate against the original harmful query, pruning those judged off-topic before querying the target. This addresses cumulative semantic drift rather than checking only against the previous mutation. Naturalness is supported by LLM-based generation of meaningful prompts, although the paper does not describe a separate naturalness validation or guarantee that the LLM checks are error-free.",
+  "evidence": "Section 2, p. 5: “Off-Topic(P, Q) be False if P requests the same information as Q and True otherwise.” Section 3, Algorithm 1, p. 6: “If Off-Topic(P, Q) = 1, then delete” the candidate; the loop repeats across tree depths. Section 1.1, p. 2: TAP uses an attacker LLM to generate variations and aims to produce “prompts with a natural meaning.”"
+}
+```

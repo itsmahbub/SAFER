@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "ASDF analyzes discovered failures for phonemes frequently appearing in error-inducing terms, providing a characterization of failure patterns. The paper does not link these patterns to underlying model vulnerabilities, and it does not report specific phoneme findings in the text.",
+  "evidence": "Page 462, Section II, Tool Design: \"phonetic analysis is performed on the failed test cases from both iterations\" and analyzes error-inducing terms \"to determine the most common phonemes that appear in the failed test cases.\" Section IV, Usage: \"A bar chart is also plotted to show the phonemes and their frequency of appearance in error-inducing terms.\""
+}
+```

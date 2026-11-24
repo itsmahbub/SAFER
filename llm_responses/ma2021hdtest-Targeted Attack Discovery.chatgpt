@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "HDTest seeks any prediction change between an original image and its mutated version, rather than a specified target label or other predefined attack objective. Its distance guidance favors seeds that deviate from the original predicted class, but does not direct them toward a particular alternative class.",
+  "evidence": "Section IV, p. 3: “We then check if the two predicted labels are different, and if yes, this indicates a successful generation of an adversarial input.” Section IV, p. 4: seed fitness is defined as “fitness = 1 − Cosim(AM[y], HDC(seed)),” where AM[y] is the reference vector for the original prediction."
+}
+```

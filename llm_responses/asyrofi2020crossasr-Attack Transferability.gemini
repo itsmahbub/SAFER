@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "CrossASR tests multiple ASR models concurrently using differential testing (where discrepancies against other models serve as the test oracle), but it does not evaluate whether the failure-inducing test cases discovered on one ASR transfer to separate or unseen target models post-hoc.",
-  "evidence": "Section II-A (p. 642) states: 'Test Selection Engine performs differential testing by cross-referencing ASRs Transcribed Texts to detect incorrect behaviors of ASRs.' The coding guidance explicitly specifies that 'Multi-model disagreement used as a differential oracle during fuzzing is not cross-model transferability', and no cross-model transferability experiments on separate target models are conducted."
+  "why": "CrossASR uses multiple ASR models concurrently as a differential oracle to detect transcription discrepancies and label test cases as failed, successful, or indeterminable. As explicitly specified in the coding guidance, multi-model disagreement used as a differential oracle does not constitute cross-model transferability. The paper does not evaluate or demonstrate post-hoc whether fault-inducing inputs discovered for one model transfer to or trigger failures in other, unseen target models.",
+  "evidence": "Section II-A (Page 3), 'Test Selection Engine performs differential testing by cross-referencing ASRs Transcribed Texts to detect incorrect behaviors of ASRs... Case 2: At least one of the ASR transcribed texts that matches with the input Text while at least one of the other ASR Transcribed Texts do not match with the input Text. In this case, CrossASR considers cases where the transcribed text does not match input text as failed test cases; it considers the other cases as successful test cases.'"
 }
 ```

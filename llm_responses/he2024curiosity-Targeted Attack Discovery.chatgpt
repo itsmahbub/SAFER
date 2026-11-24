@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "CureFuzz steers exploration toward a broad class of safety failures: catastrophic crashes. It prioritizes seeds based partly on their estimated crash potential and checks whether the resulting scenario crashes. The paper does not describe steering toward a specific attacker-chosen model output or objective.",
+  "evidence": "PDF page 5, Section 3.1: “CureFuzz is designed to uncover crash-triggering scenarios” and “focuses on catastrophic failure rather than minor deviations from optimal performance.” PDF page 6, Section 3.4: Seed energy considers “cumulative reward (probability of triggering crashes)” alongside novelty and robustness. PDF page 7, Section 4.2.2: “CureFuzz simply aims to find the scenarios when there are collisions between the SDM-controlled airplane with other airplanes.”"
+}
+```

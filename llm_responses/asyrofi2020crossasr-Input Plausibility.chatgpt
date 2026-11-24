@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "CrossASR uses a differential oracle, so semantic consistency between mutated inputs and seeds is not applicable. It generates each audio independently from a selected text, avoiding cumulative mutation drift. However, it does not explicitly enforce or validate the naturalness of generated speech. Requiring one ASR transcription to match the input text and manually checking a sample for intelligibility do not establish that every reported audio sounds natural.",
+  "evidence": "Section II-A, p. 642: CrossASR marks cases as indeterminable when all ASR transcriptions differ from the input, since this may be due to a TTS limitation. Section II-B, p. 643: Subsequent iterations select texts 'that were not included in earlier batches'. Section III-D, p. 645: A non-author manually verified a random sample by matching speech with the ground-truth text. Section IV-B, p. 648: Manual verification found false positives, including cases highlighting 'a problem with the TTS'."
+}
+```

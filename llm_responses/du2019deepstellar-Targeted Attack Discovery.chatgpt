@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "DeepStellar’s coverage-guided testing seeks any incorrect prediction, retaining correctly predicted mutants when they increase state or transition coverage. It does not steer the search toward a specified target label or command. The targeted audio attacks discussed in the evaluation were generated using an existing attack tool for evaluating detection, not by DeepStellar’s coverage-guided fuzzer.",
+  "evidence": "Section 5.2, p. 482: “A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue.” Section 6.1, p. 483: “we select the 11 commands as the targets and generate 1,100 ... adversarial audios” using an adversarial attack tool."
+}
+```

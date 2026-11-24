@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "The paper does not investigate or demonstrate whether fault-inducing synthetic inputs generated for one model transfer to or cause failures in other models. Each model (Chauffeur, Rambo, and Epoch) is tested independently, and the paper reports erroneous behaviors separately per model without evaluating cross-model transferability.",
-  "evidence": "Section 5 (RQ4, pp. 310–311), where erroneous behaviors are detected and reported individually per model (e.g., Table 8: 'Number of unique erroneous behaviors reported by DeepTest for different models with λ = 5') without testing whether failures identified on one model transfer to the others."
+  "why": "The paper does not investigate or demonstrate cross-model attack transferability. DeepTest generates test cases and detects erroneous behaviors for three individual models (Chauffeur, Rambo, and Epoch) independently using model-specific neuron coverage guidance and metamorphic testing, but it never evaluates whether the failure-inducing inputs found on one model transfer to or trigger failures in the other models.",
+  "evidence": "Section 4 ('IMPLEMENTATION', p. 307) and Section 5 ('RQ4', p. 310–311, Table 8) evaluate erroneous behaviors discovered for each model separately ('Table 8: Number of unique erroneous behaviors reported by DeepTest for different models with λ = 5'), with no post-hoc evaluation of whether inputs causing errors in one model transfer to another."
 }
 ```

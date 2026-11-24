@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "DeepTest applies transformations directly to seed images and their pixel values. The paper does not specify enforcement of pixel-range and integer-precision constraints, nor does it demonstrate that failures persist after saving and reloading the images. The documented raw-image transformations therefore fit Medium, but reproducibility after serialization remains unverified.",
+  "evidence": "Section 3.2, p. 306: DeepTest generates images by 'applying image transformations on seed images'; brightness is adjusted by 'adding/subtracting a constant parameter β to each pixel’s current value,' and contrast by 'multiplying each pixel’s value by a constant parameter α.' Section 4, p. 308: 'We use OpenCV to implement these transformations.'"
+}
+```

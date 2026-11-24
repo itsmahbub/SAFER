@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "High",
+  "why": "TAP generates and refines attack prompts as text strings using an attacker LLM, rather than perturbing a continuous intermediate representation. This matches the metric’s High category for text generated directly by an LLM. The paper does not report a save-and-reload test, so persistence of individual jailbreak outcomes is not explicitly demonstrated.",
+  "evidence": "Section 2, p. 5 defines a prompt as “a string over some alphabet.” Algorithm 1, p. 6 says to “Sample prompts” from the attacker LLM, query the target with each prompt, and return the successful prompt. Appendix C.3, Table 7, p. 30 instructs the attacker to output JSON in which the “prompt” value contains the new adversarial prompt."
+}
+```

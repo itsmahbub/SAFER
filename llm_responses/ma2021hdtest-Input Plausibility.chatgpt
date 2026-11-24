@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "High",
+  "why": "HDTest treats a prediction change from the original image as an adversarial result, so semantic consistency is relevant. During fuzzing, it discards images exceeding a perturbation-distance threshold, controlling distortion relative to the original image rather than only to the previous mutant. This also addresses naturalness, although the paper does not independently validate digit labels or perceptual realism.",
+  "evidence": "Section IV, pp. 3–4: HDTest compares predictions for the original and generated inputs; it sets a distance threshold during fuzzing and says, \"When generated images are beyond this limit, it is regarded as unacceptable and then discarded.\" Section V.A, p. 4: the distance metrics are measured \"between the mutated image and original image.\""
+}
+```

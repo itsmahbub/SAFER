@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "The paper tests successful TAP jailbreaks against different models and demonstrates cross-model transfer. TAP's branching and pruning use feedback about the model being attacked; the paper does not describe an explicit mechanism designed to discover transferable failures.",
+  "evidence": "Section 5, pp. 7–8: the authors consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo and report the fraction that 'jailbreak a different target.' Table 3 reports that 34 of 42 GPT4-Turbo jailbreaks transferred to GPT4o. Section 3, Algorithm 1, p. 6, directs TAP to 'Query the target T' and use the evaluator to score its response."
+}
+```

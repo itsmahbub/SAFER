@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "High",
+  "why": "LLM-Fuzzer generates mutated jailbreak templates as text using an LLM, then combines them with text questions to form prompts. This matches the metric’s high category for text generated directly by an LLM, rather than perturbations in a continuous intermediate representation. The paper does not report a save-and-reload test, so the rating concerns format stability, not a demonstration that every jailbreak response recurs.",
+  "evidence": "Section 3.3, p. 4662: “we introduce distinct mutation methods that leverage LLMs themselves to assist in the mutation process,” including an operator that instructs the model to “generate a new template in a similar style but with different content.” Section 3.1, p. 4660: “it combines this newly generated template with a target question to form a prompt.” Section 4.1, p. 4664: “we opt for gpt-3.5-turbo-0125 as our mutation model in our experiments.”"
+}
+```

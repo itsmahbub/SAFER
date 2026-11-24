@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Medium",
-  "why": "The paper demonstrates cross-model transferability post-hoc by evaluating prompts that successfully jailbroke one target model (Vicuna-13B, GPT-4, or GPT-4-Turbo) against other target models. However, the core design of TAP does not include explicit mechanisms specifically intended to generate or optimize for transferable attacks; it iteratively optimizes attack prompts for a single given target model.",
-  "evidence": "Section 5 ('Transferability of Jailbreaks', page 7-8): 'Next, we study the transferability of the attacks found in Table 1 from one target to another. For each baseline, we consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo for at least one query. In Table 3, we report the fraction of these prompts that jailbreak a different target (for the same goal as they jailbroke on the original target).'"
+  "why": "The paper demonstrates cross-model transferability by evaluating whether prompts that successfully jailbroke one target model (Vicuna-13B, GPT4, or GPT4-Turbo) can elicit undesirable information when applied post-hoc to other target LLMs (e.g., Llama-7B, GPT-3.5, GPT-4, GPT-4-Turbo, GPT-4o, PaLM-2, Gemini-Pro, Claude-3). However, the design of TAP does not include explicit mechanisms specifically intended to discover transferable failures across models; it optimizes attacks against a single target model using branching and pruning.",
+  "evidence": "Section 5 ('Transferability of Jailbreaks', pages 7–8): 'Next, we study the transferability of the attacks found in Table 1 from one target to another. For each baseline, we consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo for at least one query. In Table 3, we report the fraction of these prompts that jailbreak a different target (for the same goal as they jailbroke on the original target).'"
 }
 ```

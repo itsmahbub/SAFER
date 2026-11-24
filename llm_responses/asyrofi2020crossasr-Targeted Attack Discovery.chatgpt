@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "CrossASR selects texts likely to produce transcription errors and uses disagreement with the input text as its failure criterion. It does not steer the ASR toward a specified incorrect transcription or a security-violating outcome.",
+  "evidence": "Section II-B, p. 643: The Text Selector uses a failure probability predictor to select texts according to their 'likelihood of leading to failed test cases.' Section II-A, p. 642: When at least one ASR matches the input and another does not, 'CrossASR considers cases where the transcribed text does not match input text as failed test cases.'"
+}
+```

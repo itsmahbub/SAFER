@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "DeepStellar uses metamorphic mutations intended to preserve the human-perceived meaning of image inputs, supporting a label-preserving oracle at each mutation step. However, it can mutate coverage-increasing mutants again, and the paper does not describe a check against the original seed or a separate realism validation to prevent cumulative drift.",
+  "evidence": "Section 5.2, p. 482: CGT applies a 'metamorphic mutation strategy' to generate mutants that 'would keep the prediction meaning from the human’s perspective.' Algorithm 2, p. 482, selects an input from the queue, mutates it, and adds correctly predicted mutants that increase coverage back to the queue."
+}
+```

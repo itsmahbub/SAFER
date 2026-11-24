@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "DeepStellar's coverage-guided testing performs untargeted exploration. The fuzzing objective is simply to find inputs that cause incorrect predictions (general prediction deviations/misclassifications) using metamorphic mutations, rather than steering exploration toward specific attacker-chosen target outputs or broader predefined safety violation classes.",
-  "evidence": "Section 5.2 (page 7): 'A mutant is an adversarial sample if it is predicted incorrectly by the network... If the inference is incorrect, a' is added into the failed test set F (Line 10).'"
+  "why": "DeepStellar's Coverage-Guided Testing (CGT) performs untargeted exploration. It guides test generation using state- and transition-level coverage criteria and considers any test case a failed test (adversarial sample/crash) as long as it is incorrectly predicted or classified by the RNN under metamorphic mutations, without steering the generation toward specific attacker-chosen targets or predefined failure classes.",
+  "evidence": "Section 5.2, page 482: 'In this section, we propose a Coverage-Guided Testing (CGT) technique which aims to generate adversarial samples incorrectly recognized by an RNN... A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue.'"
 }
 ```

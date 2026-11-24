@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "ASDF explores transcription errors by transforming previously failed test inputs and checking whether ASR outputs differ from the input text. Its objective is to uncover incorrect transcriptions, not to induce a specified transcription or a safety- or security-violating outcome.",
+  "evidence": "Section II, Tool Design, p. 462: \"a text transformer will mutate the texts of the failed test cases, effectively generating one or more transformed test cases\". Section IV, Usage, p. 462: \"A failed test case is defined as a specific text output from an individual ASR service that does not match its corresponding input text.\""
+}
+```

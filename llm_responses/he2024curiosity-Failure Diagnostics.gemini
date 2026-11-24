@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "The paper reports the quantity, state coverage, and diversity (discretized into grid bins) of discovered crash-triggering scenarios, but it does not perform diagnostic analysis on the failures. It neither correlates the failures with model-internal signals nor analyzes failure patterns to link them to underlying model vulnerabilities or root causes.",
-  "evidence": "Section 5 (RQ1, RQ2, and RQ3, pages 8–10) focuses on counting crashes, measuring grid-bin state coverage, evaluating fuzzing efficiency, and validating model improvement via fine-tuning without analyzing root causes: 'We select the median performer (ranked by the number of detected crashes), and then manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions. In the end, to verify the effectiveness of the repair, we utilize CureFuzz again to test the newly fine-tuned SDM' (Section 5, page 10)."
+  "why": "The paper focuses on evaluating CureFuzz based on coverage metrics, total number of crashes, and distinct types of crashes across different environments. It does not analyze model internals or conduct diagnostic analysis on the failure patterns to provide insight into underlying model vulnerabilities or failure characteristics.",
+  "evidence": "Section 5 (pp. 8–10) reports quantitative metrics (state coverage in Table 1, total crashes in Table 2, and distinct crash counts in Table 3). In Section 5.3 (RQ3, p. 10), the authors note that they 'manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions' for fine-tuning ACAS Xu, but they do not report or characterize failure patterns, root causes, or model vulnerabilities."
 }
 ```

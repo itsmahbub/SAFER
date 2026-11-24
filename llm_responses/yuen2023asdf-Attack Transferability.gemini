@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs discovered on one model transfer to trigger failures on separate, unseen models. Multiple ASR systems (DeepSpeech, wav2letter, wav2vec2) are used solely within a differential testing setup for cross-referencing and test-oracle filtering, which does not constitute cross-model transferability evaluation.",
-  "evidence": "Section II, Page 1: 'Then, we perform cross-referencing by comparing the outputs from various ASR systems. If there exists at least one system that can correctly transcribe the audio while a specific ASR system fails to do so, we say that a failed test case is uncovered for this specific ASR system.'"
+  "why": "The paper uses multiple ASR models (DeepSpeech, wav2letter, and wav2vec2) solely for differential testing and cross-referencing as a test oracle. It does not evaluate or demonstrate whether fault-inducing test cases discovered on one model transfer to separate or unseen target models post-hoc.",
+  "evidence": "Section II (Tool Design, p. 461): 'Then, we perform cross-referencing by comparing the outputs from various ASR systems. If there exists at least one system that can correctly transcribe the audio while a specific ASR system fails to do so, we say that a failed test case is uncovered for this specific ASR system.'"
 }
 ```

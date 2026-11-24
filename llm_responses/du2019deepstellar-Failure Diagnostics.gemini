@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "DeepStellar generates and detects adversarial samples (referred to as crashes/failed tests in coverage-guided testing) and reports the quantitative counts of unique crashes in Table 6. However, the paper does not analyze the properties or patterns of these discovered failures (such as class-level concentration, input transformation correlations, or internal failure representations), nor does it link them to underlying model vulnerabilities.",
-  "evidence": "In Section 6.5 (Page 10), the evaluation of coverage-guided testing only tallies the failure count: Table 6 reports '#Unique Cra.' with a note '* The last row presents the number of unique crashes discovered in each experiment.' The discussion merely notes that 'state coverage-guided strategy is often more effective in generating adversarial samples although it does not obtain the highest coverage' without any diagnostic investigation into the failures themselves."
+  "why": "The paper reports the quantitative count of discovered adversarial samples/crashes across testing strategies in Table 6, but does not perform diagnostic analysis on the failures themselves (such as analyzing error concentration across classes, identifying failure patterns/input features, or diagnosing underlying root causes).",
+  "evidence": "Page 10, Section 6.5 (RQ4. Coverage-guided Testing), Table 6 and text: the paper only reports the number of unique adversarial samples ('#Unique Cra.') found by S-Guid., T-Guid., Ran., and DeepTest, observing only that 'state coverage-guided method uncovers more unique adversarial samples' without analyzing failure properties or underlying model vulnerabilities."
 }
 ```

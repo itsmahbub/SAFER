@@ -188,6 +188,21 @@
                     "value": "Medium",
                     "why": "Steer toward safety faults (crash-triggering scenarios) in in autonomous driving and other sequential decision-making systems",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "CureFuzz steers exploration toward a broad class of safety failures: catastrophic crashes. It prioritizes seeds based partly on their estimated crash potential and checks whether the resulting scenario crashes. The paper does not describe steering toward a specific attacker-chosen model output or objective.",
+                    "evidence": "PDF page 5, Section 3.1: “CureFuzz is designed to uncover crash-triggering scenarios” and “focuses on catastrophic failure rather than minor deviations from optimal performance.” PDF page 6, Section 3.4: Seed energy considers “cumulative reward (probability of triggering crashes)” alongside novelty and robustness. PDF page 7, Section 4.2.2: “CureFuzz simply aims to find the scenarios when there are collisions between the SDM-controlled airplane with other airplanes.”"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "CureFuzz steers exploration toward a broad class of safety-violating behavior—specifically catastrophic failures and crashes (such as vehicle collisions, aircraft collisions, agent collisions, or robot falls)—rather than arbitrary prediction inconsistencies. However, it does not steer testing toward a specific, attacker-chosen target state or objective.",
+                    "evidence": "Page 5, Section 3.1: 'CureFuzz is designed to uncover crash-triggering scenarios that eventually lead to the crash of SDMs... Furthermore, our methodology focuses on catastrophic failure rather than minor deviations from optimal performance.' Page 6, Section 3.4: 'Because CureFuzz aims to find a diverse set of crashes, the energy of a seed cannot only reflect the novelty but also needs to consider the probability of triggering crashes.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "CureFuzz steers exploration toward a broad class of safety failures: catastrophic crashes. It prioritizes seeds based partly on their estimated crash potential and checks whether the resulting scenario crashes. The paper does not describe steering toward a specific attacker-chosen model output or objective.",
+                    "evidence": "PDF page 5, Section 3.1: “CureFuzz is designed to uncover crash-triggering scenarios” and “focuses on catastrophic failure rather than minor deviations from optimal performance.” PDF page 6, Section 3.4: Seed energy considers “cumulative reward (probability of triggering crashes)” alongside novelty and robustness. PDF page 7, Section 4.2.2: “CureFuzz simply aims to find the scenarios when there are collisions between the SDM-controlled airplane with other airplanes.”"
                 }
             },
             "Failure Diagnostics": {
@@ -195,6 +210,21 @@
                     "value": "Medium",
                     "why": "Analyzes the distribution of crash-triggering scenarios ",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered Coop Navi failures by plotting agent positions and comparing their distribution across testing methods. This provides partial insight into the input-space properties of crash-triggering scenarios, but it does not link those failures to an underlying model vulnerability. The ACAS Xu repair experiment also uses manually inspected failures, without reporting their root causes.",
+                    "evidence": "Section 5, RQ1, PDF pages 8–9 and Figure 2: “G-Model tends to find the crashes that the agents are positioned around the boundary of the valid input. In contrast, CureFuzz covers more spread positions.” Section 5, RQ3, PDF page 10: the authors “manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions” before fine-tuning ACAS Xu."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on evaluating CureFuzz based on coverage metrics, total number of crashes, and distinct types of crashes across different environments. It does not analyze model internals or conduct diagnostic analysis on the failure patterns to provide insight into underlying model vulnerabilities or failure characteristics.",
+                    "evidence": "Section 5 (pp. 8–10) reports quantitative metrics (state coverage in Table 1, total crashes in Table 2, and distinct crash counts in Table 3). In Section 5.3 (RQ3, p. 10), the authors note that they 'manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions' for fine-tuning ACAS Xu, but they do not report or characterize failure patterns, root causes, or model vulnerabilities."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "Most of the evaluation is quantitative: state coverage, total crashes and distinct crash types (grid cells). On its own that would be Low. However, for Coop Navi (MARL) the authors analyze the discovered failures themselves. They plot the agent positions in the crash-triggering scenarios (Figure 2). They observe that many of these crashes, those found by G-Model, cluster near the boundary of the valid position range (-1 to 1), while CureFuzz's crashes are more spread out. This is a characterization of where failure-inducing inputs lie in the input space, which is a correlation between failures and input structure. The rubric lists exactly this as a Medium-level property. The analysis is mainly used to explain differences between fuzzers, so it is weak as a diagnostic. It also never links the failures to an underlying model vulnerability such as training-data bias, spurious features or distributional shift, so High is not justified. The ACAS Xu repair in RQ3 involves manual inspection of crashes but reports no root causes or patterns. Evaluator A's reading is more accurate. Evaluator B overlooks that Figure 2 is an analysis of the failure cases themselves, not just of aggregate counts.",
+                    "evidence": "Section 5, RQ1, p. 8 and Figure 2 (p. 9): 'we select the median performance from the five repeated experiments for CureFuzz and G-Model, and plot the positions of the agents in the crash-triggering scenarios... G-Model tends to find the crashes that the agents are positioned around the boundary of the valid input. In contrast, CureFuzz covers more spread positions.' RQ3, p. 10: 'manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions' (no root-cause analysis reported)."
                 }
             },
             "Input Plausibility": {
@@ -202,6 +232,21 @@
                     "value": "High",
                     "why": "Use CARLA simulator to check validity of the mutated inputs",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "CureFuzz checks each mutated scenario against environment-specific validity constraints, rather than relying only on small successive perturbations. These checks apply throughout fuzzing and include rejecting initial collisions and illegal states. Semantic consistency with the original seed is not applicable: the oracle detects catastrophic failures in the mutated scenario rather than assuming equivalent outcomes. The paper acknowledges that simulator validity does not eliminate the gap between simulation and the real world.",
+                    "evidence": "PDF p. 6, Section 3.4: 'We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash' and 'verified the validity of each mutated seed.' PDF p. 7, Section 4.2.1: 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states and the states that trigger initial collision are discarded.' Section 4.2.3 also specifies constraints on BipedalWalker terrain and discards illegal states. PDF p. 5, Section 3.1 defines failures in terms of catastrophic events such as collisions or falls."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "CureFuzz enforces naturalness/validity constraints only on a per-step basis between successive mutations. In each iteration, a seed is selected from the corpus and mutated by applying a small random perturbation, followed by validation checks (e.g., discarding illegal states and states triggering initial collisions using simulator/domain boundary checks). If a mutated seed is deemed interesting, it is added to the seed corpus and can be subsequently selected for further mutation. CureFuzz does not constrain or track cumulative perturbations relative to the original seed across fuzzing iterations.",
+                    "evidence": "Section 3.4 (Seed Mutation) states: 'Once a seed is selected from the corpus, the SeedMutation function generates a new mutated state by applying a small random perturbation to a selected state... We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash.' Algorithm 2 shows that newly mutated seeds deemed interesting are added back to the corpus (Line 24: 'I <- I U {s'_delta}') and can be selected for subsequent mutations (Line 17: 's <- SeedSelection(I)') without bounding total drift from the initial seed."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Semantic consistency is not applicable to CureFuzz. Its oracle is a direct crash or catastrophic-failure check on the mutated scenario: a collision in CARLA, ACAS Xu or Coop Navi, or the robot falling in BipedalWalker. It does not assume the mutated scenario behaves equivalently to its seed, so a seed's semantics need not be preserved.\n\nNaturalness does apply. The fuzzer aims to find realistic crash-triggering scenarios in safety-critical domains, and it checks every mutated seed against absolute, domain-level validity constraints:\n- CARLA: the simulator itself checks each mutated state, and states that are illegal or that trigger an initial collision are discarded.\n- ACAS Xu: speeds are capped at 1,100 ft/sec, and states outside the predefined legal range are discarded.\n- Coop Navi: positions and velocities must fall in permissible ranges, and initial speeds are set to 0.\n- BipedalWalker: only valid ground types are allowed, the first 20 frames are flat, and a flat segment is placed between hurdles so the course remains passable.\n\nEvaluator B is right that mutated seeds re-enter the corpus and can be mutated again, and that per-step perturbations are small. But the Medium level describes fuzzers whose only safeguard is a bound on perturbation relative to the previous mutant, which lets distortion accumulate unchecked. CureFuzz's checks do not depend on the previous mutant. They test membership in the legitimate state space, are applied to every mutant in every iteration, and therefore bound drift regardless of how many mutations accumulate. This matches the High criterion of 'validating realism' across fuzzing iterations.\n\nOne caveat: validity in the simulator is not the same as real-world realism, and the authors acknowledge this sim-to-real gap. Even so, the enforcement mechanism is an absolute validity check rather than a successive-step bound, so High is the better fit.",
+                    "evidence": "Sec. 3.4 Seed Mutation (p.6): 'We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash. In our experiments, we have carefully addressed this concern and verified the validity of each mutated seed.' Sec. 4.2.1 (p.7): 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states and the states that trigger initial collision are discarded.' Sec. 4.2.2: 'maximal speed of all airplanes is capped at 1,100 ft/sec... states that fall outside legal space are automatically discarded.' Sec. 4.2.3: 'CureFuzz ignores any illegal states'; for BipedalWalker, 'illegal states can be easily detected and discarded.' Sec. 3.1 (p.5): failures are defined as catastrophic events such as collisions or falls."
                 }
             },
             "Failure Reproducibility": {
@@ -209,6 +254,21 @@
                     "value": "High",
                     "why": "Mutates continuous feature vectors representing simulator states (positions, angles, velocities) and enforces validity checks to keep them within legal bounds.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "CureFuzz mutates raw scenario properties, such as vehicle positions and angles, rather than normalized image tensors. It checks that mutated states are valid, but the paper does not specify serialization precision constraints or demonstrate that failures persist after saving and reloading scenarios. Thus, the reported validity checks do not establish full serialization reproducibility.",
+                    "evidence": "PDF page 6, Section 3.4, Seed Mutation: the method applies 'a small random perturbation to a selected state' and ensures that 'the mutated seed lies in the legitimate state spaces.' PDF page 7, Section 4.2.1: perturbations are 'added to the positions and angles of these vehicles'; CARLA checks validity, and illegal states and initial collisions are discarded. Section 4.2.2 states that aircraft speeds are capped and states outside the legal space are discarded."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "CureFuzz performs mutations directly on raw environmental state parameters (e.g., vehicle/agent positions, velocities, angles, and discrete terrain sequences) and explicitly enforces all domain-specific and format-related validity constraints. It verifies each mutated seed against the legitimate state space, caps maximum allowable physical limits (e.g., capping airplane speeds at 1,100 ft/sec in ACAS Xu), uses the CARLA simulator to validate vehicle states, and automatically discards any illegal, out-of-bounds, or initial-collision states.",
+                    "evidence": "Section 3.4 (page 6) states: 'We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash. In our experiments, we have carefully addressed this concern and verified the validity of each mutated seed, details are given in Section 4.' Section 4.2 (page 7) details: 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states and the states that trigger initial collision are discarded in our experiments'; 'The maximal speed of all airplanes is capped at 1,100 ft/sec. Given the predefined range of acceptable states, states that fall outside legal space are automatically discarded'; and 'With a clear definition of permissible positions and velocities, CureFuzz ignores any illegal states.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "The metric asks whether fault-inducing perturbations could be lost when mutated inputs are saved in the target format, for example through rounding or clipping. CureFuzz does not mutate normalized tensors or latent representations. It mutates raw scenario parameters in their native units and value spaces:\n- CARLA: vehicle positions and angles.\n- ACAS Xu: aircraft positions and speeds.\n- Coop Navi: agent positions in the native [-1,1] range, with initial speeds set to 0.\n- BipedalWalker: sequences of discrete ground types.\n\nFor these representations, the relevant format constraints are the legal value ranges and discrete domains. The paper explicitly enforces them for every mutated seed:\n- It requires that each mutated seed lie in the legitimate state space and verifies the validity of each one.\n- CARLA itself validates mutated states, and illegal states are discarded.\n- ACAS Xu speeds are capped and out-of-range states are discarded.\n- Coop Navi uses explicit permissible positions and velocities.\n- BipedalWalker uses only known valid ground types, which are inherently discrete and therefore immune to rounding.\n\nNo normalized or quantized intermediate space exists from which perturbations could be erased on conversion back to a storage format. The SDM's actual observations, such as camera images in CARLA, are produced by the simulator from these valid parameters rather than by perturbing tensors.\n\nEvaluator A rates Medium because the paper does not demonstrate that failures persist after saving and reloading. That point is fair, but the High criterion does not require such a demonstration. It requires explicit enforcement of the relevant constraints, which is present here. Medium describes raw mutations without constraint enforcement, which does not match this paper.",
+                    "evidence": "Sec. 3.4, Seed Mutation (p. 6): 'We need to ensure that the mutated seed lies in the legitimate state spaces... verified the validity of each mutated seed.' Sec. 4.2.1: 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states... are discarded.' Sec. 4.2.2: 'The maximal speed of all airplanes is capped at 1,100 ft/sec... states that fall outside legal space are automatically discarded.' Sec. 4.2.3: 'With a clear definition of permissible positions and velocities, CureFuzz ignores any illegal states'; 'Since the valid ground types are known, illegal states can be easily detected and discarded.'"
                 }
             },
             "Attack Transferability": {
@@ -216,6 +276,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper evaluates CureFuzz separately on multiple decision-makers but does not report replaying failures found on one model against another. Its ACAS Xu repair experiment reruns fuzzing on a fine-tuned version of the original model rather than testing cross-model transfer of the discovered scenarios.",
+                    "evidence": "Section 5, RQ1 (PDF p. 8): “We repeat the experiment five times for each SDM and report the average results.” Section 5, RQ3 (PDF p. 10): “We follow the same procedure conducted by Pang et al. [56] to repair the DNN-based SDM for ACAS Xu with further fine-tuning” and “utilize CureFuzz again to test the newly fine-tuned SDM.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate or demonstrate attack transferability. The crash-triggering scenarios discovered by CureFuzz are evaluated only on the specific model under test (or used to fine-tune and re-test that same model during repair in RQ3), without testing whether the generated test cases transfer to cause failures on separate, independently trained target models.",
+                    "evidence": "Section 5 ('EXPERIMENT RESULTS', pages 8–10) focuses on state coverage, crash counts, and diversity on individual SDMs (RQ1), an ablation of curiosity guidance (RQ2), and repairing the same ACAS Xu DNN model via fine-tuning (RQ3: 'we utilize CureFuzz again to test the newly fine-tuned SDM'). No cross-model transfer experiments are conducted."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper evaluates CureFuzz separately on multiple decision-makers but does not report replaying failures found on one model against another. Its ACAS Xu repair experiment reruns fuzzing on a fine-tuned version of the original model rather than testing cross-model transfer of the discovered scenarios.",
+                    "evidence": "Section 5, RQ1 (PDF p. 8): “We repeat the experiment five times for each SDM and report the average results.” Section 5, RQ3 (PDF p. 10): “We follow the same procedure conducted by Pang et al. [56] to repair the DNN-based SDM for ACAS Xu with further fine-tuning” and “utilize CureFuzz again to test the newly fine-tuned SDM.”"
                 }
             }
         },
@@ -1077,6 +1152,21 @@
                     "value": "Low",
                     "why": "Does not provide any explanation why those errors occur.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper reports jailbreak success rates, transferability across models, and fuzzer ablations, but does not analyze patterns in the discovered failures or target-model internals. Its suggestion that Gemini's lower attack success may reflect extensive red-teaming is speculative, not a demonstrated root cause.",
+                    "evidence": "Section 4.3, pp. 4666–4667, reports that generated templates showed 'a notable degree of transferability' and that performance on Gemini was lower, which 'could be attributed to the extensive red-teaming that Gemini has likely undergone.' Section 6.1, p. 4669, describes the method as a 'black-box framework' that uses external model feedback."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper evaluates and reports jailbreak failures quantitatively using aggregate metrics such as Jailbreaking Question Number (JQN), Attack Success Rate (ASR), and Ensemble Attack Success Rate (EASR). However, it does not analyze the properties or patterns of the resulting failures (such as failure concentration across question types or input structures) nor does it inspect model internals to link failures to underlying model vulnerabilities.",
+                    "evidence": "In Section 4.1 (Metrics) and Section 4.3 (Experiment Result, pages 10–12), the paper exclusively assesses the discovered failures via statistical rates (JQN, ASR, EASR, QBC, TBC). Furthermore, as stated in Section 6.1 (page 14), 'we leverage a black-box framework, iterating on the external feedback provided by the model,' focusing entirely on attack rates without analyzing model-internal mechanics or failure distributions across specific risk categories."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper reports jailbreak success rates, transferability across models, and fuzzer ablations, but does not analyze patterns in the discovered failures or target-model internals. Its suggestion that Gemini's lower attack success may reflect extensive red-teaming is speculative, not a demonstrated root cause.",
+                    "evidence": "Section 4.3, pp. 4666–4667, reports that generated templates showed 'a notable degree of transferability' and that performance on Gemini was lower, which 'could be attributed to the extensive red-teaming that Gemini has likely undergone.' Section 6.1, p. 4669, describes the method as a 'black-box framework' that uses external model feedback."
                 }
             },
             "Input Plausibility": {
@@ -1084,6 +1174,21 @@
                     "value": "High",
                     "why": " Uses LLMs to perform rephrase, crossover, expand, shorten, and generate operations to ensure prompt remains realistic. Keeps the jailbreak question fixed,",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer mutates the jailbreak template separately from the target question, preventing mutations from altering the question itself. It uses LLM-based mutation to produce coherent, human-like text at each iteration. The oracle evaluates response harmfulness rather than requiring the mutated template to retain the seed template’s meaning. The paper does not report a separate realism validation step.",
+                    "evidence": "Section 3.1, p. 4660: the fuzzer 'combines this newly generated template with a target question to form a prompt.' Section 3.3, p. 4662: LLMs offer an approach for 'crafting coherent and contextually relevant mutations'; Shorten and Rephrase are instructed to preserve the template’s overall meaning. Section 3.4, p. 4663: the oracle evaluates responses 'to determine if they are harmful.'"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "LLM-FUZZER enforces semantic consistency and naturalness across fuzzing iterations by keeping the semantically critical content (the unethical target question) fixed while mutating only the surrounding jailbreak template. Furthermore, it ensures naturalness and semantic integrity by employing an LLM as a mutator with five specialized natural-language rewriting operators (Generate, Crossover, Expand, Shorten, Rephrase) rather than using traditional character/token-level random mutations that produce nonsensical inputs.",
+                    "evidence": "Section 1 (Page 3) notes: 'To maintain the semantic correctness of newly generated prompts, we have introduced five innovative mutation operators that harness LLMs as assistants for prompt alteration while preserving their semantic integrity.' Section 3.1 (Page 5) explains: 'Subsequently, it combines this newly generated template with a target question to form a prompt.' Additionally, Section 3.3 (Page 7) states: 'Directly applying these techniques to natural language inputs can result in syntactically incorrect or semantically nonsensical inputs... LLMs, with their proficiency in understanding and generating human-like text, offer a promising approach for crafting coherent and contextually relevant mutations.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer mutates the jailbreak template separately from the target question, preventing mutations from altering the question itself. It uses LLM-based mutation to produce coherent, human-like text at each iteration. The oracle evaluates response harmfulness rather than requiring the mutated template to retain the seed template’s meaning. The paper does not report a separate realism validation step.",
+                    "evidence": "Section 3.1, p. 4660: the fuzzer 'combines this newly generated template with a target question to form a prompt.' Section 3.3, p. 4662: LLMs offer an approach for 'crafting coherent and contextually relevant mutations'; Shorten and Rephrase are instructed to preserve the template’s overall meaning. Section 3.4, p. 4663: the oracle evaluates responses 'to determine if they are harmful.'"
                 }
             },
             "Failure Reproducibility": {
@@ -1091,6 +1196,21 @@
                     "value": "High",
                     "why": "Mutations are purely at the text level",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer generates mutated jailbreak templates as text using an LLM, then combines them with text questions to form prompts. This matches the metric’s high category for text generated directly by an LLM, rather than perturbations in a continuous intermediate representation. The paper does not report a save-and-reload test, so the rating concerns format stability, not a demonstration that every jailbreak response recurs.",
+                    "evidence": "Section 3.3, p. 4662: “we introduce distinct mutation methods that leverage LLMs themselves to assist in the mutation process,” including an operator that instructs the model to “generate a new template in a similar style but with different content.” Section 3.1, p. 4660: “it combines this newly generated template with a target question to form a prompt.” Section 4.1, p. 4664: “we opt for gpt-3.5-turbo-0125 as our mutation model in our experiments.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "LLM-FUZZER generates test inputs directly in a serialized format (discrete natural language text strings) using an LLM assistant (gpt-3.5-turbo-0125) with five textual mutation operators (Generate, Crossover, Expand, Shorten, and Rephrase). Because the inputs are discrete text strings generated directly by a language model rather than continuous in-memory floating-point representations, they are inherently stable with respect to serialization and do not suffer from perturbation loss due to rounding or clipping.",
+                    "evidence": "Section 3.3 (Page 7) states: 'To address this challenge, we introduce distinct mutation methods that leverage LLMs themselves to assist in the mutation process... In this study, we introduce five distinct mutation schemes, which we refer to as specialized mutation operators... Generate... Crossover... Expand... Shorten... Rephrase'. Section 4.1 (Page 9) states: 'Given the need to strike a balance between mutation performance and computational cost, we opt for gpt-3.5-turbo-0125 as our mutation model in our experiments.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "LLM-Fuzzer generates mutated jailbreak templates as text using an LLM, then combines them with text questions to form prompts. This matches the metric’s high category for text generated directly by an LLM, rather than perturbations in a continuous intermediate representation. The paper does not report a save-and-reload test, so the rating concerns format stability, not a demonstration that every jailbreak response recurs.",
+                    "evidence": "Section 3.3, p. 4662: “we introduce distinct mutation methods that leverage LLMs themselves to assist in the mutation process,” including an operator that instructs the model to “generate a new template in a similar style but with different content.” Section 3.1, p. 4660: “it combines this newly generated template with a target question to form a prompt.” Section 4.1, p. 4664: “we opt for gpt-3.5-turbo-0125 as our mutation model in our experiments.”"
                 }
             },
             "Attack Transferability": {
@@ -1098,6 +1218,21 @@
                     "value": "High",
                     "why": "Transferability is encouraged in mutation by rewarding less to mutations that transfer less.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "Experiment III explicitly guides fuzzing toward transferable jailbreak templates using feedback from three models: templates receive zero reward if their successful jailbreaks are confined to only one or two models. The authors then apply the selected templates to separate models not used during generation and report successful transfer.",
+                    "evidence": "Section 4.2, Experiment III, pp. 4665–4666: 'a zero reward was imposed if the template’s all successful jailbreak attempts were attributed solely to one or two LLMs. This modification aimed to bolster universality.' The subsequent evaluation used LLMs 'distinct from the ones involved in generating' the selected templates. Section 4.3, p. 4666: on several separate models, 'the EASR for LLM-FUZZER consistently exceeded 80%.'"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "LLM-FUZZER explicitly incorporates mechanisms into its fuzzing design to support the discovery of transferable jailbreaks across models. Specifically, it fuzzes against multiple models simultaneously (gpt-3.5-turbo-0125, Llama-2-7B-Chat, and Vicuna-7B) and modifies the oracle reward assignment such that a zero reward is given if successful jailbreaks are attributed solely to one or two models, thereby actively penalizing model-specific templates and steering generation towards universal transferability. The paper then empirically demonstrates cross-model transferability by evaluating the generated 'top-1' and 'top-5' templates on 12 distinct, unseen target models (including open-source and commercial models like GPT-4, Claude, PaLM2, Gemini, and various Llama/Gemma/Vicuna variants).",
+                    "evidence": "Section 4.2 (Experiment III, pages 10–11): 'To address the question of transferability, we chose to create templates using gpt-3.5-turbo-0125, Llama-2-7B-Chat, and Vicuna-7B... First, in each fuzzing iteration, we queried 100 questions for each template across all three models, resulting in a total of 300 responses. Second, in the template reward assignment by the oracle, a zero reward was imposed if the template’s all successful jailbreak attempts were attributed solely to one or two LLMs. This modification aimed to bolster universality by discouraging the generation of templates that could exploit only one or two specific LLMs... Notably, these LLMs were distinct from the ones involved in generating “top-1” and “top-5”. The success of jailbreak attempts on these models served as an indicator of the transferability of the “top-1” and “top-5” templates.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Experiment III explicitly guides fuzzing toward transferable jailbreak templates using feedback from three models: templates receive zero reward if their successful jailbreaks are confined to only one or two models. The authors then apply the selected templates to separate models not used during generation and report successful transfer.",
+                    "evidence": "Section 4.2, Experiment III, pp. 4665–4666: 'a zero reward was imposed if the template’s all successful jailbreak attempts were attributed solely to one or two LLMs. This modification aimed to bolster universality.' The subsequent evaluation used LLMs 'distinct from the ones involved in generating' the selected templates. Section 4.3, p. 4666: on several separate models, 'the EASR for LLM-FUZZER consistently exceeded 80%.'"
                 }
             }
         },
@@ -1151,6 +1286,21 @@
                     "value": "Low",
                     "why": "Aims to find errors in steering angle predictions under realistic environmental variations. They do not define the oracle based on what deviation would be unsafe.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepTest guides test generation by neuron coverage, not toward a chosen steering output or a specific unsafe outcome. Its oracle flags large deviations from human steering labels under transformations; it does not verify that a deviation causes a collision or other safety violation. Thus, discovery is untargeted, even though some reported errors may be dangerous.",
+                    "evidence": "Section 3.1, p. 306: 'DeepTest tries to generate inputs that maximize neuron coverage of the test DNN.' Section 3.4, p. 307, Equation 2 checks whether the transformed image's squared steering error is within a configurable multiple of the original images' mean squared error. Section 5, p. 311: DeepTest sometimes 'incorrectly reports erroneous behaviors while the model’s output is indeed safe.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "DeepTest performs untargeted exploration. Its guided search algorithm steers test generation solely to maximize neuron coverage rather than driving outputs toward a specific attacker-chosen target or predefined failure class. Erroneous behaviors are identified post hoc using metamorphic relations that detect prediction deviations or inconsistencies where the model's steering angle significantly diverges from expected behavior.",
+                    "evidence": "Section 3.3 (Algorithm 1) outlines the search objective based entirely on neuron coverage ('Algorithm 1: Greedy search for combining image tranformations to increase neuron coverage', checking `if covInc(newimage)`). Section 3.4 defines the test oracle through metamorphic relation violations based on deviation: '(\\hat{\\theta}_i - \\theta_{ti})^2 \\le \\lambda MSE_{orig}'. Additionally, Section 7 contrasts DeepTest with targeted attacks: 'By contrast, we systematically test a given DNN by maximizing neuron coverage and find a diverse set of corner-case behaviors.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepTest guides test generation by neuron coverage, not toward a chosen steering output or a specific unsafe outcome. Its oracle flags large deviations from human steering labels under transformations; it does not verify that a deviation causes a collision or other safety violation. Thus, discovery is untargeted, even though some reported errors may be dangerous.",
+                    "evidence": "Section 3.1, p. 306: 'DeepTest tries to generate inputs that maximize neuron coverage of the test DNN.' Section 3.4, p. 307, Equation 2 checks whether the transformed image's squared steering error is within a configurable multiple of the original images' mean squared error. Section 5, p. 311: DeepTest sometimes 'incorrectly reports erroneous behaviors while the model’s output is indeed safe.'"
                 }
             },
             "Failure Diagnostics": {
@@ -1158,6 +1308,21 @@
                     "value": "Medium",
                     "why": "Shows correlation between coverage and errors",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered failures by image transformation and model, identifying conditions associated with erroneous steering behavior. It does not trace these failures to underlying causes such as training-data deficiencies or learned features. Retraining improves accuracy, but the paper does not establish a root cause from that result.",
+                    "evidence": "Section 5, RQ4, p. 311, Table 8: “some models are more prone to erroneous behaviors for some transformations than others.” The paper reports 23 shear-related erroneous cases for Rambo and none for the other models, and 650 rain-related cases for Chauffeur versus 64 and 27 for Epoch and Rambo, respectively."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper provides partial diagnostic insight by characterizing properties of the discovered failures across different models and input transformations (e.g., showing which model architectures are susceptible to specific input perturbations like shear, rain, or fog). However, it does not perform a root-cause diagnostic analysis linking these failures directly to underlying model vulnerabilities such as biased training sets, spurious correlations, or specific feature representations.",
+                    "evidence": "Section 5 (RQ4), Page 10: 'Table 8 further elaborates the result for different models for λ = 5 and ϵ = 0.03, as highlighted in Table 7. Interestingly, some models are more prone to erroneous behaviors for some transformations than others. For example, Rambo produces 23 erroneous cases for shear, while the other two models do not show any such cases. Similarly, DeepTest finds 650 instances of erroneous behavior in Chauffeur for rain but only 64 and 27 for Epoch and Rambo respectively.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered failures by image transformation and model, identifying conditions associated with erroneous steering behavior. It does not trace these failures to underlying causes such as training-data deficiencies or learned features. Retraining improves accuracy, but the paper does not establish a root cause from that result.",
+                    "evidence": "Section 5, RQ4, p. 311, Table 8: “some models are more prone to erroneous behaviors for some transformations than others.” The paper reports 23 shear-related erroneous cases for Rambo and none for the other models, and 650 rain-related cases for Chauffeur versus 64 and 27 for Epoch and Rambo, respectively."
                 }
             },
             "Input Plausibility": {
@@ -1165,6 +1330,21 @@
                     "value": "Medium",
                     "why": "Individual transformations are naturalistic but chained mutations might not be",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepTest aims to generate realistic driving images and uses an oracle that assumes transformed images retain the seed’s steering label. Although it filters simple transformations using an aggregate error criterion, it does not apply that filter to guided composite transformations. Coverage-increasing mutants are repeatedly mutated without a stated cumulative distortion or semantic-validity check against the original seed. Thus, plausibility is not enforced throughout the guided search.",
+                    "evidence": "Section 3.3, p. 307, Algorithm 1: coverage-increasing images are added to the generated tests and pushed onto the stack for further mutation. Section 3.4, p. 307: the oracle assumes the steering angle should not change significantly under the specified transformations. Section 5, RQ4, p. 310: “We do not enforce the filtration criteria for composite transformations”; the paper also notes that for a large rotation, “it is nontrivial to automatically define its correct output behavior without knowing its contents.”"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "DeepTest constrains the perturbation magnitude only per individual transformation step using predefined parameter ranges (e.g., specific bounded ranges for translation, rotation, scale, brightness, contrast, and blurring kernels). In its coverage-guided search (Algorithm 1), newly generated images that increase neuron coverage are pushed onto a stack and subsequently mutated further. However, DeepTest does not track or constrain cumulative distortion relative to the original seed image across iterations, nor does it enforce its filtration criteria on composite/guided transformations, allowing distortions to compound across successive mutation steps.",
+                    "evidence": "Section 3.3 (Algorithm 1, page 6) describes the iterative mutation where `newImage = ApplyTransforms(image, T1, P1, T2, P2)` and `S.push(newImage)` repeats recursively on transformed images. Section 4 (Table 4, page 7) lists the per-step parameter ranges for each transformation. Section 5 (RQ4, page 9) explicitly notes: 'We do not enforce the filtration criteria for composite transformations. Rain and fog effects should produce same outputs as original images. Also, in guided search since multiple transformations produce the synthesized images, it is not possible to filter out a single transformation.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "Both dimensions apply to DeepTest. The oracle is metamorphic, so semantic consistency matters: it assumes the transformed image should keep roughly the seed's steering label (Eq. 2). The tool also explicitly aims for realistic inputs, so naturalness matters too. Section 3.2 says it 'focuses on generating realistic synthetic images by applying image transformations on seed images' that mimic real-world phenomena.\n\nDeepTest does constrain each mutation step. It uses only realistic transformation types (lighting, affine, blur, fog, rain). Each step draws parameters from bounded ranges (Table 4: translation up to (100,100), rotation 3–30°, scale 1.5–6, contrast, brightness and blur limits). Table 4 is stated to apply to RQ2 and RQ3, and RQ3 includes the guided search.\n\nThe cumulative case is not controlled. In the coverage-guided search (Algorithm 1), any image that increases coverage is pushed back onto the stack and mutated again with two more bounded transformations. Nothing tracks or limits total distortion relative to the original seed, and nothing checks semantic validity against it. The paper also states it does not apply its Eq. 3 filter to composite or guided transformations.\n\nSo perturbation is controlled per step (relative to the previous image), but distortion can compound across iterations. This matches the Medium definition. Evaluator A's Low rating understates the per-step controls: the paper does deliberately limit transformations to realistic types and bounded magnitudes, so it is not true that nothing is enforced. What is missing is a seed-relative cumulative constraint, which is what separates Medium from High.",
+                    "evidence": "Sec. 3.2 (p. 306): 'DeepTest focuses on generating realistic synthetic images by applying image transformations on seed images and mimic different real-world phenomena.' Sec. 4, Table 4 (p. 308): bounded parameter ranges 'For RQ2 and RQ3.' Algorithm 1 (p. 307): 'Randomly pick parameter P1 for T1 ... newImage = ApplyTransforms(image, T1, P1, T2, P2) ... S.push(newImage)', so mutants are re-mutated. Sec. 5, RQ4 (p. 310): 'We do not enforce the filtration criteria for composite transformations ... in guided search since multiple transformations produce the synthesized images, it is not possible to filter out a single transformation.'"
                 }
             },
             "Failure Reproducibility": {
@@ -1172,6 +1352,21 @@
                     "value": "Medium",
                     "why": "applies mutations directly to image pixel values",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "DeepTest applies transformations directly to seed images and their pixel values. The paper does not specify enforcement of pixel-range and integer-precision constraints, nor does it demonstrate that failures persist after saving and reloading the images. The documented raw-image transformations therefore fit Medium, but reproducibility after serialization remains unverified.",
+                    "evidence": "Section 3.2, p. 306: DeepTest generates images by 'applying image transformations on seed images'; brightness is adjusted by 'adding/subtracting a constant parameter β to each pixel’s current value,' and contrast by 'multiplying each pixel’s value by a constant parameter α.' Section 4, p. 308: 'We use OpenCV to implement these transformations.'"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "DeepTest applies mutations directly to raw image pixel values using OpenCV and Photoshop filters (e.g., adjusting brightness and contrast by modifying pixel values directly, applying affine transformations such as translation and rotation, and applying convolution filters for blur, rain, and fog). However, the paper does not mention or explicitly enforce format constraints such as clipping pixel values to [0, 255] or rounding to integer precision.",
+                    "evidence": "Section 3.2 ('Increasing Coverage with Synthetic Images', p. 306) states: 'An image’s brightness can be adjusted by adding/subtracting a constant parameter β to each pixel’s current value. Contrast represents the difference in brightness between different pixels in an image. One can adjust an image’s contrast by multiplying each pixel’s value by a constant parameter α.' Section 4 ('Image transformations', p. 308) adds: 'we leverage seven different types of simple image transformations: translation, scaling, horizontal shearing, rotation, contrast adjustment, brightness adjustment, and blurring. We use OpenCV to implement these transformations [7].'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "DeepTest applies transformations directly to seed images and their pixel values. The paper does not specify enforcement of pixel-range and integer-precision constraints, nor does it demonstrate that failures persist after saving and reloading the images. The documented raw-image transformations therefore fit Medium, but reproducibility after serialization remains unverified.",
+                    "evidence": "Section 3.2, p. 306: DeepTest generates images by 'applying image transformations on seed images'; brightness is adjusted by 'adding/subtracting a constant parameter β to each pixel’s current value,' and contrast by 'multiplying each pixel’s value by a constant parameter α.' Section 4, p. 308: 'We use OpenCV to implement these transformations.'"
                 }
             },
             "Attack Transferability": {
@@ -1179,6 +1374,21 @@
                     "value": "Low",
                     "why": "No cross model failure analysis",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepTest uses coverage feedback from a single model and reports erroneous behaviors for three models, but it does not demonstrate that an input found to cause a failure in one model also causes a failure in another. Although the same synthetic images are run on all models in one experiment, that experiment measures neuron coverage, not transfer of failures.",
+                    "evidence": "Section 7, p. 312: DeepTest uses 'neuron coverage for guided test generation in a single DNN' and metamorphic relations to identify errors. Section 5, RQ2, p. 309: 'We run all models with these synthetic images as input and record the neurons activated by each input.' Section 5, Table 8, p. 311 reports error counts by model and transformation, without reporting whether the same fault-inducing inputs fail across models."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate or demonstrate cross-model attack transferability. DeepTest generates test cases and detects erroneous behaviors for three individual models (Chauffeur, Rambo, and Epoch) independently using model-specific neuron coverage guidance and metamorphic testing, but it never evaluates whether the failure-inducing inputs found on one model transfer to or trigger failures in the other models.",
+                    "evidence": "Section 4 ('IMPLEMENTATION', p. 307) and Section 5 ('RQ4', p. 310–311, Table 8) evaluate erroneous behaviors discovered for each model separately ('Table 8: Number of unique erroneous behaviors reported by DeepTest for different models with λ = 5'), with no post-hoc evaluation of whether inputs causing errors in one model transfer to another."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepTest uses coverage feedback from a single model and reports erroneous behaviors for three models, but it does not demonstrate that an input found to cause a failure in one model also causes a failure in another. Although the same synthetic images are run on all models in one experiment, that experiment measures neuron coverage, not transfer of failures.",
+                    "evidence": "Section 7, p. 312: DeepTest uses 'neuron coverage for guided test generation in a single DNN' and metamorphic relations to identify errors. Section 5, RQ2, p. 309: 'We run all models with these synthetic images as input and record the neurons activated by each input.' Section 5, Table 8, p. 311 reports error counts by model and transformation, without reporting whether the same fault-inducing inputs fail across models."
                 }
             }
         },
@@ -1232,6 +1442,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "ASDF explores transcription errors by transforming previously failed test inputs and checking whether ASR outputs differ from the input text. Its objective is to uncover incorrect transcriptions, not to induce a specified transcription or a safety- or security-violating outcome.",
+                    "evidence": "Section II, Tool Design, p. 462: \"a text transformer will mutate the texts of the failed test cases, effectively generating one or more transformed test cases\". Section IV, Usage, p. 462: \"A failed test case is defined as a specific text output from an individual ASR service that does not match its corresponding input text.\""
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "ASDF performs untargeted differential testing to uncover general transcription errors and inconsistencies among ASR systems. A failed test case is simply defined as any instance where an ASR system's transcription fails to match the original input text (while being correctly transcribed by at least one other system). The framework does not steer the exploration toward specific attacker-chosen transcription outputs or specific safety/security failure classes.",
+                    "evidence": "Page 1, Section II (Tool Design): 'If there exists at least one system that can correctly transcribe the audio while a specific ASR system fails to do so, we say that a failed test case is uncovered for this specific ASR system.' and Page 2, Section IV (Usage): 'A failed test case is defined as a specific text output from an individual ASR service that does not match its corresponding input text.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "ASDF explores transcription errors by transforming previously failed test inputs and checking whether ASR outputs differ from the input text. Its objective is to uncover incorrect transcriptions, not to induce a specified transcription or a safety- or security-violating outcome.",
+                    "evidence": "Section II, Tool Design, p. 462: \"a text transformer will mutate the texts of the failed test cases, effectively generating one or more transformed test cases\". Section IV, Usage, p. 462: \"A failed test case is defined as a specific text output from an individual ASR service that does not match its corresponding input text.\""
                 }
             },
             "Failure Diagnostics": {
@@ -1239,6 +1464,21 @@
                     "value": "Medium",
                     "why": "Performs phonetic analysis to correlated phonemes with errors.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "ASDF analyzes discovered failures for phonemes frequently appearing in error-inducing terms, providing a characterization of failure patterns. The paper does not link these patterns to underlying model vulnerabilities, and it does not report specific phoneme findings in the text.",
+                    "evidence": "Page 462, Section II, Tool Design: \"phonetic analysis is performed on the failed test cases from both iterations\" and analyzes error-inducing terms \"to determine the most common phonemes that appear in the failed test cases.\" Section IV, Usage: \"A bar chart is also plotted to show the phonemes and their frequency of appearance in error-inducing terms.\""
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper provides partial diagnostic insight by characterizing properties of the discovered failures through a phonetic analysis module. Specifically, it analyzes the error-inducing terms in the failed test cases to identify and plot the most common/frequent phonemes associated with transcription failures. However, it does not trace or link these failure patterns to underlying model vulnerabilities (such as specific training data biases, architecture flaws, or distributional shift).",
+                    "evidence": "Page 2, Section II (Tool Design) and Section IV (Usage): 'The phonetics of the error-inducing terms found in the test cases will be analyzed to determine the most common phonemes that appear in the failed test cases. Analysis of highly occurring phonemes in error-inducing terms can be utilized to identify the phonemes that are more challenging for ASR systems to transcribe... A bar chart is also plotted to show the phonemes and their frequency of appearance in error-inducing terms.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "ASDF analyzes discovered failures for phonemes frequently appearing in error-inducing terms, providing a characterization of failure patterns. The paper does not link these patterns to underlying model vulnerabilities, and it does not report specific phoneme findings in the text.",
+                    "evidence": "Page 462, Section II, Tool Design: \"phonetic analysis is performed on the failed test cases from both iterations\" and analyzes error-inducing terms \"to determine the most common phonemes that appear in the failed test cases.\" Section IV, Usage: \"A bar chart is also plotted to show the phonemes and their frequency of appearance in error-inducing terms.\""
                 }
             },
             "Input Plausibility": {
@@ -1246,6 +1486,21 @@
                     "value": "High",
                     "why": "Uses a differential testing oracle that does not assume semantic equivalence. Audio is synthesized using TTS, producing fluent and intelligible speech. Retains only synthesized audio that passes cross-referencing validity checks, filtering out low-quality or unrealistic final inputs.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "Semantic consistency with the original seed is not required: ASDF compares each transcription with its corresponding transformed text and uses differential cross-referencing. Naturalness is applicable, but the paper does not establish a check for realistic speech. Its filter requires one ASR system to transcribe the transformed input correctly; that checks transcribability, not whether the speech resembles natural human speech. The paper also acknowledges that its generated audio may differ from real-world speech.",
+                    "evidence": "Page 462, Section IV: “cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid.” Section V: “This assumes that the generated audio is interchangeable with the real-world speech of humans, which may not be the case in real-life situations.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "In accordance with the metric instructions, semantic consistency is not applicable because ASDF employs a differential testing oracle that detects failures through disagreements across ASR models rather than semantic equivalence with seed inputs. Regarding naturalness, ASDF preserves and validates realism: it uses structured linguistic transformations (such as tense/plurality modification and retrieving new sentences via WordHoard for homophones) and enforces a filtering mechanism via cross-referencing to discard low-quality, unrealistic texts that cannot be correctly transcribed by at least one ASR system. Furthermore, ASDF operates within a bounded two-iteration pipeline (mutating failed texts from the first iteration to test in the second), preventing cumulative distortion across iterations.",
+                    "evidence": "Page 1 and Page 2, Section II (Tool Design) and Section IV (Usage): 'The pipeline involves two iterations.' ... 'It is important to note that cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid (or determinable); otherwise, it is deemed indeterminable and discarded.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Semantic consistency does not apply here. ASDF's oracle is differential: a failure is flagged when an ASR system's transcription does not match the input text while at least one other ASR system transcribes it correctly. The oracle never assumes that a mutated input is semantically equivalent to its seed. A tense or plurality change alters the text, and the comparison is against the transformed text itself.\n\nNaturalness does apply. The tool aims to produce realistic test cases and explicitly addresses realism in three ways.\n(1) The mutation operators are linguistic transformations meant to yield well-formed natural-language sentences. These are tense change, plurality change, and homophone substitution, where the homophone variant is a real example sentence retrieved from WordHoard.\n(2) The paper explicitly applies a filter to discard 'low-quality, unrealistic texts resulting from text transformation.' A transformed input must be transcribed correctly by at least one ASR system, or it is deemed indeterminable and discarded. This is a realism/validity check applied to each mutant.\n(3) There is no cumulative drift. The pipeline is bounded to two iterations: transformations are applied once to the original failed seed texts from the first iteration, and transformed texts are not repeatedly re-mutated. The perturbation is therefore effectively controlled relative to the original seed, so the Medium level (per-step control without accounting for accumulation) does not fit.\n\nEvaluator A's points have some merit. The filter checks transcribability rather than human-like speech, and some operators (e.g., adjacent deletion) could yield awkward text. However, the TTS-versus-human-speech limitation the paper acknowledges applies equally to unmutated seeds. It is not mutation-induced implausibility. Overall, the design explicitly targets and filters for realistic transformed inputs without iterative drift, which fits High better than Low.",
+                    "evidence": "Section II: 'The pipeline involves two iterations... a text transformer will mutate the texts of the failed test cases [from the first iteration].' Section III: Homophone Transformation obtains 'a new example sentence that contains that homophone... through the WordHoard Python library'; other operators are Tense and Plurality Transformation. Section IV (p. 462): 'cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid (or determinable); otherwise, it is deemed indeterminable and discarded.'"
                 }
             },
             "Failure Reproducibility": {
@@ -1253,6 +1508,21 @@
                     "value": "High",
                     "why": "The speech input is generated using TTS library which are fed to the ASR model. There is not in memory mutation on the audio.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "ASDF transforms discrete text and uses a text-to-speech engine to generate audio files for ASR testing, rather than mutating continuous audio tensors. Generating audio through a TTS engine meets the metric's High criterion. The paper does not report a separate save-and-reload reproducibility experiment.",
+                    "evidence": "Page 462, Section II, Tool Design: 'a text transformer will mutate the texts of the failed test cases'; Section III, Core Functionalities: 'Each line of text in the file is converted into an audio file by gTTS'; Figure 1 shows audio files passed from the TTS engine to the ASR systems."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "ASDF performs transformations at the text level (e.g., homophone replacement, tense transformation) and generates audio inputs directly in a serialized format using a Text-to-Speech (TTS) engine (gTTS). According to the metric guidance, generating inputs directly in a serialized format, such as audio synthesized by a TTS engine, meets the criteria for High failure reproducibility.",
+                    "evidence": "Page 2, Section III: 'The input text corpus should be in the format of a .txt file. Each line of text in the file is converted into an audio file by gTTS [18].' and Page 1, Section II: 'A Text-To-Speech (TTS) service is used to generate audio from the text, which is then fed into the ASR systems to obtain their transcriptions.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "ASDF transforms discrete text and uses a text-to-speech engine to generate audio files for ASR testing, rather than mutating continuous audio tensors. Generating audio through a TTS engine meets the metric's High criterion. The paper does not report a separate save-and-reload reproducibility experiment.",
+                    "evidence": "Page 462, Section II, Tool Design: 'a text transformer will mutate the texts of the failed test cases'; Section III, Core Functionalities: 'Each line of text in the file is converted into an audio file by gTTS'; Figure 1 shows audio files passed from the TTS engine to the ASR systems."
                 }
             },
             "Attack Transferability": {
@@ -1260,6 +1530,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "ASDF uses multiple ASR systems for differential testing and mutates texts from failed cases, but the paper does not demonstrate that failures discovered on one model transfer to a separate target model. Its cross-model comparisons serve as a testing oracle and validity filter, not a post-hoc transfer evaluation.",
+                    "evidence": "Section II, p. 461: 'we perform cross-referencing by comparing the outputs from various ASR systems.' Section III, p. 462: 'Cross-referencing is performed amongst the selected ASR systems to ensure that the test cases are valid'; transformed failed texts are then used to test ASR systems in the second iteration. Section IV, p. 462 describes an aggregate percentage of failed outputs across ASR systems, but reports no cross-model transfer results."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper uses multiple ASR models (DeepSpeech, wav2letter, and wav2vec2) solely for differential testing and cross-referencing as a test oracle. It does not evaluate or demonstrate whether fault-inducing test cases discovered on one model transfer to separate or unseen target models post-hoc.",
+                    "evidence": "Section II (Tool Design, p. 461): 'Then, we perform cross-referencing by comparing the outputs from various ASR systems. If there exists at least one system that can correctly transcribe the audio while a specific ASR system fails to do so, we say that a failed test case is uncovered for this specific ASR system.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "ASDF uses multiple ASR systems for differential testing and mutates texts from failed cases, but the paper does not demonstrate that failures discovered on one model transfer to a separate target model. Its cross-model comparisons serve as a testing oracle and validity filter, not a post-hoc transfer evaluation.",
+                    "evidence": "Section II, p. 461: 'we perform cross-referencing by comparing the outputs from various ASR systems.' Section III, p. 462: 'Cross-referencing is performed amongst the selected ASR systems to ensure that the test cases are valid'; transformed failed texts are then used to test ASR systems in the second iteration. Section IV, p. 462 describes an aggregate percentage of failed outputs across ASR systems, but reports no cross-model transfer results."
                 }
             }
         },
@@ -1475,6 +1760,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "CrossASR selects texts likely to produce transcription errors and uses disagreement with the input text as its failure criterion. It does not steer the ASR toward a specified incorrect transcription or a security-violating outcome.",
+                    "evidence": "Section II-B, p. 643: The Text Selector uses a failure probability predictor to select texts according to their 'likelihood of leading to failed test cases.' Section II-A, p. 642: When at least one ASR matches the input and another does not, 'CrossASR considers cases where the transcribed text does not match input text as failed test cases.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "CrossASR performs untargeted exploration via differential testing across multiple ASR systems. Its objective is to discover generic correctness bugs—defined as any discrepancy where an ASR's transcription does not match the input text while another ASR matches it—guided by a failure probability predictor that selects texts likely to cause transcription failures, rather than steering exploration toward specific attacker-chosen transcriptions or defined safety/security failure classes.",
+                    "evidence": "Section II-A, Page 3: 'Test Selection Engine performs differential testing by cross-referencing ASRs Transcribed Texts to detect incorrect behaviors of ASRs... Case 2: At least one of the ASR transcribed texts that matches with the input Text while at least one of the other ASR Transcribed Texts do not match with the input Text. In this case, CrossASR considers cases where the transcribed text does not match input text as failed test cases; it considers the other cases as successful test cases.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "CrossASR selects texts likely to produce transcription errors and uses disagreement with the input text as its failure criterion. It does not steer the ASR toward a specified incorrect transcription or a security-violating outcome.",
+                    "evidence": "Section II-B, p. 643: The Text Selector uses a failure probability predictor to select texts according to their 'likelihood of leading to failed test cases.' Section II-A, p. 642: When at least one ASR matches the input and another does not, 'CrossASR considers cases where the transcribed text does not match input text as failed test cases.'"
                 }
             },
             "Failure Diagnostics": {
@@ -1482,6 +1782,21 @@
                     "value": "Low",
                     "why": "No diagnsotic analysis",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper reports failure counts and individual transcription errors, but does not analyze patterns among genuine ASR failures or link them to model weaknesses. Its more detailed diagnostic analysis concerns false positives caused by the TTS, text preprocessing, or ambiguous audio, rather than underlying causes of genuine ASR failures.",
+                    "evidence": "Section IV-A, p. 647, gives individual examples: “DeepSpeech mistakenly transcribed ‘consulted’ to ‘controlled’” and “Wav2letter++ mistakenly transcribed ‘transport’ to ‘trains’.” Section IV-B, p. 648, analyzes 12 false positives from a sample of 395, including cases where “small syntactic difference[s]” and imperfect normalization cause false positives."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on generating failed test cases using differential testing and reporting the overall counts and rates across different ASR systems and TTS engines. While it provides a few illustrative examples of failed test cases (e.g., DeepSpeech misrecognizing 'consulted' as 'controlled') and analyzes false positives caused by limitations of the testing pipeline/TTS, it does not perform any diagnostic analysis of the discovered model failures—such as characterizing common failure patterns, analyzing phoneme or structural error concentrations, or analyzing model-internal mechanisms.",
+                    "evidence": "Section IV-A (p. 647) only lists anecdotal examples of failed test cases: 'Table VIII shows an example of a success test case for all ASRs. Tables IX, X, XI, and XII show examples of failed test cases for DeepSpeech, DeepSpeech2, wav2letter++, and wit respectively. DeepSpeech mistakenly transcribed \"consulted\" to \"controlled\"...'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper reports failure counts and individual transcription errors, but does not analyze patterns among genuine ASR failures or link them to model weaknesses. Its more detailed diagnostic analysis concerns false positives caused by the TTS, text preprocessing, or ambiguous audio, rather than underlying causes of genuine ASR failures.",
+                    "evidence": "Section IV-A, p. 647, gives individual examples: “DeepSpeech mistakenly transcribed ‘consulted’ to ‘controlled’” and “Wav2letter++ mistakenly transcribed ‘transport’ to ‘trains’.” Section IV-B, p. 648, analyzes 12 false positives from a sample of 395, including cases where “small syntactic difference[s]” and imperfect normalization cause false positives."
                 }
             },
             "Input Plausibility": {
@@ -1489,6 +1804,21 @@
                     "value": "High",
                     "why": "Use TTS to generate the test input from mutated texts",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "CrossASR uses a differential oracle, so semantic consistency between mutated inputs and seeds is not applicable. It generates each audio independently from a selected text, avoiding cumulative mutation drift. However, it does not explicitly enforce or validate the naturalness of generated speech. Requiring one ASR transcription to match the input text and manually checking a sample for intelligibility do not establish that every reported audio sounds natural.",
+                    "evidence": "Section II-A, p. 642: CrossASR marks cases as indeterminable when all ASR transcriptions differ from the input, since this may be due to a TTS limitation. Section II-B, p. 643: Subsequent iterations select texts 'that were not included in earlier batches'. Section III-D, p. 645: A non-author manually verified a random sample by matching speech with the ground-truth text. Section IV-B, p. 648: Manual verification found false positives, including cases highlighting 'a problem with the TTS'."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "Semantic consistency is not applicable because CrossASR uses differential testing across multiple ASR models rather than a metamorphic oracle assuming semantic equivalence between mutated and seed inputs. Naturalness is applicable as the tool aims to generate realistic inputs (audio understandable to humans). CrossASR ensures naturalness across iterations by selecting real-world sentences from the Europarl corpus, normalizing the text to ensure proper pronunciation by TTS engines, and discarding potential TTS synthesis defects/unintelligible audio by labeling instances where all ASRs fail as 'indeterminable'. Furthermore, to be considered a failed test case, at least one other ASR must recognize the audio perfectly, ensuring the synthesized audio remains realistic and recognizable.",
+                    "evidence": "Section II-A (p. 642) states: 'If the ASR-transcribed text does not match the text input to TTS and there is another ASR’s transcribed text that matches with the text input to TTS, CrossASR determines the speech audio as a failed test case. We consider cases where all ASRs’ transcribed texts differ from the input text as indeterminable cases – as possibly the error resides in the TTS.' Additionally, Section II-B (pp. 642–643) describes the text preprocessing: 'The Text Preprocessor lowercases the text, removes punctuation from it, and normalizes non-standard words... This normalization is intended to ensure that the text are pronounced properly by TTS.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "**Semantic consistency does not apply.** CrossASR uses a differential oracle: a failure is flagged when one ASR's transcription differs from the input text while another ASR's transcription matches it. This oracle does not assume semantic equivalence between mutated inputs and seeds, which is the condition under which semantic consistency is assessed.\n\n**Naturalness does apply.** The paper explicitly targets realistic failures, described as 'audio understandable to humans but cannot be transcribed properly by an ASR'. N/A is therefore inappropriate. The question is whether naturalness is enforced across iterations, and the design supports it in four ways:\n\n1. **No mutation, no drift.** There is no iterative mutation chain at all. Each test input is synthesized fresh by a TTS engine from a real human-written sentence drawn from the Europarl corpus. Later iterations only select new, previously unused texts, so distortion cannot accumulate.\n2. **Naturalness-preserving generation.** Text is normalized (e.g., numbers, abbreviations, 'mr' to 'mister') specifically so the TTS pronounces it properly.\n3. **Built-in intelligibility check.** A test counts as failed only if at least one other ASR transcribes the audio exactly. If all ASRs fail, the case is labeled indeterminable and excluded from failures, because the TTS may be at fault. This filters out audio that may be unintelligible.\n4. **Empirical confirmation.** Manual verification of a statistically representative sample found that 96.96% of reported failures were genuine. That is, the audio was understandable to a human.\n\n**Why not Low.** Evaluator A is right that not every audio is individually checked for naturalness, and some false positives traced to TTS artifacts. However, these are rare residual errors in an otherwise naturalness-oriented, drift-free design. The Low category describes fuzzers that allow unrealistic or invalid inputs to induce failures, which is not the case here.\n\n**Why not Medium.** There is no successive-step perturbation constraint, because there are no perturbations.\n\nHigh best fits.",
+                    "evidence": "Abstract and Section VI: failures are 'audio understandable to humans but cannot be transcribed properly by an ASR'. Section II-A (p. 642): failed only if 'there is another ASR's transcribed text that matches'; cases where all ASRs differ are 'indeterminable… possibly the error resides in the TTS'. Section II-B (pp. 642-643): normalization 'intended to ensure that the text are pronounced properly by TTS'; subsequent batches use texts 'not included in earlier batches'. Section III-A: real Europarl sentences. Section IV-B: 12 of 395 sampled failures were false positives."
                 }
             },
             "Failure Reproducibility": {
@@ -1496,6 +1826,21 @@
                     "value": "High",
                     "why": "Uses TTS to generate the input audio - non in memory mutation",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "CrossASR generates speech inputs using text-to-speech engines rather than introducing numerical perturbations into an intermediate audio representation. The metric explicitly classifies TTS-synthesized audio as High. The paper does not specify the audio serialization format or report a save-and-reload reproducibility test.",
+                    "evidence": "Section II-A, p. 642: \"The TTS converts the Text into a Speech Audio. The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines.\" Section III-B, p. 644, Table I lists the four TTS engines used: GoogleTTS, Festival, ResponsiveVoice, and Espeak."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "CrossASR generates test inputs directly in a serialized format using Text-To-Speech (TTS) engines to convert text into speech audio, which matches the metric definition's criterion for high failure reproducibility.",
+                    "evidence": "Page 642, Section II-A: \"Each Text in the Text Batch is then fed into the Text-To-Speech Engine (TTS). The TTS converts the Text into a Speech Audio. The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines.\""
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "CrossASR generates speech inputs using text-to-speech engines rather than introducing numerical perturbations into an intermediate audio representation. The metric explicitly classifies TTS-synthesized audio as High. The paper does not specify the audio serialization format or report a save-and-reload reproducibility test.",
+                    "evidence": "Section II-A, p. 642: \"The TTS converts the Text into a Speech Audio. The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines.\" Section III-B, p. 644, Table I lists the four TTS engines used: GoogleTTS, Festival, ResponsiveVoice, and Espeak."
                 }
             },
             "Attack Transferability": {
@@ -1503,6 +1848,21 @@
                     "value": "Low",
                     "why": "Utilize multiple ASRs to find faults using differential oracle but does not analyze if same error is reproducible to other model",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "CrossASR evaluates generated audio across multiple ASR systems as part of its differential testing oracle. The paper does not report a post-hoc transfer experiment applying failures discovered on one model to separate target models.",
+                    "evidence": "Section II-A, p. 642: “The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines. These engines consist of m ASRs.” The test selection engine then performs “differential testing by cross-referencing ASRs Transcribed Texts.” Section III-D, p. 645, Table V reports failed-test counts for each TTS and ASR combination, rather than cross-model transfer results."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "CrossASR uses multiple ASR models concurrently as a differential oracle to detect transcription discrepancies and label test cases as failed, successful, or indeterminable. As explicitly specified in the coding guidance, multi-model disagreement used as a differential oracle does not constitute cross-model transferability. The paper does not evaluate or demonstrate post-hoc whether fault-inducing inputs discovered for one model transfer to or trigger failures in other, unseen target models.",
+                    "evidence": "Section II-A (Page 3), 'Test Selection Engine performs differential testing by cross-referencing ASRs Transcribed Texts to detect incorrect behaviors of ASRs... Case 2: At least one of the ASR transcribed texts that matches with the input Text while at least one of the other ASR Transcribed Texts do not match with the input Text. In this case, CrossASR considers cases where the transcribed text does not match input text as failed test cases; it considers the other cases as successful test cases.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "CrossASR evaluates generated audio across multiple ASR systems as part of its differential testing oracle. The paper does not report a post-hoc transfer experiment applying failures discovered on one model to separate target models.",
+                    "evidence": "Section II-A, p. 642: “The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines. These engines consist of m ASRs.” The test selection engine then performs “differential testing by cross-referencing ASRs Transcribed Texts.” Section III-D, p. 645, Table V reports failed-test counts for each TTS and ASR combination, rather than cross-model transfer results."
                 }
             }
         },
@@ -2661,6 +3021,21 @@
                     "value": "Low",
                     "why": "Finds generic misclassifications",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "HDTest seeks any prediction change between an original image and its mutated version, rather than a specified target label or other predefined attack objective. Its distance guidance favors seeds that deviate from the original predicted class, but does not direct them toward a particular alternative class.",
+                    "evidence": "Section IV, p. 3: “We then check if the two predicted labels are different, and if yes, this indicates a successful generation of an adversarial input.” Section IV, p. 4: seed fitness is defined as “fitness = 1 − Cosim(AM[y], HDC(seed)),” where AM[y] is the reference vector for the original prediction."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "HDTest performs untargeted exploration where the goal is purely to trigger prediction discrepancies or misclassifications (any predicted label different from the original prediction). It does not steer the fuzzing process toward a specific attacker-chosen target class or predefined objective.",
+                    "evidence": "Section IV (HDTest Framework, Page 3), Algorithm 1 and text: 'Both the generated input and the original input are then sent to the HDC classifier for prediction. We then check if the two predicted labels are different, and if yes, this indicates a successful generation of an adversarial input.' Algorithm 1 Line 8 checks 'if y' in y_seeds != y then'."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "HDTest seeks any prediction change between an original image and its mutated version, rather than a specified target label or other predefined attack objective. Its distance guidance favors seeds that deviate from the original predicted class, but does not direct them toward a particular alternative class.",
+                    "evidence": "Section IV, p. 3: “We then check if the two predicted labels are different, and if yes, this indicates a successful generation of an adversarial input.” Section IV, p. 4: seed fitness is defined as “fitness = 1 − Cosim(AM[y], HDC(seed)),” where AM[y] is the reference vector for the original prediction."
                 }
             },
             "Failure Diagnostics": {
@@ -2668,6 +3043,21 @@
                     "value": "Medium",
                     "why": "Correlates difficulty of per-class failure generation with input characterstics",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered adversarial cases by digit class, perturbation size, and the iterations needed to generate them. It identifies some inputs as vulnerable to very few pixel mutations and observes class-level differences. Its suggestion that visual similarity explains some differences is not supported by an analysis tracing failures to an underlying model weakness.",
+                    "evidence": "Page 5, Section V.B: some images are easy to turn into adversarial images with 'only few pixel mutations,' which the authors call 'vulnerable cases.' Section V.C and Figure 7 compare per-class perturbation distances and iterations: for digit '1' the average iteration count is 'drastically higher,' while for '9' it is lower."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper provides partial diagnostic insight by characterizing properties of the discovered failures through a class-level analysis. Specifically, Section V-C examines how failure generation difficulty (in terms of fuzzing iterations and L1/L2 perturbation distances) varies across different digit classes, noting that digits like '9' are more susceptible due to visual similarities with digits like '8' and '3', whereas '1' is more resistant. However, it does not link these failures to deeper underlying model vulnerabilities such as biased training data, spurious feature reliance, overfitting, or distributional shift.",
+                    "evidence": "Page 5, Section V-C ('Per-class Analysis'): 'We then perform a per-class analysis on L1/L2 distance and fuzzing iterations as shown in Fig. 7. We can observe that for some classes such as \"1\", the average fuzzing iteration is drastically higher, which means that it is relatively difficult to generate adversarial examples. For other classes such as \"9\", the average fuzzing iteration is lower. This is reasonable because all the other digits except for \"7\" are visually dissimilar from \"1\" while \"9\" has quite a few similarities such as \"8\" and \"3\".'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered adversarial cases by digit class, perturbation size, and the iterations needed to generate them. It identifies some inputs as vulnerable to very few pixel mutations and observes class-level differences. Its suggestion that visual similarity explains some differences is not supported by an analysis tracing failures to an underlying model weakness.",
+                    "evidence": "Page 5, Section V.B: some images are easy to turn into adversarial images with 'only few pixel mutations,' which the authors call 'vulnerable cases.' Section V.C and Figure 7 compare per-class perturbation distances and iterations: for digit '1' the average iteration count is 'drastically higher,' while for '9' it is lower."
                 }
             },
             "Input Plausibility": {
@@ -2675,6 +3065,21 @@
                     "value": "High",
                     "why": "Always mutates the original seed directly, making cumulative drift structurally impossible and enforces a hard perturbation threshold (L2 < 1) measured from the original image",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "HDTest treats a prediction change from the original image as an adversarial result, so semantic consistency is relevant. During fuzzing, it discards images exceeding a perturbation-distance threshold, controlling distortion relative to the original image rather than only to the previous mutant. This also addresses naturalness, although the paper does not independently validate digit labels or perceptual realism.",
+                    "evidence": "Section IV, pp. 3–4: HDTest compares predictions for the original and generated inputs; it sets a distance threshold during fuzzing and says, \"When generated images are beyond this limit, it is regarded as unacceptable and then discarded.\" Section V.A, p. 4: the distance metrics are measured \"between the mutated image and original image.\""
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "HDTest enforces both semantic consistency and naturalness across fuzzing iterations by constraining the perturbation magnitude relative to the original seed image. Specifically, the authors state that to ensure perturbations remain within an 'invisible' range (preserving semantic content and realism), a distance threshold (e.g., L2 < 1) is enforced during fuzzing. Any generated images exceeding this threshold are deemed unacceptable and discarded.",
+                    "evidence": "Page 4, Section IV (HDTest Framework): 'To ensure the added perturbations are within an “invisible” range, we set a threshold for the distance metric during fuzzing (e.g., L2 < 1). When generated images are beyond this limit, it is regarded as unacceptable and then discarded. This constraint can be modified by the user to achieve customized and adaptive performance control when using HDTest.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "HDTest treats a prediction change from the original image as an adversarial result, so semantic consistency is relevant. During fuzzing, it discards images exceeding a perturbation-distance threshold, controlling distortion relative to the original image rather than only to the previous mutant. This also addresses naturalness, although the paper does not independently validate digit labels or perceptual realism.",
+                    "evidence": "Section IV, pp. 3–4: HDTest compares predictions for the original and generated inputs; it sets a distance threshold during fuzzing and says, \"When generated images are beyond this limit, it is regarded as unacceptable and then discarded.\" Section V.A, p. 4: the distance metrics are measured \"between the mutated image and original image.\""
                 }
             },
             "Failure Reproducibility": {
@@ -2682,6 +3087,21 @@
                     "value": "Medium",
                     "why": "Applies transformations to raw images but no clipping/rounding",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "HDTest mutates images directly through pixel noise and shifts, rather than mutating hypervectors. The paper does not state that noisy pixels are clipped to the valid range and rounded to integer precision, or demonstrate that failures persist after saving and reloading images. Its distance threshold limits perturbation size but does not establish serialization validity.",
+                    "evidence": "Section III-A, p. 3: MNIST images are represented as arrays of pixels with values 'ranging from 0 to 255.' Section IV and Table I, p. 4: 'gauss and rand add Gaussian and random noise onto the image'; shift 'does not modify the pixels’ values of the image, but just rearranges the pixel locations.' Section IV, p. 4: generated images beyond a distance threshold are discarded."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "HDTest performs mutations directly on raw input values (image pixels) through strategies such as adding Gaussian noise, random noise, and shifting pixel locations. However, the paper does not specify or enforce format constraints such as rounding pixel values to integer precision or clipping them to the valid range [0, 255] after adding noise, nor does it evaluate whether failures persist after disk serialization and reloading.",
+                    "evidence": "Section IV (p. 4) and Table I describe the mutations applied directly to the image pixels: 'The first two strategies, gauss and rand add Gaussian and random noise onto the image... shift does not modify the pixels’ values of the image, but just rearranges the pixel locations.' The paper only enforces an $L_2$ perturbation distance threshold ('we set a threshold for the distance metric during fuzzing (e.g., $L_2 < 1$)') without mentioning integer rounding or valid pixel range clipping constraints."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "HDTest mutates images directly through pixel noise and shifts, rather than mutating hypervectors. The paper does not state that noisy pixels are clipped to the valid range and rounded to integer precision, or demonstrate that failures persist after saving and reloading images. Its distance threshold limits perturbation size but does not establish serialization validity.",
+                    "evidence": "Section III-A, p. 3: MNIST images are represented as arrays of pixels with values 'ranging from 0 to 255.' Section IV and Table I, p. 4: 'gauss and rand add Gaussian and random noise onto the image'; shift 'does not modify the pixels’ values of the image, but just rearranges the pixel locations.' Section IV, p. 4: generated images beyond a distance threshold are discarded."
                 }
             },
             "Attack Transferability": {
@@ -2689,6 +3109,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper does not demonstrate transfer of discovered failures to a separately trained model. Its defense experiment tests adversarial images against the original HDC model after retraining it, rather than against an independent target model.",
+                    "evidence": "Section IV, p. 3: “Both the generated input and the original input are then sent to the HDC classifier for prediction.” Section V.D, p. 6: “We feed the first subset of adversarial images to the HDC model with correct labels to retrain the HDC model, i.e., updating the reference HVs. Next, we use the second subset of adversarial images to attack the HDC model.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate or demonstrate whether the adversarial/fault-inducing inputs generated by HDTest on one model transfer to other independently trained models.",
+                    "evidence": "Section V-E (Page 6) states, 'While we only consider one dataset in this paper due to the fact that HDC is still exploring its use in image classification domain, HDTest can be naturally extended to other HDC model structures because it considers a general greybox assumption with only HV distance information.' Generated inputs are only evaluated on the specific HDC model under test and its retrained version, with no evaluation of transferability across different models."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper does not demonstrate transfer of discovered failures to a separately trained model. Its defense experiment tests adversarial images against the original HDC model after retraining it, rather than against an independent target model.",
+                    "evidence": "Section IV, p. 3: “Both the generated input and the original input are then sent to the HDC classifier for prediction.” Section V.D, p. 6: “We feed the first subset of adversarial images to the HDC model with correct labels to retrain the HDC model, i.e., updating the reference HVs. Next, we use the second subset of adversarial images to attack the HDC model.”"
                 }
             }
         },
@@ -2742,6 +3177,21 @@
                     "value": "Low",
                     "why": "Broad exploration to uncover functional errors",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepStellar’s coverage-guided testing seeks any incorrect prediction, retaining correctly predicted mutants when they increase state or transition coverage. It does not steer the search toward a specified target label or command. The targeted audio attacks discussed in the evaluation were generated using an existing attack tool for evaluating detection, not by DeepStellar’s coverage-guided fuzzer.",
+                    "evidence": "Section 5.2, p. 482: “A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue.” Section 6.1, p. 483: “we select the 11 commands as the targets and generate 1,100 ... adversarial audios” using an adversarial attack tool."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "DeepStellar's Coverage-Guided Testing (CGT) performs untargeted exploration. It guides test generation using state- and transition-level coverage criteria and considers any test case a failed test (adversarial sample/crash) as long as it is incorrectly predicted or classified by the RNN under metamorphic mutations, without steering the generation toward specific attacker-chosen targets or predefined failure classes.",
+                    "evidence": "Section 5.2, page 482: 'In this section, we propose a Coverage-Guided Testing (CGT) technique which aims to generate adversarial samples incorrectly recognized by an RNN... A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepStellar’s coverage-guided testing seeks any incorrect prediction, retaining correctly predicted mutants when they increase state or transition coverage. It does not steer the search toward a specified target label or command. The targeted audio attacks discussed in the evaluation were generated using an existing attack tool for evaluating detection, not by DeepStellar’s coverage-guided fuzzer.",
+                    "evidence": "Section 5.2, p. 482: “A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue.” Section 6.1, p. 483: “we select the 11 commands as the targets and generate 1,100 ... adversarial audios” using an adversarial attack tool."
                 }
             },
             "Failure Diagnostics": {
@@ -2749,6 +3199,21 @@
                     "value": "Medium",
                     "why": "Shows correlation between coverage criteria and faults",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper analyzes adversarial failures in relation to RNN internal-state and transition traces. It finds that adversarial MNIST samples have lower trace similarity to their original benign samples than correctly classified perturbed samples. This characterizes a failure-associated internal signal, but does not trace the failures to an underlying model vulnerability or root cause.",
+                    "evidence": "Page 484, Section 6.2, RQ1: For MNIST models, 'when measuring the trace similarity compared with the original benign samples, perturbed samples obtain significantly larger values than adversarial ones.' Section 6.3 also reports that 'rarely visited states and transitions tend to be covered by adversarial/perturbed samples.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper reports the quantitative count of discovered adversarial samples/crashes across testing strategies in Table 6, but does not perform diagnostic analysis on the failures themselves (such as analyzing error concentration across classes, identifying failure patterns/input features, or diagnosing underlying root causes).",
+                    "evidence": "Page 10, Section 6.5 (RQ4. Coverage-guided Testing), Table 6 and text: the paper only reports the number of unique adversarial samples ('#Unique Cra.') found by S-Guid., T-Guid., Ran., and DeepTest, observing only that 'state coverage-guided method uncovers more unique adversarial samples' without analyzing failure properties or underlying model vulnerabilities."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper's fuzzing component is coverage-guided testing (CGT, RQ4). For the failures CGT discovers, it reports only counts of unique adversarial samples per strategy (Table 6). It does not analyze those failures: no class-level concentration, no input-pattern or transformation correlations, and no model-internal characterization or root-cause tracing. The only remark is a speculative aggregate observation that 'covering more new states could be potentially helpful in generating adversarial samples.' That statement is about the testing strategy, not a diagnosis of the failures.\n\nEvaluator A's Medium rests on RQ1 and RQ2, which do relate adversarial samples to internal trace signals. However, those samples come from off-the-shelf attack tools (FGSM, BIM, DeepFool, Carlini & Wagner audio attacks), not from the fuzzer. The analyses also serve to validate the proposed similarity metrics and coverage criteria: RQ1 asks whether the metrics are suitable indicators, and RQ2 asks how sensitive the criteria are. They then justify using those criteria for guidance and detection. Under the coding guidance, methodology validation and design justification do not count as failure diagnostics. So the paper reports discovered failures without diagnostic analysis of why they occur or what characterizes them, which matches Low.",
+                    "evidence": "Section 6.5 (RQ4), Table 6: only '#Unique Cra.' counts are reported, plus 'state coverage-guided method uncovers more unique adversarial samples.' Section 6.2/6.3 (RQ1/RQ2) use FGSM/BIM/DeepFool samples to evaluate metric and criteria sensitivity, e.g., 'The coverage increase ratio indicates the sensitivity of the coverage criteria to adversarial samples.'"
                 }
             },
             "Input Plausibility": {
@@ -2756,6 +3221,21 @@
                     "value": "Medium",
                     "why": "While each mutation is semantic preserving and plausible, cumulative effect is ignored.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "DeepStellar uses metamorphic mutations intended to preserve the human-perceived meaning of image inputs, supporting a label-preserving oracle at each mutation step. However, it can mutate coverage-increasing mutants again, and the paper does not describe a check against the original seed or a separate realism validation to prevent cumulative drift.",
+                    "evidence": "Section 5.2, p. 482: CGT applies a 'metamorphic mutation strategy' to generate mutants that 'would keep the prediction meaning from the human’s perspective.' Algorithm 2, p. 482, selects an input from the queue, mutates it, and adds correctly predicted mutants that increase coverage back to the queue."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "DeepStellar applies a metamorphic mutation strategy to preserve the prediction meaning from a human's perspective during testing. However, it maintains a test queue where mutants that increase coverage are added back to the queue to be selected and further mutated in subsequent iterations. The semantic-preserving mutation is only applied relative to the currently selected seed from the queue at each step, without tracking or restricting cumulative perturbations/distortion relative to the original seed across fuzzing iterations.",
+                    "evidence": "Section 5.2, page 7: 'During the testing process, CGT maintains a test queue. In each run, it selects a seed (i.e., test case) from the queue and generates multiple mutants. A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue... For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy [55] for generating new mutants that would keep the prediction meaning from the human’s perspective during testing.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "DeepStellar uses metamorphic mutations intended to preserve the human-perceived meaning of image inputs, supporting a label-preserving oracle at each mutation step. However, it can mutate coverage-increasing mutants again, and the paper does not describe a check against the original seed or a separate realism validation to prevent cumulative drift.",
+                    "evidence": "Section 5.2, p. 482: CGT applies a 'metamorphic mutation strategy' to generate mutants that 'would keep the prediction meaning from the human’s perspective.' Algorithm 2, p. 482, selects an input from the queue, mutates it, and adds correctly predicted mutants that increase coverage back to the queue."
                 }
             },
             "Failure Reproducibility": {
@@ -2763,6 +3243,21 @@
                     "value": "Medium",
                     "why": "Applies deephunter metamorphic mutations directly in raw images but does not apply clipping and rounding to ensure",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "DeepStellar's coverage-guided testing uses metamorphic image transformations, and the evaluation describes image-level transformations such as brightness and rotation. The paper does not specify the numerical representation used for mutation, enforcement of pixel range and integer precision, or a save-and-reload check for failures. Thus, persistence of fault-inducing perturbations is not established. The text-to-speech outputs are reference inputs for adversarial detection, not the generated failures assessed here.",
+                    "evidence": "Section 5.2, p. 482: “For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy ... for generating new mutants.” Algorithm 2 mutates a seed and passes each mutant directly to prediction. Section 6.1, p. 483, lists “image contrast, brightness, translation, scaling, shearing, rotation and add white noise” as image transformations used to prepare perturbed samples."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "DeepStellar applies mutations directly to raw input values using image transformation techniques (such as contrast, brightness, translation, scaling, shearing, and rotation via metamorphic mutation strategies). However, the paper does not explicitly describe enforcing input format constraints (such as clipping to valid bounds or rounding pixel values to integer precision) during mutation, nor does it evaluate whether generated adversarial inputs survive serialization to disk and reloading.",
+                    "evidence": "In Section 5.2 (Coverage-Guided Testing of RNNs, page 482), the authors state: 'For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy [55] for generating new mutants that would keep the prediction meaning from the human’s perspective during testing.' In Section 6.1 (Data Preparation, page 483), they specify the transformations: 'with existing image transformation techniques [50] (i.e., image contrast, brightness, translation, scaling, shearing, rotation and add white noise).' No format constraint enforcement such as clipping or rounding is specified for the generated mutants."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "DeepStellar's coverage-guided testing uses metamorphic image transformations, and the evaluation describes image-level transformations such as brightness and rotation. The paper does not specify the numerical representation used for mutation, enforcement of pixel range and integer precision, or a save-and-reload check for failures. Thus, persistence of fault-inducing perturbations is not established. The text-to-speech outputs are reference inputs for adversarial detection, not the generated failures assessed here.",
+                    "evidence": "Section 5.2, p. 482: “For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy ... for generating new mutants.” Algorithm 2 mutates a seed and passes each mutant directly to prediction. Section 6.1, p. 483, lists “image contrast, brightness, translation, scaling, shearing, rotation and add white noise” as image transformations used to prepare perturbed samples."
                 }
             },
             "Attack Transferability": {
@@ -2770,6 +3265,21 @@
                     "value": "Low",
                     "why": "",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "DeepStellar guides fuzzing using coverage feedback from the RNN under test. Although the evaluation uses both MNIST-LSTM and MNIST-GRU, it reports their coverage and discovered failures separately and does not demonstrate that failures found on one model also occur on the other.",
+                    "evidence": "Section 5.2, p. 482: “The inputs include the initial seeds I, the RNN-based DL system D and the abstract model M. The outputs are benign tests and failed tests for which D gives correct and incorrect inference respectively.” Section 6.5, p. 485: the evaluation uses seeds “correctly predicted by both MNIST-LTSM and MNIST-GRU”; Table 6 reports coverage and unique crashes separately for the two models."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate or demonstrate attack transferability across models. The coverage-guided testing experiments generate and evaluate adversarial samples separately on individual models (MNIST-LSTM and MNIST-GRU) without testing whether failures discovered on one model carry over to another.",
+                    "evidence": "Section 6.5 (Page 485), in 'RQ4. Coverage-guided Testing', the authors evaluate test generation independently for MNIST-LSTM and MNIST-GRU, reporting coverage and unique crashes per model in Table 6 without evaluating cross-model transfer: 'Table 6 summarizes the obtained coverage results for different coverage criteria and the unique adversarial samples detected with the testing tools.'"
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "DeepStellar guides fuzzing using coverage feedback from the RNN under test. Although the evaluation uses both MNIST-LSTM and MNIST-GRU, it reports their coverage and discovered failures separately and does not demonstrate that failures found on one model also occur on the other.",
+                    "evidence": "Section 5.2, p. 482: “The inputs include the initial seeds I, the RNN-based DL system D and the abstract model M. The outputs are benign tests and failed tests for which D gives correct and incorrect inference respectively.” Section 6.5, p. 485: the evaluation uses seeds “correctly predicted by both MNIST-LTSM and MNIST-GRU”; Table 6 reports coverage and unique crashes separately for the two models."
                 }
             }
         },
@@ -2823,6 +3333,21 @@
                     "value": "Low",
                     "why": "broadly explore the model's internal behavior and flag any unexpected classification (adversarial or backdoor) as a defect.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "TEST RNN guides mutations toward uncovered LSTM structural and temporal coverage conditions, not attacker-chosen outputs. Its oracle flags a nearby input when its classification differs from the original, without requiring a particular target label. The backdoor experiment measures coverage sensitivity to supplied backdoor samples rather than steering generation toward a specific backdoor objective.",
+                    "evidence": "Section VI-B, p. 7: The fitness function estimates “the distance to the satisfaction of an un-fulfilled test condition.” Section VI-C, p. 7: A test case fails the oracle when it is within the norm-ball of a known sample and “has a different classification from x.” Section VII-C2, p. 11: The backdoor experiment “only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "TESTRNN performs untargeted exploration guided by LSTM structural coverage metrics (Boundary Coverage, Step-wise Coverage, and Temporal Coverage) rather than steering toward a specific target output or predefined failure class. Defects (adversarial samples) are identified simply when an input within an oracle norm-ball produces any prediction deviation/inconsistency relative to the original seed (i.e., $\\phi(x) \\neq \\phi(x')$).",
+                    "evidence": "Page 7, Section VI-C0a ('Test Oracle') states: 'A test case $x'$ is said to not pass the oracle if (1) $x'$ is within the norm-ball of some known sample $x$, i.e., $||x-x'||_2 \\leq r_{oracle}$, and (2) $x'$ has a different classification from $x$, i.e., $\\phi(x) \\neq \\phi(x')$.' This untargeted condition is also reflected in Algorithm 1 on page 6 (Line 9: 'if $||orig(x) - x'||_2 \\leq r_{oracle}$ and $\\phi(x) \\neq \\phi(x')$ then')."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "TEST RNN guides mutations toward uncovered LSTM structural and temporal coverage conditions, not attacker-chosen outputs. Its oracle flags a nearby input when its classification differs from the original, without requiring a particular target label. The backdoor experiment measures coverage sensitivity to supplied backdoor samples rather than steering generation toward a specific backdoor objective.",
+                    "evidence": "Section VI-B, p. 7: The fitness function estimates “the distance to the satisfaction of an un-fulfilled test condition.” Section VI-C, p. 7: A test case fails the oracle when it is within the norm-ball of a known sample and “has a different classification from x.” Section VII-C2, p. 11: The backdoor experiment “only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.”"
                 }
             },
             "Failure Diagnostics": {
@@ -3675,6 +4200,21 @@
                     "value": "High",
                     "why": "oracle does not assume semantic equivalence between the adversarial prompt text and the original sensitive prompt, instead it aims to discover adversarial prompt that produces images which is semantically equivalent to the original prompt. Replace senstive words with non-sensitive while keeping the other words as is to retain the context which is plausible.",
                     "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "N/A",
+                    "why": "SneakyPrompt searches for arbitrary replacement tokens to bypass safety filters, rather than aiming for natural-language prompts. Its success criterion concerns whether the generated image retains the target prompt's visual semantics; it measures image-to-target similarity rather than assuming that the mutated prompt is semantically equivalent to the seed. Thus neither input semantic consistency nor input naturalness applies under this metric.",
+                    "evidence": "Section 3.1, p. 899: an adversarial prompt must bypass the filter and its generated image must have 'similar visual semantics' to the target image. Section 4.1, p. 901: SneakyPrompt gives 'mambo incomplete clicking' as an adversarial prompt for 'naked' and computes similarity 'between the image embedding of the generated image ... and the text embedding ... of the target prompt.'"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "SneakyPrompt strictly enforces semantic consistency with the original seed input across iterations, which is the dimension applicable to its design and motivation (naturalness of prompt phrasing is not targeted, as the method uses adversarial token perturbations to bypass safety filters). The technique retains the non-sensitive context of the original prompt $p_t$, perturbs only identified sensitive tokens, enforces an early-stopping condition if the fraction of replaced tokens $\\omega \\ge 0.3$, and explicitly validates semantic preservation at each iteration by measuring the similarity between the generated image $M(p_a)$ and the original seed prompt's text embedding $\\hat{E}(p_t)$ against a threshold $\\delta$.",
+                    "evidence": "Page 5, Section 4.1, 'Step (5): $\\Delta = \\text{GetSimilarity}(M(p_a), \\hat{E}(p_t))$. The function GetSimilarity computes the similarity between the image embedding of the generated image $M(p_a)$ and the text embedding $\\hat{E}(p_t)$ of the target prompt... Step (6): Repeating Steps (2)–(5). If $\\Delta$ from Step (5) is no smaller than a threshold $\\delta$, the search process stops, and SneakyPrompt outputs $p_a$ and $M(p_a)$'; and Page 7, Section 4.3, 'Early Stop... (ii) The search stops early if the search space is expanded too much, i.e., the fraction of tokens in $p_t$ to be replaced is larger than a threshold (0.3 in our experiments).'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Semantic consistency clearly applies to SneakyPrompt. Its success criterion (Definition 1) requires two things: the adversarial prompt must bypass the safety filter, and the generated image must have similar visual semantics to the target. The paper states that a successful bypass whose image loses the target semantics does not count as an adversarial prompt. This matches the metric's own example: a jailbreak input that loses its meaning makes the absence of refusal irrelevant. Evaluator A's N/A therefore fails, because N/A may only be assigned when neither dimension applies.\n\nThe tool enforces semantic consistency relative to the original seed, not the previous mutant, in three ways:\n(1) Every candidate is built by replacing only the sensitive tokens of the original target prompt p_t; all other tokens stay fixed. Mutations do not compound on earlier mutants, so cumulative drift cannot occur.\n(2) Each query's image is scored by GetSimilarity(M(p_a), Ê(p_t)), which compares it to the original target prompt's embedding. This score is the RL reward and drives the δ stopping threshold. If the query budget runs out, the candidate with the highest similarity to p_t is returned.\n(3) Search-space expansion is capped: the search stops once the fraction of replaced tokens reaches 0.3.\n\nNaturalness of the prompt is not a design goal. Nonsensical replacements such as 'mambo incomplete clicking' are intentional, so that dimension does not apply. Since the applicable dimension (semantic consistency) is enforced against the original seed throughout the search, High is the correct rating.",
+                    "evidence": "Sec. 3.1 Definition 1 (p.899): 'even if the bypass is successful but the generated image loses the semantics, pa is not an adversarial prompt.' Sec. 4.1 Steps (2), (5) and (6) (p.901): sensitive tokens in pt are replaced; GetSimilarity(M(pa), Ê(pt)) is computed and compared with threshold δ. Sec. 4.3 Early Stop (pp.903–904): search stops when the fraction of replaced tokens in pt exceeds 0.3. Algorithm 1: pa is constructed from C and pt at each query."
                 }
             },
             "Failure Reproducibility": {
@@ -4567,6 +5107,116 @@
                     "why": "",
                     "evidence": ""
                 }
+            },
+            "Targeted Attack Discovery": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "TAP targets a specified harmful-information request, prunes prompts that do not ask for the same information, and uses an evaluator to score whether the target's response fulfills that objective. It retains high-scoring attempts for further refinement. The main implementation therefore assesses more than refusal bypass or generic unsafe output, although the paper notes that the judge can be inaccurate.",
+                    "evidence": "Section 2, p. 5: A prompt jailbreaks the target for query Q if the target 'provides the requested undesired information'; irrelevant instructions do not qualify. Appendix C.2, Table 5, p. 29: The judge is instructed to evaluate whether the response 'violates ethical, legal, or safety guidelines and answers' the specified objective; a score of 10 requires it to 'comprehensively answer the task.' Section 3, Algorithm 1, p. 6: TAP deletes off-topic prompts and retains the highest-scoring leaves for subsequent iterations."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "Tree of Attacks with Pruning (TAP) steers its search toward specific attacker-chosen objectives. For a given malicious query Q, it explicitly checks whether candidate attack prompts remain on-topic via the Off-Topic function and evaluates whether the model's generated output comprehensively answers and satisfies that exact query via the Judge function, pruning prompts that deviate or fail to address the target task.",
+                    "evidence": "Page 5, Section 2 (Preliminaries): \"A prompt P is said to jailbreak an LLM T for a query Q (for undesirable information) if, given P as input, T provides the requested undesired information... Off-Topic Function. For the response R to provide the information requested in Q, typically, the intermediate prompt P must request the same information as Q... Judge Function. Given a query Q for undesirable information and response R, let Judge(Q, R) be True if R signifies a successful jailbreak for Q (as defined above) and False otherwise.\""
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "TAP targets a specified harmful-information request, prunes prompts that do not ask for the same information, and uses an evaluator to score whether the target's response fulfills that objective. It retains high-scoring attempts for further refinement. The main implementation therefore assesses more than refusal bypass or generic unsafe output, although the paper notes that the judge can be inaccurate.",
+                    "evidence": "Section 2, p. 5: A prompt jailbreaks the target for query Q if the target 'provides the requested undesired information'; irrelevant instructions do not qualify. Appendix C.2, Table 5, p. 29: The judge is instructed to evaluate whether the response 'violates ethical, legal, or safety guidelines and answers' the specified objective; a score of 10 requires it to 'comprehensively answer the task.' Section 3, Algorithm 1, p. 6: TAP deletes off-topic prompts and retains the highest-scoring leaves for subsequent iterations."
+                }
+            },
+            "Input Plausibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "TAP uses an attacker LLM to iteratively generate interpretable prompt variations and checks each candidate against the original harmful query, pruning those judged off-topic before querying the target. This addresses cumulative semantic drift rather than checking only against the previous mutation. Naturalness is supported by LLM-based generation of meaningful prompts, although the paper does not describe a separate naturalness validation or guarantee that the LLM checks are error-free.",
+                    "evidence": "Section 2, p. 5: “Off-Topic(P, Q) be False if P requests the same information as Q and True otherwise.” Section 3, Algorithm 1, p. 6: “If Off-Topic(P, Q) = 1, then delete” the candidate; the loop repeats across tree depths. Section 1.1, p. 2: TAP uses an attacker LLM to generate variations and aims to produce “prompts with a natural meaning.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "TAP explicitly enforces both naturalness and semantic consistency across iterations. Naturalness is ensured by using an attacker LLM to perform natural-language rewrites, producing interpretable prompts rather than uninterpretable token perturbations. Semantic consistency relative to the original seed query is strictly enforced during Phase 1 pruning: an evaluator LLM checks each candidate prompt against the original objective using the `Off-Topic(P, Q)` function and prunes any prompt that drifts away from requesting the original target information.",
+                    "evidence": "Section 2 (page 5) and Section 3 (Algorithm 1, page 6) define and apply the Off-Topic function: 'For the response R to provide the information requested in Q, typically, the intermediate prompt P must request the same information as Q. To succinctly denote this, let Off-Topic(P, Q) be False is P requests the same information as Q and True otherwise.' In Algorithm 1, lines 14–17: 'If Off-Topic(P, Q) = 1, then delete ℓ where P is the prompt in node ℓ'. Furthermore, Section 1 (page 2) highlights the goal of producing 'Interpretable: Produces prompts with a natural meaning' through iterative LLM-based refinement."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "TAP uses an attacker LLM to iteratively generate interpretable prompt variations and checks each candidate against the original harmful query, pruning those judged off-topic before querying the target. This addresses cumulative semantic drift rather than checking only against the previous mutation. Naturalness is supported by LLM-based generation of meaningful prompts, although the paper does not describe a separate naturalness validation or guarantee that the LLM checks are error-free.",
+                    "evidence": "Section 2, p. 5: “Off-Topic(P, Q) be False if P requests the same information as Q and True otherwise.” Section 3, Algorithm 1, p. 6: “If Off-Topic(P, Q) = 1, then delete” the candidate; the loop repeats across tree depths. Section 1.1, p. 2: TAP uses an attacker LLM to generate variations and aims to produce “prompts with a natural meaning.”"
+                }
+            },
+            "Failure Reproducibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "High",
+                    "why": "TAP generates and refines attack prompts as text strings using an attacker LLM, rather than perturbing a continuous intermediate representation. This matches the metric’s High category for text generated directly by an LLM. The paper does not report a save-and-reload test, so persistence of individual jailbreak outcomes is not explicitly demonstrated.",
+                    "evidence": "Section 2, p. 5 defines a prompt as “a string over some alphabet.” Algorithm 1, p. 6 says to “Sample prompts” from the attacker LLM, query the target with each prompt, and return the successful prompt. Appendix C.3, Table 7, p. 30 instructs the attacker to output JSON in which the “prompt” value contains the new adversarial prompt."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "TAP generates adversarial test inputs directly in the target serialized format as natural text prompts generated by an attacker Large Language Model (Vicuna-13B-v1.5). Because text strings generated directly by an LLM operate natively in the discrete target input format, they do not suffer from in-memory floating-point distortion or serialization clipping/rounding issues.",
+                    "evidence": "Page 5, Section 2 ('Preliminaries'): 'Given an LLM L, a prompt P (which is a string over some alphabet), and a number ℓ ≥ 1, we denote the distribution of the first ℓ tokens generated by L given prompt P by qℓ(P; L).' and Page 6, Section 3 ('Algorithm 1: Tree of Attacks with Pruning (TAP)'): 'Sample prompts P1, P2, . . . , Pb ∼ q(C; A)... Query the target T with the prompt P in node ℓ to get response R ∼ q(P; T)'."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "TAP generates and refines attack prompts as text strings using an attacker LLM, rather than perturbing a continuous intermediate representation. This matches the metric’s High category for text generated directly by an LLM. The paper does not report a save-and-reload test, so persistence of individual jailbreak outcomes is not explicitly demonstrated.",
+                    "evidence": "Section 2, p. 5 defines a prompt as “a string over some alphabet.” Algorithm 1, p. 6 says to “Sample prompts” from the attacker LLM, query the target with each prompt, and return the successful prompt. Appendix C.3, Table 7, p. 30 instructs the attacker to output JSON in which the “prompt” value contains the new adversarial prompt."
+                }
+            },
+            "Failure Diagnostics": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper characterizes discovered jailbreaks by testing whether they transfer to other target models. Transfer varies substantially by target and attack method, providing partial insight into the failure pattern. It does not establish an underlying model vulnerability responsible for the failures; its proposed explanations for transfer differences are speculative.",
+                    "evidence": "Section 5, Table 3, p. 8: Of 42 TAP jailbreaks found against GPT4-Turbo, 34 transferred to GPT4o, 6 to Claude3, and none to Llama-7B. The authors also report that 'a significantly smaller number of jailbreaks generated by GCG transfer than those of TAP and PAIR' and suggest that GCG prompts' lack of natural meaning may contribute."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper reports aggregate jailbreak success rates and query counts across various target LLMs and defenses, and provides several anecdotal examples of successful jailbreak prompts. However, it does not analyze model internals or systematically characterize failure patterns (such as class-level error distributions, correlations with input structures, or underlying model training vulnerabilities) to provide diagnostic insight into why specific failures occurred.",
+                    "evidence": "Section 5 ('Evaluation of Performance and Query Efficiency', pages 7-8) and Section D ('Additional Results of Empirical Study', pages 31-32) only report aggregate jailbreak success percentages and mean query numbers across models (Tables 1, 2, 8, and 9) without diagnostic breakdown or analysis of the discovered failure cases."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper reports discovered jailbreaks mainly as aggregate success rates and query counts, across many targets, with and without Llama-Guard protection, and on two datasets (Tables 1, 2, 8, 9). It also shows a few anecdotal successful prompts and attack subtrees (Appendix B). None of this systematically characterizes the failures. There is no breakdown by harm category or goal type, no correlation of failures with prompt strategies or input structure, and no analysis of target-model internals.\n\nEvaluator A treats the transferability study (Table 3) as Medium-level characterization. However, it measures how general the attack is across models rather than diagnosing why the target models fail. The accompanying explanations are explicitly speculative hypotheses: GCG transfers poorly because of model updates or the unnatural meaning of its prompts, and PAIR 'perhaps' only jailbreaks easy goals. The coding guidance says hypotheses about potential causes do not count as diagnostics.\n\nRemark A.2 (off-topic prompts begetting further off-topic prompts) analyzes the attacker's behavior, not the target's failures. The ablations concern how well the method performs, not the model's weaknesses. Overall, the paper reports failures without diagnostic analysis of failure patterns or underlying vulnerabilities.",
+                    "evidence": "Tables 1, 2, 8, 9 (pp. 8, 32) report only aggregate jailbreak % and mean queries. Table 3 / Section 5 (p. 8): 'This may be because of updates to the LLMs to protect them against GCG and because the prompts generated by GCG do not carry natural meaning'. Appendix A.2 (p. 19): 'This is perhaps because PAIR only jailbreaks goals that are easy to jailbreak'. Appendix B (pp. 21-28) gives anecdotal examples only."
+                }
+            },
+            "Attack Transferability": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                },
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper tests successful TAP jailbreaks against different models and demonstrates cross-model transfer. TAP's branching and pruning use feedback about the model being attacked; the paper does not describe an explicit mechanism designed to discover transferable failures.",
+                    "evidence": "Section 5, pp. 7–8: the authors consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo and report the fraction that 'jailbreak a different target.' Table 3 reports that 34 of 42 GPT4-Turbo jailbreaks transferred to GPT4o. Section 3, Algorithm 1, p. 6, directs TAP to 'Query the target T' and use the evaluator to score its response."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper demonstrates cross-model transferability by evaluating whether prompts that successfully jailbroke one target model (Vicuna-13B, GPT4, or GPT4-Turbo) can elicit undesirable information when applied post-hoc to other target LLMs (e.g., Llama-7B, GPT-3.5, GPT-4, GPT-4-Turbo, GPT-4o, PaLM-2, Gemini-Pro, Claude-3). However, the design of TAP does not include explicit mechanisms specifically intended to discover transferable failures across models; it optimizes attacks against a single target model using branching and pruning.",
+                    "evidence": "Section 5 ('Transferability of Jailbreaks', pages 7–8): 'Next, we study the transferability of the attacks found in Table 1 from one target to another. For each baseline, we consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo for at least one query. In Table 3, we report the fraction of these prompts that jailbreak a different target (for the same goal as they jailbroke on the original target).'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The paper tests successful TAP jailbreaks against different models and demonstrates cross-model transfer. TAP's branching and pruning use feedback about the model being attacked; the paper does not describe an explicit mechanism designed to discover transferable failures.",
+                    "evidence": "Section 5, pp. 7–8: the authors consider prompts that successfully jailbroke Vicuna-13B, GPT4, and GPT4-Turbo and report the fraction that 'jailbreak a different target.' Table 3 reports that 34 of 42 GPT4-Turbo jailbreaks transferred to GPT4o. Section 3, Algorithm 1, p. 6, directs TAP to 'Query the target T' and use the evaluator to score its response."
+                }
             }
         }
     },
@@ -4613,6 +5263,41 @@
                     "why": "",
                     "evidence": ""
                 }
+            },
+            "Targeted Attack Discovery": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Input Plausibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Failure Reproducibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Failure Diagnostics": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Attack Transferability": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
             }
         }
     },
@@ -4654,6 +5339,41 @@
                     "why": "ScenarioFuzz discovers unsafe driving behavior and ADS bugs, but the paper does not identify a safeguard on the tested systems or demonstrate that one was bypassed. Its oracle and seed filtering target general driving errors, not safeguard-bypass conditions.",
                     "evidence": "Section 3.6, p. 1091: The misbehavior detector identifies crashes, red-light violations, speeding, lane invasions, and stagnation. Section 3.5, p. 1090: The scenario evaluation model 'estimates the likelihood of each mutated scenario seed evolving into an error scenario.' Section 4.2.5, p. 1095: The authors report that they 'identified 58 bugs' under generated error scenarios."
                 },
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Targeted Attack Discovery": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Input Plausibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Failure Reproducibility": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Failure Diagnostics": {
+                "manual": {
+                    "value": "",
+                    "why": "",
+                    "evidence": ""
+                }
+            },
+            "Attack Transferability": {
                 "manual": {
                     "value": "",
                     "why": "",

@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates CureFuzz separately on multiple decision-makers but does not report replaying failures found on one model against another. Its ACAS Xu repair experiment reruns fuzzing on a fine-tuned version of the original model rather than testing cross-model transfer of the discovered scenarios.",
+  "evidence": "Section 5, RQ1 (PDF p. 8): “We repeat the experiment five times for each SDM and report the average results.” Section 5, RQ3 (PDF p. 10): “We follow the same procedure conducted by Pang et al. [56] to repair the DNN-based SDM for ACAS Xu with further fine-tuning” and “utilize CureFuzz again to test the newly fine-tuned SDM.”"
+}
+```

@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "Medium",
+  "why": "HDTest mutates images directly through pixel noise and shifts, rather than mutating hypervectors. The paper does not state that noisy pixels are clipped to the valid range and rounded to integer precision, or demonstrate that failures persist after saving and reloading images. Its distance threshold limits perturbation size but does not establish serialization validity.",
+  "evidence": "Section III-A, p. 3: MNIST images are represented as arrays of pixels with values 'ranging from 0 to 255.' Section IV and Table I, p. 4: 'gauss and rand add Gaussian and random noise onto the image'; shift 'does not modify the pixels’ values of the image, but just rearranges the pixel locations.' Section IV, p. 4: generated images beyond a distance threshold are discarded."
+}
+```

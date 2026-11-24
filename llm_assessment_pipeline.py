@@ -223,16 +223,18 @@ def process_paper(paper_path, assessments, papers, results_dir, output_json_path
                 chat_output = f.read()
         else:
             chat_output = evaluate_with_model('chatgpt', paper_path, metric_name, metric_info)
-            with open(chatgpt_file, "w", encoding="utf-8") as f:
-                f.write(chat_output)
+            if chat_output != "Error generating response":  # don't cache an API error
+                with open(chatgpt_file, "w", encoding="utf-8") as f:
+                    f.write(chat_output)
 
         if not no_cache and os.path.exists(gemini_file):
             with open(gemini_file, "r", encoding="utf-8") as f:
                 gemini_output = f.read()
         else:
             gemini_output = evaluate_with_model('gemini', paper_path, metric_name, metric_info)
-            with open(gemini_file, "w", encoding="utf-8") as f:
-                f.write(gemini_output)
+            if gemini_output != "Error generating response":  # don't cache an API error
+                with open(gemini_file, "w", encoding="utf-8") as f:
+                    f.write(gemini_output)
 
         try:
             chat_result = extract_llm_output(chat_output)

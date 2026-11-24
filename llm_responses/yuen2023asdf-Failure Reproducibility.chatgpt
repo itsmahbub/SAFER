@@ -1,1 +1,7 @@
-Error generating response
+```json
+{
+  "value": "High",
+  "why": "ASDF transforms discrete text and uses a text-to-speech engine to generate audio files for ASR testing, rather than mutating continuous audio tensors. Generating audio through a TTS engine meets the metric's High criterion. The paper does not report a separate save-and-reload reproducibility experiment.",
+  "evidence": "Page 462, Section II, Tool Design: 'a text transformer will mutate the texts of the failed test cases'; Section III, Core Functionalities: 'Each line of text in the file is converted into an audio file by gTTS'; Figure 1 shows audio files passed from the TTS engine to the ASR systems."
+}
+```
