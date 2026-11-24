@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepHunter explicitly accounts for cumulative distortion across sequential fuzzing iterations to maintain semantic consistency and input validity relative to the original seed. It restricts affine transformations to be used at most once per sequential mutation chain, and tracks and constrains cumulative pixel-level changes ($L_0$ and $L_\\infty$) against the original seed image (or its affine-transformed reference image). Furthermore, the authors conducted a human user study to evaluate and tune these constraints, demonstrating that the strategy successfully limits semantic invalidity across iterations.",
+  "evidence": "Section 3.2.2 (Page 6): 'However, during fuzzing, one image can be sequentially mutated from the initial seed, making it difficult to keep its validity after a sequence of mutations. In order to keep the semantics of the mutants close to the original seed, we adopt a conservative strategy that selects the Affine Transformation to be used only once... For sequential mutations that include an Affine Transformation... the $L_0$ and $L_\\infty$ between $s_0$ and $s_n$ are computed as follows: $L_0(s_0, s_n) = L_0(s_0, s_{j-1}) + L_0(s_j, s_n)$, $L_\\infty(s_0, s_n) = MAX(L_\\infty(s_0, s_{j-1}), L_\\infty(s_j, s_n))$.'"
+}
+```

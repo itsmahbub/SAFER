@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper uses an iterative fuzzing loop (Algorithm 1) where mutants that increase coverage are added back into the seed pool (`S.add(ŝ)`). Validity and naturalness are checked via `is_valid(ŝ, s)`, which constrains the pixel difference (via threshold parameters $\\alpha$ and $\\beta$) relative only to the immediately sampled input $s$ rather than the original unmutated seed. Consequently, semantic consistency and naturalness constraints are enforced between successive mutation steps only, without preventing cumulative distortion across repeated iterations.",
+  "evidence": "Page 10, Section VI-B and Algorithm 1: '`is_valid()` is adopted from [47], which deems a mutation as valid if 1) the #changed-pixels is less than $\\alpha \\times$ #pixels or 2) the maximum of changed pixel value is less than $\\beta \\times 255$. We set $\\alpha$ to 0.2 and $\\beta$ to 0.4.' Algorithm 1 shows: '`s = sample(S); ... ŝ ← t(s); if is_valid(ŝ, s) and coverage_inc(C, D) then S.add(ŝ);`'"
+}
+```

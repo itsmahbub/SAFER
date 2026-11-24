@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Adapt adds gradients to real-valued model input vectors and checks a distance constraint, but the paper does not describe clipping image values, rounding them to integer precision, or verifying failures after saving and reloading. The input scale is not specified. The distance constraint alone does not ensure that perturbations survive image serialization.",
+  "evidence": "Section 2.1, p. 166 defines the input as a real-valued vector: “I ∈ R^(t1×1).” Section 3.2, Algorithm 2, p. 168 generates the new input by adding the gradient and then checks a distance constraint. Section 4.1, p. 170 states that testing maintained “the L2-distance between the initial and mutated inputs within 0.05 on average.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates SneakyPrompt against both Stable Diffusion and DALL·E 2, but does not report applying prompts discovered against one model to the other. Its reuse evaluation tests successful prompts again against the same model and filter, including under different random seeds. The shadow text encoder supports semantic-similarity estimation, not a demonstrated cross-model transfer test.",
+  "evidence": "Section 4.1, p. 901: “SneakyPrompt queries the online text-to-image model M” with the generated prompt. Section 6.1, pp. 905–906, reports separate results for Stable Diffusion and DALL·E 2 and explains that reuse results change because “the diffusion model adopts random seeds in generating images.” Section 6.3, p. 908, describes reuse performance “with different random seeds involved.”"
+}
+```

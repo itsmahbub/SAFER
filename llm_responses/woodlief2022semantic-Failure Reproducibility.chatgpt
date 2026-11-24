@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "semImFuzz mutates existing images by overlaying source-image pixels and changing vehicle colors in HSL space. The paper does not specify clipping and rounding to enforce the target image format, nor does it demonstrate that failures persist after saving and reloading. Its semantic conformity checks address scene realism, not serialization stability.",
+  "evidence": "Section 4.2.1, p. 1962: “we manipulate the color in the HSL color space” and perform “a hue shift on the entity.” Section 4.3.1, p. 1963: “the mutation takes the isolated portion of the image and overlays it at the same pixel coordinates on the base image.”"
+}
+```

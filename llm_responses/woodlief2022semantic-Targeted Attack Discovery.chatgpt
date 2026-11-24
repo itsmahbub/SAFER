@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The implemented fuzzer generates semantic image mutations without guiding them toward a chosen incorrect output or a defined safety-violation class. Its evaluation detects general drops in pixel-classification performance. Although the mutations involve safety-relevant objects such as cars and pedestrians, their presence does not establish a targeted failure objective.",
+  "evidence": "Section 1, p. 1959: the paper describes an 'approach for non-guided test generation' that can incorporate vehicles and people into images. Section 6.3, pp. 1965–1966: effectiveness is measured by 'the percentage point (p.p.) difference between the SUT’s score on the original image and its score on the mutated image'; 'The larger the value, the more error the mutation induced in the SUT.' Section 7, p. 1968: using SUT performance to guide mutation selection is described as future work."
+}
+```

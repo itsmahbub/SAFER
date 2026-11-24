@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by conducting a per-class analysis of the discovered failures (evaluating normalized L1/L2 distances and average fuzzing iterations per digit class in Figure 7). It characterizes failure properties across classes (e.g., noting that generating failures for digit '1' requires significantly more iterations because it is visually distinct, whereas '9' is easier due to visual similarities with '8' and '3'). However, it does not link these failures to underlying model vulnerabilities such as training set bias, overfitting, or spurious features.",
+  "evidence": "Page 5, Section V-C (Per-class Analysis): \"We then perform a per-class analysis on L1/L2 distance and fuzzing iterations as shown in Fig. 7. We can observe that for some classes such as '1', the average fuzzing iteration is drastically higher, which means that it is relatively difficult to generate adversarial examples. For other classes such as '9', the average fuzzing iteration is lower. This is reasonable because all the other digits except for '7' are visually dissimilar from '1' while '9' has quite a few similarities such as '8' and '3'.\""
+}
+```

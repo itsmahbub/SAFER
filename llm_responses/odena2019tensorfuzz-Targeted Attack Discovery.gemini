@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TensorFuzz performs untargeted exploration guided by an activation coverage metric (using approximate nearest neighbors) rather than steering search toward specific attacker-chosen target outputs. Its search guidance rewards inputs that achieve novel internal activations, while test cases are collected when an objective is met. In its neural network evaluation experiments, the objectives focus on general prediction deviations/inconsistencies (such as surfacing disagreements between 32-bit and 16-bit quantized models) or untargeted numerical faults (such as discovering NaNs).",
+  "evidence": "Section 4 & 5, Algorithm 1 (page 2), Section 5 'Coverage Analyzer' (page 5), and Section 6 (page 7): 'As a baseline experiment, we trained an MNIST classifier... using 32-bit floating point numbers. We then truncated all weights and activations to 16-bits. We then compared the predictions of the 32-bit and the 16-bit model on the MNIST test set and found 0 disagreements... the fuzzer was able to generate disagreements for 70% of the examples we tried.'"
+}
+```

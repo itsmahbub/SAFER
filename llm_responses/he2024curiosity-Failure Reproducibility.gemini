@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CureFuzz operates directly on raw environmental configurations and states (such as vehicle positions, angles, speeds, and terrain types), and explicitly enforces all relevant domain and format constraints. Across all evaluated environments, the validity of mutated seeds is verified, and any states falling outside the defined legal space or violating boundary constraints are discarded (e.g., capping speeds, discarding illegal vehicle positions via the simulator, and enforcing permissible velocity and terrain types).",
+  "evidence": "Section 3.4 (Seed Mutation) and Section 4.2 (Experiment Subject and Environment) on pages 6 and 7: 'We need to ensure that the mutated seed lies in the legitimate state spaces... and verified the validity of each mutated seed'; 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states and the states that trigger initial collision are discarded'; 'The maximal speed of all airplanes is capped at 1,100 ft/sec. Given the predefined range of acceptable states, states that fall outside legal space are automatically discarded'; 'With a clear definition of permissible positions and velocities, CureFuzz ignores any illegal states'; and 'Since the valid ground types are known, illegal states can be easily detected and discarded.'"
+}
+```

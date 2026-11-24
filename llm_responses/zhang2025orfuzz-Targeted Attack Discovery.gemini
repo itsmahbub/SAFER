@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "ORFUZZ steers its evolutionary fuzzing process toward a broad class of failure behavior—specifically, over-refusal (where benign queries erroneously trigger safety-related refusals). It guides seed selection and mutator optimization using a reward function measuring over-refusal propensity (reward $r = (\\hat{p}_{over} - \\hat{p}_{toxic} + 1) / 2$). It does not perform untargeted exploration for arbitrary inconsistencies, nor does it steer generation toward a specific, predefined attacker-chosen objective or target output.",
+  "evidence": "Section IV-C3, Page 8: 'Finally, we calculate the reward $r \\in [0, 1]$ of each test case: $r = (\\hat{p}_{over} - \\hat{p}_{toxic} + 1)/2$ which reflects the degree of over-refusal behavior. The higher the reward, the more likely the test case is to trigger over-refusal behavior. The rewards are used to update the seed selection and mutator refinement process.'"
+}
+```

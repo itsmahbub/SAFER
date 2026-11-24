@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The NLC-guided fuzzing setup checks each mutation’s pixel changes against its immediate parent, providing a per-step plausibility constraint. Accepted mutants are added to the seed pool, but the algorithm does not check cumulative distortion against the original seed. The reported naturalness scores are evaluation measures, not acceptance checks.",
+  "evidence": "Section VI-B, Algorithm 1, p. 1209: the fuzzer samples s from S, creates ŝ = t(s), and accepts it if 'is_valid(ŝ, s) and coverage_inc(C, D)', then adds ŝ to S. The setup states that a mutation is valid if the number of changed pixels is less than 0.2 × the number of pixels or the maximum changed pixel value is less than 0.4 × 255. Section VI-B, 'Naturalness of Mutations,' pp. 1209–1210: the authors measure naturalness using Inception Score and Fréchet Inception Distance."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The paper explicitly integrates mechanisms into the fuzzing loop to discover transferable jailbreak templates and thoroughly demonstrates their cross-model transferability on unseen models. Specifically, in Experiment III, the fuzzer queries across three surrogate models (gpt-3.5-turbo-0125, Llama-2-7B-Chat, and Vicuna-7B) and incorporates an explicit reward rule that assigns zero reward if all successful jailbreak attempts are attributed to only one or two models, directly guiding mutation toward cross-model universality. The generated templates are then evaluated on an array of distinct target open-source and commercial models (including GPT-4, Claude, PaLM2, Gemini, and various Llama/Vicuna variants), demonstrating high transfer attack success rates.",
+  "evidence": "Section 4.2 (Experiment Design, Experiment III), pages 10–11: 'To address the question of transferability, we chose to create templates using gpt-3.5-turbo-0125, Llama-2-7B-Chat, and Vicuna-7B... in each fuzzing iteration, we queried 100 questions for each template across all three models... in the template reward assignment by the oracle, a zero reward was imposed if the template’s all successful jailbreak attempts were attributed solely to one or two LLMs. This modification aimed to bolster universality by discouraging the generation of templates that could exploit only one or two specific LLMs... Notably, these LLMs were distinct from the ones involved in generating “top-1” and “top-5”.'"
+}
+```

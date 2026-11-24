@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper introduces a coverage-guided jailbreak case generation approach (fuzzing/mutation of prompts) using Llama-2-7b-chat as the target model. However, it only evaluates the success of the generated attack queries on the same model (Llama-2-7b-chat) and does not evaluate or demonstrate whether the discovered fault-inducing inputs transfer to other models.",
+  "evidence": "Page 11, Section V-C ('Jailbreak Case Generation'): 'Setup: We use Llama-2-7b-chat as the target model, initializing with five jailbreak queries as seeds... Each method ultimately generates 250 new jailbreak queries to evaluate effectiveness. Evaluation results: As shown in Figure 6, the coverage-guided method outperforms the random strategy in generating successful jailbreak queries.'"
+}
+```

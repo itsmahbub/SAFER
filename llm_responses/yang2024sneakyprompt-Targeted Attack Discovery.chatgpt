@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "SneakyPrompt targets the sensitive semantics of a specific input prompt, not merely any safety-filter bypass. Its default search uses reinforcement learning with a reward based on the similarity between the generated image and the target prompt, and applies a similarity threshold after a bypass. This is a proxy for whether the image meets the attacker’s specific objective; it does not guarantee that every returned image satisfies it.",
+  "evidence": "Section 4.1, p. 901: “Objective I: Searching for a prompt with target semantic. That is, M(pa) has the same sensitive semantics as the target prompt pt.” The paper states that GetSimilarity “computes the similarity between the image embedding of the generated image M(pa) and the text embedding ... of the target prompt.” Section 4.3, p. 903: for a bypassed prompt, the RL reward is GetSimilarity; otherwise, it is negative."
+}
+```

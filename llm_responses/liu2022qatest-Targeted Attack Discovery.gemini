@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "QATest performs untargeted testing based on metamorphic relations, defining a bug simply as any inconsistency between the QA system's output on the original question and its output on the transformed question (i.e., M(q') != M(q)). The test generation guidance uses N-Gram coverage and perplexity priority to diversify inputs rather than steering exploration toward specific attacker-chosen outputs or broader safety/security violation classes.",
+  "evidence": "Page 5, Section 3.2.1 (Test Oracle): \"Definition 3.1. Given a QA system M, a semantic transformation set T , and a seed question set Q, a mutant question corresponding to q ∈ Q with transformation t ∈ T can be represented as q' = t(q). A mutant q' ∈ T (q) is regarded as a bug case of M if M(q') ≠ M(q).\""
+}
+```

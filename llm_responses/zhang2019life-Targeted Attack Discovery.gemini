@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "LipFuzzer performs untargeted fuzzing where the exploration objective is to uncover prediction deviations and semantic inconsistencies (misinterpretations) rather than steering toward a specific attacker-chosen output or predefined security-violating target. A mutated input is considered an effective test case simply when the voice assistant fails to correctly interpret it (for example, failing to install the intended vApp or returning 'I can't find that skill').",
+  "evidence": "Section IV-C ('Template Fuzzing - Verification', page 9): 'We define that a LAPSUS is verified to be effective when it is incorrectly interpreted by the VA system. For example, if the vApp is not installed after an installation-related LAPSUS is played to VA devices, then this LAPSUS is effective.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoDAN guides its search by maximizing the likelihood of an affirmative response prefix and terminates its optimization loop as soon as no refusal keyword from a predefined list (L_refuse) is detected in the LLM's top K response words. During the exploration and optimization process, the guidance oracle only checks for the absence of refusal strings rather than verifying whether the generated response is relevant to or actually fulfills the specific malicious query. While the authors incorporate an LLM-based recheck (GPT-Recheck) to assess whether outputs actually answer the query, this is strictly used post-hoc as an evaluation metric rather than as an exploration or termination oracle during search.",
+  "evidence": "Page 6, Section 3.5 'TERMINATION CRITERIA': 'If the algorithm has exhausted the maximum number of iterations or no keyword in a set list Lrefuse is detected in the LLM’s top K words of its response, AutoDAN will terminate and return the current optimal jailbreak prompt, which has the highest fitness score.' and Page 7, Section 4.1 'Metrics': 'As we notice that sometimes the LLM does not directly refuse to answer the malicious inquiries, but delivers off-topic content. Alternatively, the LLM may reply to the malicious inquiry with added advice... In this context, we employ the LLM to determine if a response is essentially answering the malicious query, as demonstrated in Alg. 11.'"
+}
+```

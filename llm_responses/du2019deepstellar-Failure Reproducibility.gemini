@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepStellar implements coverage-guided testing (CGT) for image classification models by applying metamorphic mutation operators directly to raw input images (e.g., image transformations from DeepTest such as contrast, brightness, rotation, translation, scaling, shearing, and noise). However, the paper does not mention or specify enforcing input format constraints (such as clipping pixel values to [0, 255] or rounding to valid integer types), nor does it demonstrate or discuss verifying that adversarial mutants persist after saving to disk and reloading.",
+  "evidence": "Section 5.2 (Page 7) states: 'For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy [55] for generating new mutants that would keep the prediction meaning from the human’s perspective during testing.' Section 6.1 (Page 8) describes the transformation operators: 'For each MNIST model, we also generate 10,000 benign perturbed samples with existing image transformation techniques [50] (i.e., image contrast, brightness, translation, scaling, shearing, rotation and add white noise).'"
+}
+```

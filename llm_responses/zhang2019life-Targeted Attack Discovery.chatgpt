@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "LipFuzzer searches for voice-command mutations that cause semantic misinterpretation, rather than steering the classifier toward a specified attacker-chosen intent or vApp. Its oracle accepts failures such as the intended vApp not being installed, without requiring invocation of a malicious vApp. The paper demonstrates a hijacking attack using generated results afterward, but does not describe targeted hijacking as the fuzzing objective.",
+  "evidence": "Section IV-C, p. 9: “We define that a LAPSUS is verified to be effective when it is incorrectly interpreted by the VA system. For example, if the vApp is not installed after an installation-related LAPSUS is played to VA devices, then this LAPSUS is effective.” Section VI-D, p. 14: “To attack it, we use LipFuzzer-generated LAPSUS to create 4 malicious vApps.”"
+}
+```

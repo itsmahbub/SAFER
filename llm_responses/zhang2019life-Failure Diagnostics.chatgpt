@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper analyzes discovered failures by comparing their linguistic properties and by testing whether they persist after speech recognition errors are removed. Its case study relates vulnerability to command length and notes when fuzzy matching protects against mutations. These findings provide partial diagnostic insight, but they do not establish an underlying model-level cause for the classifier’s failures.",
+  "evidence": "Section VI-A, p. 11: After transcribing and synthesizing 109 failing utterances, “77% (84/109) still incur the semantic inconsistency”; the authors verified that the ASR transcription matched the synthesized text. Section VI-D, p. 13: PayPal’s straightforward commands produce simple LAPSUS “already protected by the system’s default fuzzy matching,” whereas Skyrim’s name “is long, and many effective LAPSUS are generated.”"
+}
+```

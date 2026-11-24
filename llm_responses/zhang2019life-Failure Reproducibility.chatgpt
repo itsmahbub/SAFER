@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LipFuzzer mutates discrete linguistic units rather than floating-point audio samples, then uses speech synthesis engines to produce audio for testing on voice assistant devices. This matches the metric's High category for TTS-generated audio. The paper does not report a separate save-and-reload reproducibility test.",
+  "evidence": "Section III-B, p. 6: “the Mutation Engine mutates the fields such as phonemes, words, or grammar entities” and “the Verification module synthesizes speech voice command.” Section V-A, p. 9: “We use each vApp platforms’ native speech synthesis tools: Amazon Polly and Google Cloud TTS” and perform “a Text-to-Speech conversion.” Section IV-C, p. 9: “We verify if a LAPSUS is effective by testing the synthesis audio with Alexa.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepStellar adopts a coverage-guided fuzzing approach that applies metamorphic mutation transformations to preserve label semantics from a human perspective at each step. In Algorithm 2, mutants that are correctly classified and increase coverage are retained and added back to the test queue as seeds for further mutation. While conservative transformation parameters are used to ensure that each individual mutation step produces slight, imperceptible, and semantic-preserving perturbations, the framework does not measure or constrain cumulative distortion or similarity relative to the initial seed across multiple iterations.",
+  "evidence": "Section 5.2, page 7: 'In each run, CGT selects one input a from the test queue (Line 2), and randomly picks a transformation function t with parameter p (Line 4)... If a' is correctly predicted and covers new states or transitions, CGT puts it in the test queue and updates the coverage criteria of all tests currently in the queue (Line 12- 13)... For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy [55] for generating new mutants that would keep the prediction meaning from the human’s perspective during testing.' Also Section 6.1, page 8: 'For both audio and image case, we set conservative parameters for transformation so that the perturbation on original samples is slight and imperceptible.'"
+}
+```

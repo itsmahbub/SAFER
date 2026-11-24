@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed approach relies on differential testing to detect generic transcription errors in Automatic Speech Recognition (ASR) systems. It identifies a failure whenever the system under test produces a transcription that differs from the original input text (which was verified by at least one other cross-referenced ASR). The exploration is prioritized solely by an estimator predicting generic failure probability (whether an input text leads to an error/inconsistency), without any mechanism to steer generation toward specific attacker-chosen target transcriptions or specific categories of security-violating behavior.",
+  "evidence": "Section II-A (Page 2): 'If the SUT transcription is different from the input text, it means that CrossASR++ uncovers a failed test case for the SUT. Otherwise, a successful test case is found.' and 'CrossASR++ trains a failure estimator, which can estimate the probability of a piece of text leading to a failed test case... CrossASR++ ranks texts according to their probability in descending order and gives higher priority to the texts with a higher rank.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or evaluate the cross-model transferability of the generated test inputs or critical environmental conditions. TACTIC is executed independently on each subject DNN-based ADS (Dave-orig, Dave-dropout, and Chauffeur), and the discovered fault-inducing inputs are only evaluated on the respective model under test rather than tested post-hoc on separate target models.",
+  "evidence": "Section 4.2 ('Comparison with Baselines on Effectiveness', page 7): 'We execute TACTIC with two coverage-guiding strategies: KMNC (denoted as TACTICKMNC) and NBC (denoted as TACTICNBC), respectively, on each of the three subject DNN-based ADSs, under the five environmental types.'"
+}
+```

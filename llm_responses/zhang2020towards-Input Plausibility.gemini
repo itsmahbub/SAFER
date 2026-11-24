@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The proposed method (KuK) enforces input plausibility across iterations by constraining the allowable perturbation relative to the original seed image. Specifically, to maintain high-quality, human-recognizable images and prevent semantic degradation across genetic algorithm iterations, it explicitly bounds allowable modifications between the original seed and generated counterparts using an $L_\\infty$ norm.",
+  "evidence": "Section 4 (page 8, 'Population Initialization'): 'In order to generate high-quality images (i.e., recognizable by human), we abandon the affine transformation (e.g., translation and rotation [55]) as the crossover may generate invalid images. We use $L_\\infty$ norm to constrain the allowable changes between the original seed and its generated counterpart.'"
+}
+```

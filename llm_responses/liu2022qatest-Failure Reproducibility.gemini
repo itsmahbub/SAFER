@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "QATest operates entirely in the natural language text domain, generating and mutating question inputs directly in a serialized format (discrete natural language text strings). The metamorphic transformations (e.g., synonym substitution, word insertion via BERT, back translation, and typo simulation via nlpaug) directly produce valid text strings rather than modifying continuous intermediate representations or in-memory embedding tensors.",
+  "evidence": "Page 4, Section 3.2 ('Test Generation with MRs'): 'we implement three textual semantically consistent transformations, i.e., grammatical component-based, sentence structure-based, and adversarial perturbation-based transformations.' Also, Page 8, Section 4.3 ('Sentence Transformations'): 'QATest generates tests by making realistic transformations on the original data with ten transformations in total. Most of the transformations are implemented with a tool named nlpaug...'"
+}
+```

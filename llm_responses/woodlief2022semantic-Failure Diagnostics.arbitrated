@@ -1,0 +1,25 @@
+**Verdict: Medium.** The paper offers partial diagnostic characterization of its discovered failures, but does not trace them to underlying model vulnerabilities.
+
+**Why it is above Low.** The paper does more than count inconsistencies; it draws observations from the failures themselves:
+- **Mutation-type comparison (RQ3).** Inconsistencies concentrate in semantic additions (877 add-car, 280 add-person) versus color changes (53). Recoloring a car affects as many pixels as adding one, yet the systems under test are robust to it. The authors conclude that "editing large regions of the image, even in a conforming manner, is insufficient." This links failures to properties of the input change (semantic addition versus appearance change).
+- **Recurring confusion pattern.** The severity examples in Fig. 12 repeatedly show an added entity partially occluding a large vehicle, which the system then misclassifies:
+  - bus labeled as train;
+  - train only partially recognized, with the rest labeled "do not care";
+  - truck labeled as building or "do not care".
+
+  This is a recurring occlusion-related pattern among the failures.
+- **Per-system concentration.** Inconsistencies are disproportionately concentrated in the two top-ranked systems (NVIDIA SemSeg and EfficientPS).
+
+Evaluator B's claim that the paper contains no failure-pattern or confusion analysis understates this content.
+
+**Why it is not High.** The paper never explains why these failures occur, for example through training-data bias, spurious features, or the networks' handling of occlusion. The authors say explicitly that "further analysis of the specific SUTs is needed to understand the factors involved." The remark that top systems "may be more brittle" is a hypothesis, not a diagnosis. There is also no analysis of model internals.
+
+The characterization is somewhat shallow: the occlusion examples are illustrative rather than systematic. Still, it fits the Medium definition of characterizing failure properties and their correlation with input structure, without root-causing.
+
+```json
+{
+  "value": "Medium",
+  "why": "The paper goes beyond raw failure counts by characterizing the discovered failures. Its per-mutation-type analysis shows the systems are robust to recoloring even though it alters as many pixels as adding a car, while semantic additions induce most inconsistencies; the authors conclude that large conforming pixel edits are insufficient and semantic additions are what exercise these systems. The severity examples show a recurring confusion pattern in which an added entity occluding a large vehicle (bus, train, truck) causes misclassification as another class. Failures are also shown to concentrate in the two top-ranked systems. These observations correlate failures with input structure and output confusions. However, the paper does not link failures to underlying model vulnerabilities such as data bias, spurious features, or occlusion handling, and explicitly defers that analysis ('Further analysis of the specific SUTs is needed'). This places it at Medium rather than High or Low.",
+  "evidence": "Section 6.4.3 (p.1967): 'The add car mutation induced the most inconsistencies (877), followed by the add person mutation (280), and then the mutation to change the car color (53)... even though recoloring a car affects the same number of pixels as adding that car... the SUTs are robust against changing the color... editing large regions of the image, even in a conforming manner, is insufficient.' Section 6.4.1 (p.1966): 'an added person occludes a bus, causing EfficientPS to then classify the bus as a train... an added car occludes a truck, causing EfficientPS to misclassify the truck'; 'Further analysis of the specific SUTs is needed to understand the factors involved.'"
+}
+```

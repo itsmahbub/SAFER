@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepEvolution enforces semantic consistency and ensures naturalness relative to the original seed inputs. It achieves this by manually tuning valid domain boundaries for transformation parameters to preserve input semantics, limiting affine transformations to a single operation following pixel-value transformations to prevent generating meaningless/unrealistic images, and filtering out mutated images whose Structural Similarity Index (SSIM) relative to the original inputs falls below a tuned threshold.",
+  "evidence": "Section IV-A (Page 2-3) states: 'To infer the valid domain interval of each transformation’s parameters, we manually tune them to set up the appropriate range of values, i.e., high and low boundaries, that preserves the input semantics before and after each transformation, with respect to the data distribution.' It further notes: 'We opted for this conservative strategy that consists of applying only one affine transformation following the pixel-value transformations because applying multiple affine transformations at once would increase the chances of generating meaningless images, i.e., images that don’t occur in real-world situations,' and 'To verify that generated inputs remain semantically equivalent to the original inputs, we compute a Structural Similarity Index (SSIM) [8]... Therefore, we reject mutated synthetic inputs for which SSIM values are lower than a tuned threshold.'"
+}
+```

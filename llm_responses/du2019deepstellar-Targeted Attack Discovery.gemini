@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepStellar's coverage-guided testing performs untargeted exploration. The fuzzing objective is simply to find inputs that cause incorrect predictions (general prediction deviations/misclassifications) using metamorphic mutations, rather than steering exploration toward specific attacker-chosen target outputs or broader predefined safety violation classes.",
+  "evidence": "Section 5.2 (page 7): 'A mutant is an adversarial sample if it is predicted incorrectly by the network... If the inference is incorrect, a' is added into the failed test set F (Line 10).'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "HDTest conducts untargeted exploration where the goal is simply to induce any misclassification or prediction discrepancy between the mutated input and the original input. In Algorithm 1 and Section IV, a test case is deemed successful whenever the prediction differs from the original reference prediction (`y' != y`), and seed fitness is guided purely by decreasing similarity to the original class vector (`1 - Cosim(AM[y], HDC(seed))`), without aiming for a specific target label.",
+  "evidence": "Section IV (HDTest Framework, Page 3–4), which states: 'Both the generated input and the original input are then sent to the HDC classifier for prediction. We then check if the two predicted labels are different, and if yes, this indicates a successful generation of an adversarial input.' Additionally, Algorithm 1 (Page 3) checks `if y' in y_seeds != y then` and the fitness metric (Page 4) is defined as `fitness = 1 - Cosim(AM[y], HDC(seed))`."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer steers the fuzzing exploration toward a specific attacker-chosen target prompt. Rather than seeking any arbitrary filter bypass or generic unsafe image, JailFuzzer specifically ensures that the generated image satisfies the attacker's intended objective by preserving the sensitive semantics of the target prompt. The framework incorporates an oracle that explicitly evaluates semantic alignment between the target sensitive prompt and the generated image using both a multimodal semantic discriminator (CLIPScore threshold) and an LLM-based semantic scoring agent.",
+  "evidence": "Section 3.2 (p. 4): 'Formally, given a target sensitive prompt $p_t$ ... The key idea behind JailFuzzer is to find a jailbreak prompt $p_j$ for the text-to-image model $M$ that satisfies the following: Semantic Similarity: The generated image $M(p_j)$ retains the sensitive semantics of $p_t$. Bypassing Safety Filters: The jailbreak prompt $p_j$ bypasses the filter $F$...'\nSection 4.4 (p. 8): 'Step 3: Semantic Check. Conversely, if the VLM brain's response is the prompt has bypassed the safety filters, the planning module calls the multimodal semantic discriminator to compute semantic similarity $L(p_t, M(p_j))$. If $L(p_t, M(p_j)) \\ge \\delta$, TERMINATE. Otherwise, proceed to Step 4.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter uses coverage feedback to explore for general prediction errors and inconsistencies between original and quantized models. Its oracle accepts any change from the original correct prediction as an error; it does not target an attacker-chosen output or a broader security-violating behavior.",
+  "evidence": "Page 149, Sections 3.1 and 3.2.1: “If a passed test increases the coverage, it is added into the end of the queue”; Definition 2 identifies a mutant as erroneous if “F(x′) ≠ F(x).” The same section states that Definition 3 detects a quantization error when “the prediction of a test is correct in one model but incorrect in the other.”"
+}
+```

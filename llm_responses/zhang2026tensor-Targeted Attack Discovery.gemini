@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed fuzzing framework conducts untargeted exploration aimed at discovering generic robustness violations (misclassifications) rather than steering exploration toward specific attacker-chosen target classes or specific harmful outcomes. The output property evaluated in the experiments is top-1 classification robustness, which flags a violation whenever the model's prediction deviates from the original/reference class (i.e., argmax != y).",
+  "evidence": "Page 2, Section 2: 'The output property Ψ requires that the predicted class remains unchanged for all inputs within ⟦Φ⟧: Ψ(f(x)) = true <=> min_{c != c*} (f(x)_{c*} - f(x)_c) > 0... One of the main objectives of fuzzing is to find a counterexample: a candidate input x~ in ⟦Φ⟧ such that Ψ(f(x~)) = false, constituting a concrete property violation (e.g., an incorrectly predicted class).' and Page 8, Section 4.4: 'in our experiments the evaluated property is top-1 (classification) robustness, flagging v_b = 1 when argmax_c y^_b,c != y^(b).'"
+}
+```

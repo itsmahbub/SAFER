@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper reports the quantitative counts and generation rates of failed test cases across different ASR systems and provides a few individual illustrative examples (Tables IX–XII). However, it does not analyze model internals, investigate failure patterns across the discovered failures, or link the failures to underlying model vulnerabilities.",
+  "evidence": "Section IV-A (page 647): 'Table VIII shows an example of a success test case for all ASRs. Tables IX, X, XI, and XII show examples of failed test cases for DeepSpeech, DeepSpeech2, wav2letter++, and wit respectively. DeepSpeech mistakenly transcribed “consulted” to “controlled”. DeepSpeech2 mistakenly transcribed “and the mess” to “in the met”. Wav2letter++ mistakenly transcribed “transport” to “trains”. Wit mistakenly transcribed “an old objective” to “another project”.'"
+}
+```

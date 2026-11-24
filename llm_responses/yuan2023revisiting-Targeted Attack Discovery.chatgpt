@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "NLC-guided fuzzing seeks diverse model behaviors by maximizing coverage and evaluates the resulting misclassifications. It does not steer mutations toward an attacker-chosen output or a specified safety or security violation. The adversarial examples used in the paper are part of a separate evaluation of coverage, not targeted NLC-guided fuzzing.",
+  "evidence": "Section IV, p. 1205: \"A higher NLC indicates a more diverse test suite. Test input mutations, accordingly, are expected to accumulate towards directions that maximize NLC.\" Section VI-B, p. 1209: \"inputs are mutated to maximize the feedback yielded by the criteria\" and evaluated on \"#triggered faults,\" naturalness, and diversity of erroneous behaviors. Section VI-A.2, p. 1208: the authors construct adversarial examples using CW and PGD to evaluate test-suite fault-revealing capability."
+}
+```

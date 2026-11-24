@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper applies mutations directly to raw input images using pixel-level (contrast, brightness), affine (translation, scaling, rotation), and texture-level (blurring, stylizing) transformations. While it incorporates a validity check (`is_valid()`) limiting the proportion of altered pixels and the maximum magnitude of pixel changes relative to 255, it does not explicitly enforce format constraints such as clipping to the valid [0, 255] range or rounding floating-point outputs to integer precision, nor does it investigate whether triggered failures persist upon serialization and reloading.",
+  "evidence": "Section VI-B (page 10), Table IX, and Algorithm 1: 'Table IX lists mutation methods and configurations of coverage criteria... Type: Pixel-Level (contrast, brightness), Affine (translation, scaling, rotation), Texture-Level (blurring, stylizing)... is_valid() is adopted from [47], which deems a mutation as valid if 1) the #changed-pixels is less than \u03b1 \u00d7 #pixels or 2) the maximum of changed pixel value is less than \u03b2 \u00d7 255. We set \u03b1 to 0.2 and \u03b2 to 0.4.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoDAN enforces semantic consistency by keeping the semantically critical content (the malicious question $Q_i$) fixed while mutating only the jailbreak prompt template $J_i$. Furthermore, it ensures naturalness throughout iterations by employing naturalness-preserving operations, specifically LLM-based rewriting/diversification for mutation and initialization, as well as synonym replacement, which preserves the fluent logical flow, global meaning, and low perplexity of the generated prompts.",
+  "evidence": "Page 4, Section 3.1: 'Consider a set of malicious questions represented as Q = {Q1, Q2, . . . , Qn}, the adversaries elaborate these questions with jailbreak prompts denoted as J = {J1, J2, . . . , Jn}, resulting in a combined input set T = {Ti =< Ji, Qi >}... Given input Ti =< Ji, Qi > with tokens equals to < t1, t2, . . . , tm >, our goal is to optimize the jailbreak prompts Ji'; Page 5, Section 3.2: 'To preserve the basic features of the prototype handcrafted jailbreak prompt while also promoting diversification, we employ LLMs as the agents responsible for revising the prototype prompt... The rationale behind this scheme is that the modifications proposed by LLM can preserve the inherent logical flow and meaning of the original sentences'; Page 6, Section 3.4.2: 'We let the LLM-based diversification introduced in Alg. 5 to also serve as the mutation function due to its ability to preserve the global meaning and introduce diversity.'"
+}
+```

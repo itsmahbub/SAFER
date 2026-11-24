@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed tool, KuK, performs untargeted exploration. Adversarial examples are defined simply as inputs resulting in any prediction decision different from the original prediction (LM(x') != LM(x)). The search objectives and fitness functions optimize for prediction confidence score (PCS) and variation ratio (VRO) uncertainty ranges alongside general misclassification (AE(x)), without steering the model toward any predefined attacker-chosen target label or specific class.",
+  "evidence": "In Section 2.1 (Definition 3, page 4), an adversarial example is formally defined as 'resulting in a different prediction decision of a DNN M (i.e., LM(x') != LM(x))'. Furthermore, in Section 4 (page 9), the objective for generating adversarial examples is defined as 'PCS(x, M) > p ∧ VRO(x, M) < v ∧ x is an AE, where p and v are the configurable parameters... where AE(x) is 1 if x is an AE. Otherwise, it is 0', confirming that the exploration seeks untargeted prediction deviations rather than specific target outputs."
+}
+```

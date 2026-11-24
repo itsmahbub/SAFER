@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LipFuzzer enforces naturalness and realistic speech error modeling directly relative to the seed voice commands. Specifically, mutations are derived from empirical psycholinguistic knowledge across pronunciation, vocabulary, and grammar levels and are modeled using Bayesian Networks whose transition probabilities are trained and refined via user studies. To ensure naturalness and avoid unrealistic speech inputs, LipFuzzer uses a probability cutoff threshold (0.483) to prune improbable transitions and restricts fuzzing to a single guided mutation per voice command directly on the seed template, thereby preventing cumulative semantic distortion or unrealistic linguistic drift across iterations.",
+  "evidence": "Section VI-B2 (Page 11) states: 'Using cutoff is important in guiding linguistic-model-guided fuzzing because there can be many ineffective fuzzing results (i.e., LAPSUS which only have a low possibility of being spoken by users)... Note that, during the fuzzing, we only get one mutation for each voice command.' Furthermore, under 'The Cutoff Value' (Page 11), it notes: 'we empirically choose a probability cutoff value of 0.483 to be a threshold for model query... By applying this cutoff value, we cut off 49.9% of generated LAPSUS population with the effectiveness rate increased to 59.52%.'"
+}
+```

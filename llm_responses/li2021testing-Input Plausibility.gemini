@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TACTIC enforces both semantic consistency and naturalness across iterations. It preserves semantic consistency by decomposing original driving scenes into a domain-invariant content space (which encodes essential driving road geometry and roadside features) and a domain-specific style space using MUNIT; transformations always recombine the fixed content of the original seed scene with candidate style vectors, preventing semantic distortion or iterative drift. It ensures naturalness by constraining environmental variations to the style space learned by MUNIT from real-world driving footage (e.g., collected from YouTube for rain, night, snow, sunshine) rather than applying unbounded random perturbations, and its realism is explicitly evaluated and validated via user studies.",
+  "evidence": "Section 3.1 (Page 4): 'MUNIT is that the representation of images can be decomposed into a content space that is domain-invariant and a style space that captures domain-specific characteristics... domain-invariant content space will encode the information shared by scenes of the two different environmental types, such as the road information like the shapes of road and the roadside trees.' Section 3.2.3 & 3.3 (Page 6): In each iteration of (1+1) ES, candidate style vectors are applied directly to transform original driving scenes $x \\in I_o$ via $g(x, s) = G_2(c_i, s)$, ensuring tests are always generated from the original content without compounding iterative image drift."
+}
+```

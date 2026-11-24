@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes discovered erroneous behaviors by the number and distribution of incorrect prediction classes. It also reports that adversarial examples tend to produce out-of-range neuron outputs. These observations provide partial insight into failure patterns and model-internal signals, but do not trace the failures to an underlying model vulnerability.",
+  "evidence": "Section VI-B, 'Diversity of Erroneous Behaviors,' p. 1210: the authors assess the diversity of fault-triggering images using the number of classes and scaled entropy of incorrect outputs; Table XI reports 732 classes and 0.88 entropy for NLC on ImageNet. Section VI-A2, 'Correlation to Out-of-Bound Neuron Outputs,' p. 1208: 'AEs primarily lead to out-of-range neuron outputs.'"
+}
+```

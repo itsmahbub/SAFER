@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed tool, KuK, operates on continuous floating-point image representations (with an $L_\\infty$ perturbation radius set to 0.3 and floating-point white noise addition during mutation). The paper does not mention enforcing any input format constraints—such as clipping values to the valid range (e.g., $[0, 1]$ or $[0, 255]$) or rounding them to discrete integer pixel precision—nor does it investigate whether generated adversarial inputs survive serialization to disk.",
+  "evidence": "In Section 4 under 'Population Initialization' and 'Crossover and Mutation' (page 745–746), the authors state: 'We use L∞ norm to constrain the allowable changes between the original seed and its generated counterpart' and 'After the crossover, each image is randomly mutated by adding white noise, to increase the diversity of the population.' In Section 5.1 under 'Setting' (page 746), they specify: 'For the mutation process, the radius of L∞ is set as 0.3.' No clipping to valid pixel ranges or rounding to integer precision is mentioned."
+}
+```

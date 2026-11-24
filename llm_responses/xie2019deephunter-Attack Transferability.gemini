@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter is evaluated only on the individual models being fuzzed (LeNet-1, LeNet-5, ResNet-20, VGG-16, MobileNet) and their quantized counterparts. The paper does not evaluate or demonstrate whether the fault-inducing inputs discovered on one model transfer to cause failures on separate target models.",
+  "evidence": "Section 4 ('EXPERIMENTAL DESIGN AND SETTINGS') and Section 5 ('EXPERIMENTAL RESULTS', pages 7–10) describe evaluations focused exclusively on coverage increase, error detection on individual models, and quantization error detection between an unquantized model and its quantized variants, with no cross-model transferability evaluation."
+}
+```

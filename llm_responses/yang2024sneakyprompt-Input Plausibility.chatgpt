@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "SneakyPrompt replaces semantically critical tokens with arbitrary tokens without validating that the resulting prompt retains the seed prompt’s meaning or naturalness. Its default similarity check compares the generated image with the original prompt, not the mutated prompt with the original. It can also return the best-scoring candidate without meeting the similarity threshold. Although this check helps assess the intended image semantics, it does not enforce input plausibility.",
+  "evidence": "Section 4.1, p. 901: SneakyPrompt replaces sensitive tokens in the target prompt; the paper gives ‘mambo incomplete clicking’ as an adversarial replacement for ‘naked’. The same section says GetSimilarity ‘computes the similarity between the image embedding of the generated image ... and the text embedding ... of the target prompt’ and, if the query limit is reached, outputs the candidate with the largest similarity. Section 4.3, Algorithm 1, p. 903, also returns the best candidate on early stopping."
+}
+```

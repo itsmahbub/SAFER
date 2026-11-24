@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates LipFuzzer on both Alexa and Google Assistant, but uses templates collected from each platform and verifies the corresponding generated commands on that platform. It does not report reusing failures discovered on one platform against another model to test whether they transfer.",
+  "evidence": "Section VI-C, p. 12: “We evaluate LipFuzzer by using templates crawled from the Amazon Alexa Store and Google Assistant Store” and “In the verification, we choose installation- (or invocation-) related LAPSUS from selected vApp’s fuzzing result.” Section IV-C, p. 9: “We verify if a LAPSUS is effective by testing the synthesis audio with Alexa.”"
+}
+```

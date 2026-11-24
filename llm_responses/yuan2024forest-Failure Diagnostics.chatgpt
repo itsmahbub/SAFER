@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The paper analyzes discovered errors and links a subsequent model weakness to the fine-tuning process: transformations producing fewer error-triggering inputs receive less weight in the point-wise loss, while optimization for other transformations can conflict with them. It tests a remedy that weights transformations separately. This diagnosis concerns weaknesses introduced or exacerbated by fine-tuning, not the root causes of all original model errors.",
+  "evidence": "Section 8.2.2, p. 1614: For approximately 30% of transformations, fine-tuning loss increased substantially; after checking their generated inputs, the authors found that those transformations 'generate fewer ETIs (and hence contribute less to the overall loss).' The paper explains that fine-tuning is 'dominated' by transformations generating more ETIs, while noting that increased loss does not always mean increased attack success. Section 8.3, p. 1614, separately computes loss for each transformation; Table 5 reports lower maximal random attack success rates with this approach than with standard fine-tuning."
+}
+```

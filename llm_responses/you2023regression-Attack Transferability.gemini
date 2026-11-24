@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate whether the generated fault-inducing inputs transfer to separate target models. DRFuzz is evaluated strictly on the specific model pairs (prior version M1 and regression version M2) across four regression scenarios, using prediction disagreement as the differential oracle during fuzzing, and does not assess cross-model attack transferability post-hoc.",
+  "evidence": "Section IV-A1 ('Subjects', p. 87) and Section IV-B ('Experiment Results', pp. 89–90) evaluate the approach exclusively on the designated subject pairs (LeNet-5 on MNIST, VGG16 on CIFAR10, AlexNet on Fashion-MNIST, and ResNet18 on SVHN) and their respective evolved versions without evaluating transferability to other models."
+}
+```

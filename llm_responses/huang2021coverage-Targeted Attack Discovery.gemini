@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TESTRNN performs untargeted exploration aimed at maximizing structural coverage metrics (boundary coverage, step-wise coverage, and temporal coverage). Defect discovery (identifying adversarial samples) is defined as finding any test input within a given distance threshold that yields an inconsistent prediction or misclassification (i.e., $\\phi(x) \\neq \\phi(x')$), rather than steering test generation toward a specific attacker-chosen target label or predefined attack objective.",
+  "evidence": "Section VI-C, 'Test Set Evaluation', page 7: 'A test case $x'$ is said to not pass the oracle if (1) $x'$ is within the norm-ball of some known sample $x$, i.e., $||x-x'||_2 \\le r_{oracle}$, and (2) $x'$ has a different classification from $x$, i.e., $\\phi(x) \\neq \\phi(x')$.' Also in Algorithm 1, Line 9 on page 6: 'if $||orig(x) - x'||_2 \\le r_{oracle}$ and $\\phi(x) \\neq \\phi(x')$ then $T_{adv} \\leftarrow T_{adv} \\cup \\{x'\\}$'."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs (LAPSUS voice commands) discovered on one model or platform transfer to trigger failures on separate target models. Fuzzing and verification are performed directly with respective platform datasets (Amazon Alexa and Google Assistant) without cross-model transferability testing.",
+  "evidence": "Section VI-C1 ('Experiment Setup', p. 12) states: 'We evaluate LipFuzzer by using templates crawled from the Amazon Alexa Store and Google Assistant Store. For Amazon Alexa Store, we acquired a seed template dataset of 98,261 voice commands from 32,892 vApps. For Google Assistant Store, we gathered 2,328 vApps with 9,044 voice commands.' Verification is conducted on the same platform from which the seeds were gathered without cross-model transfer testing."
+}
+```

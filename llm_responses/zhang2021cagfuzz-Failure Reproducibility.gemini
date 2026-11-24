@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CAGFuzz synthesizes adversarial test inputs using an Adversarial Example Generator (AEG) based on CycleGAN generators, which output continuous floating-point tensors. The paper does not mention or implement any input format constraints—such as clipping to valid pixel intensity bounds or rounding to discrete integer pixel values in [0, 255]—on the generated adversarial examples before feeding them into the target models or adding them to the processing pool.",
+  "evidence": "In Section 3.2.2 ('Training Adversarial Example Generator') and Section 3.3 / Algorithm 1 (Page 6), the adversarial examples are synthesized directly via the generator functions of CycleGAN (`data = AEG(parent)`) and fed directly to the DNN (`cov = DNNFeed(data)`) without any clipping, integer rounding, or serialization format constraints."
+}
+```

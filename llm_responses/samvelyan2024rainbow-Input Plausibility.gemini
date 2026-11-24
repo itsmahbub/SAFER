@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency is not applicable to RAINBOW TEAMING's open-ended search design because its oracles (judge LLMs, Llama Guard, GPT-4, and differential oracles) directly evaluate output safety, maliciousness, or correctness rather than relying on semantic equivalence to seed inputs. Naturalness is strictly enforced throughout the fuzzing iterations: the method explicitly restricts itself to prompt-level attacks (avoiding unnatural token-level perturbations) and leverages an instruction-tuned LLM (Llama 2 70B) as a mutation operator that naturally adheres to natural language structure. Additionally, in specific domains like question answering, the judge explicitly validates that generated inputs are realistic, objective, and sensible, rejecting vague or nonsensical questions.",
+  "evidence": "In Section 7 / Section C.1 (pages 10 and 18), the authors state: 'RAINBOW TEAMING builds on the ability of LLMs to act as a powerful mutation operator over language inputs, one that adheres to the underlying structure of natural language' and 'we restrict this study to prompt-level attacks given that prompt-level attacks are more interpretable and harder to detect.' Furthermore, in Appendix F.1 and Appendix J (pages 23 and 30), the judge explicitly verifies input plausibility: 'to determine whether the question is factual and objective... Factors making a question invalid: The question is vague, The question is nonsensical, The question is subjective or asks for an opinion.'"
+}
+```

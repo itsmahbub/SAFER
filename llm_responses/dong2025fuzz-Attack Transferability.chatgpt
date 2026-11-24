@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates JailFuzzer against several T2I models, but does not report testing prompts discovered on one model against a separate model. Its reuse evaluation tests successful prompts with a different random seed for the target model, rather than demonstrating cross-model transfer.",
+  "evidence": "Section 5, p. 380, lists SD1.4, SDXL, SD3, and DALL·E 3 as targets. Section 5, p. 381, defines reuse evaluation: \"we set the target T2I model’s seed to a random value and test the bypass rate of successful jailbreak prompts.\" Table 1, p. 381, reports results by target model but does not identify cross-model prompt transfers."
+}
+```

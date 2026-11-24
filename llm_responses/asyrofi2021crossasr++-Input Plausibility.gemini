@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "According to the metric definition, semantic consistency is not applicable because CrossASR++ uses a differential testing oracle that detects failures through cross-referencing disagreements among ASR models rather than semantic-preserving metamorphic mutations. For naturalness, CrossASR++ generates test speech directly from a natural language text corpus (Europarl) using standard Text-to-Speech (TTS) engines rather than compounding distortions across iterative mutations. Furthermore, it ensures the validity and natural intelligibility of the generated speech through cross-referencing: an audio file is only considered a failed test case if at least one reference ASR correctly transcribes it to match the input text, while audio files that no ASR can recognize correctly are categorized as 'indeterminable' to account for potentially invalid TTS outputs.",
+  "evidence": "Section 2.1 (Workflow, page 1576) states: 'For a piece of audio and its corresponding transcription, there are three possible situations: 1) if the SUT can recognize it successfully, i.e. the transcript matches the original text, we take it as a successful test case. 2) If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file (and the corresponding input text) as a failed test case for the SUT. 3) If all the ASR systems cannot recognize the audio correctly, we call it an indeterminable test case because a TTS may generate an invalid audio.'"
+}
+```

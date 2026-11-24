@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz performs untargeted exploration aimed at triggering prediction deviation or inconsistency. Specifically, an adversarial input is identified whenever the mutated input's prediction label differs from the original input's prediction label ($c' \\neq c$). The optimization objective maximizes the confidence of the top $k$ classes relative to the original class to cross the decision boundary into any of those classes, rather than steering toward a specific predefined target class or chosen attacker goal.",
+  "evidence": "Section 3.1, page 3: 'If the mutated input $t'$ and the original input $t$ are both fed to the CNN but classified to be of different class labels, we treat this as an incorrect behavior and $t'$ to be one of the adversarial inputs.' Also, Section 3.2, page 4: 'In the first part $\\sum_{i=0}^k c_i - c$, $c$ is the original class label of the input, $c_i (i = 0, ..., k)$ is one of top $k$ class labels with confidence just lower than $c$. Maximizing the first part guides the input to cross the decision boundary of the original class and lie in the decision space of top $k$ other classes.'"
+}
+```

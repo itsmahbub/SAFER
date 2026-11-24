@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepHunter applies image transformations to pixel values and pixel positions, using a 255-scale constraint to limit changes. The paper does not state that it clips pixel values or rounds them to integer precision, nor does it demonstrate that failures persist after saving and reloading images. Its perturbation bounds aim to preserve image semantics, not enforce serialization constraints.",
+  "evidence": "Section 3.2.2, p. 149: “Pixel Value transformation changes the pixel values while Affine transformation (AF) moves the pixels of the image.” Section 3.2.2, p. 150: “we use L0 and L∞ to constrain the pixel-level changes”; Equation 1 bounds L∞ by 255 or β × 255. Section 3.1, p. 149, Algorithm 1 runs the DNN on mutated tests and adds failed tests to a set, without describing a save-and-reload check."
+}
+```

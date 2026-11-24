@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DLFuzz relies on the original and mutated images retaining the same identity when interpreting a prediction change as a failure. It limits the L2 distance from each retained mutant to the original input, rather than just to its immediate parent, addressing cumulative drift. The authors also report checking the generated adversarial images for identity changes. A limitation is that the pseudocode applies the distance condition to seed retention, not explicitly to every adversarial output.",
+  "evidence": "Section 3.2, Algorithm 1, p. 741: 'l2_distance = distance(x′, x)' and a mutant is added to the seed list only if coverage improvement is desired and 'l2_distance is small.' The text says the desired distance is 'less than 0.02' to ensure imperceptibility. Section 4.3, p. 742: 'We checked all the 366 adversarial inputs' and 'haven’t found any adversarial inputs that have already changed their identities after mutation.'"
+}
+```

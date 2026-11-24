@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Sensei generates variants using feedback from the model being trained and uses them for data augmentation. Although the paper evaluates multiple models, it does not report applying failures discovered on one model to separate target models to measure transferability.",
+  "evidence": "Section 3.2, pp. 1150–1151: Sensei finds the variation that 'challenges M the most' and uses it for training; 'data generation and augmentation happen on-the-fly during training.' Section 5.3.2, pp. 1153–1154, reports robust accuracy for models trained with different augmentation strategies, rather than cross-model transfer of discovered failures. Section 6, p. 1157: 'Our approach does not require multiple models.'"
+}
+```

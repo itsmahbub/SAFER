@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "TESTRNN mutates continuous inputs (MNIST images and UCF101 video frames) in their continuous intermediate/raw representations. For MNIST, it only partially enforces format constraints in the normalized representation by keeping values within [0, 1] ('round off the decimals around 0 and 1 to make the pixel value stay within the value range'), without enforcing integer discretization (e.g., discrete 8-bit integer levels in [0, 255]) to guarantee that perturbations survive denormalization and serialization to disk. For UCF101, Gaussian noise is added to raw video frames without enforcing format constraints. There is no evaluation of failure persistence after saving and reloading.",
+  "evidence": "Page 8, Section VII-A (Experimental Setup), Subsection 3 (Input Mutation): 'For MNIST model, we add Gaussian noise to input image and round off the decimals around 0 and 1 to make the pixel value stay within the value range... For UCF101 model, we add Gaussian noise to the original video frames instead of the feature inputs to the LSTM layer.'"
+}
+```

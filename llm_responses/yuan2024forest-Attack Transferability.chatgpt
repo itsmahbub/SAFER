@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper tests multiple DNNs but does not report reusing error-triggering inputs found on one model against separate target models. Its shared transformations can trigger errors across ImageNet models, but that does not establish that the same generated inputs fail across models.",
+  "evidence": "Section 6, p. 1610: “For ImageNet DNNs, we generate 1944 perception-based transformations that can trigger mis-predictions on all of them.” Section 7.1.1 and Algorithm 1, p. 1611, describe testing “for each tested DNN” with a single “Tested DNN: f” and recording a mutant as an ETI when it triggers a mis-prediction."
+}
+```

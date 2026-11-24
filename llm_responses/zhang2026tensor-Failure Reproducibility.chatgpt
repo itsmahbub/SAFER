@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The fuzzer mutates continuous input tensors and clamps them to specification-defined perturbation bounds, but the paper does not state that these bounds enforce image-format ranges or integer pixel precision. It also does not report saving and reloading counterexamples to verify that violations persist. Specification projection alone therefore does not establish serialization reproducibility.",
+  "evidence": "Section 4.3, Algorithm 4, p. 1325, represents mutated inputs as real-valued tensors and projects them to specification bounds. Section 4.3, “Hard Constraint Projection,” p. 1326: “For box constraints, the projection is an element-wise clamp”; for ℓ∞ constraints, “the perturbation is clamped relative to the original input.” Section 4.4, Algorithm 5, p. 1326, collects counterexample tensors directly after inference."
+}
+```

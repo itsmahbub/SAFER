@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The proposed jailbreak case generation method steers exploration toward a broad category of security-violating behaviors (jailbreak attacks) by initializing with jailbreak query seeds and using prompt rewriting guided by neuron coverage increases. However, it does not target specific, fine-grained attacker-chosen objectives, nor does it employ an oracle that evaluates whether the generated output satisfies a specific predefined malicious task or functionality beyond general jailbreak success.",
+  "evidence": "Section V-C ('Jailbreak Case Generation', page 11) states: 'Setup: We use Llama-2-7b-chat as the target model, initializing with five jailbreak queries as seeds. Over five iterations, GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach... These results confirm that coverage gains effectively guide query generation toward unexplored areas, increasing the number of successful jailbreak cases and enhancing robustness testing for LLMs.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "RobOT's FOL-guided fuzzer seeks prediction changes and test cases useful for robustness retraining. It accepts a changed label without requiring a particular attacker-chosen target label or a specific safety or security failure.",
+  "evidence": "Section III-E, p. 305: “The idea is to guide perturbation towards changing the original label ... whilst increasing the FOL value.” The paper also states: “we add x′ to the fuzzing result if it satisfies the check and has a different label with the original seed x.” Algorithm 3 checks whether c′ != c₁ rather than comparing the output with a specified target label."
+}
+```

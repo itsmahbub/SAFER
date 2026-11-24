@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper uses GPT-4-based prompt rewriting to iteratively mutate jailbreak queries over five rounds, selecting the candidate with the highest coverage increase as the seed for the next round. While LLM-based rewriting naturally maintains fluent and plausible phrasing between successive mutation steps, the method does not constrain or validate semantic consistency or naturalness relative to the original seed queries across iterations, allowing potential cumulative semantic drift over rounds.",
+  "evidence": "Section V-C, Page 11: \"Over five iterations, GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.\""
+}
+```

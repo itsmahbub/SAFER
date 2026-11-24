@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate whether fault-inducing inputs generated for one QA system transfer to or cause failures in other target models. Each evaluated QA system is tested independently on its respective datasets without evaluating cross-model transferability.",
+  "evidence": "Section 4.2.2 ('QA systems', page 8) and Section 5 ('Result Analysis', pages 8–11) describe testing four distinct QA systems (UnifiedQA, ALBERT, DrQA, and MARL) across different datasets, but tests generated for one system are never evaluated on another to check for transferable failures."
+}
+```

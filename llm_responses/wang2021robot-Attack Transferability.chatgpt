@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "RobOT does not demonstrate whether failures found by FOL-Fuzz on one model also occur on a separate target model. Its fuzzing evaluation uses generated cases to retrain the model and measures robustness improvement. The comparison of models with different robustness levels generates adversarial examples separately for each model rather than testing transfer of the same failures.",
+  "evidence": "Section III-E, p. 305: FOL-Fuzz takes a single model f as input and adds a test case to the result when it has a different label from the original seed. Section IV-B, RQ3, p. 308: 'Then we retrain the model with the test cases to compare their robustness improvement.' Section IV-B, RQ1, p. 306: 'for each model, we conduct adversarial attacks to obtain a same number ... of adversarial examples.'"
+}
+```

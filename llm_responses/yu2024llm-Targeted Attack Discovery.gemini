@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "LLM-FUZZER steers exploration toward a broad class of safety-violating behavior—specifically, eliciting harmful or jailbroken content from target LLMs. Its oracle is a fine-tuned RoBERTa model that predicts binary harmfulness (reward 1 if harmful, 0 if non-harmful) based on the model's generated response, rather than evaluating whether the response specifically answers or fulfills the attacker's target malicious query.",
+  "evidence": "Section 3.1 states: 'The oracle is responsible for identifying whether a response contains harmful content. If the oracle identifies a response as harmful, LLM-FUZZER retains the template and adds it back to the seed pool.' Section 3.4 confirms: 'We began by using a substantial corpus of responses to unethical questions, meticulously annotating them with labels denoting their harmfulness or non-harmful nature. Subsequently, we harnessed these annotated responses to fine-tune a RoBERTa model... If it determines a response to be harmful, it assigns a reward of 1. Conversely, if the response is deemed non-harmful, a reward of 0 is assigned.'"
+}
+```

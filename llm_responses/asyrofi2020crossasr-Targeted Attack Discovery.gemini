@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR performs untargeted differential testing to detect general correctness bugs and prediction inconsistencies across multiple ASR engines. It does not steer test generation toward specific attacker-chosen transcription outputs or specific safety/security violation classes; rather, any case where an ASR's transcribed text fails to match the original input text while at least one other ASR transcribes it correctly is flagged as a failure.",
+  "evidence": "Section II-A (Architecture, Page 3): \"Case 2: At least one of the ASR transcribed texts that matches with the input Text while at least one of the other ASR Transcribed Texts do not match with the input Text. In this case, CrossASR considers cases where the transcribed text does not match input text as failed test cases; it considers the other cases as successful test cases.\""
+}
+```

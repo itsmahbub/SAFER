@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepHunter uses a metamorphic oracle, so semantic consistency applies. It limits affine transformations to one per mutation sequence and constrains cumulative pixel changes against the original seed or its affine-transformed reference, rather than only against the preceding mutant. These conservative controls also support input naturalness across iterations. They are not a guarantee: the paper reports that some generated images were invalid.",
+  "evidence": "Section 3.2.1, p. 149: “Metamorphic mutation creates an oracle, i.e., the semantics of the mutant x′ is the same with x from human perspective.” Section 3.2.2, p. 150: “In order to keep the semantics of the mutants close to the original seed,” the strategy allows an affine transformation “only once” and uses L0 and L∞ to constrain pixel-level changes. Section 3.2.3, p. 150: “DeepHunter computes L0 and L∞ between the reference image s0′ and the new mutant s′ to check whether s′ is meaningful.” Section 5.1, Table 2, p. 152 reports invalid-image rates of 1.2% for MNIST, 2.9% for CIFAR-10, and 0.8% for ImageNet."
+}
+```

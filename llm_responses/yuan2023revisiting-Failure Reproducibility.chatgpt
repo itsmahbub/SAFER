@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The NLC-guided fuzzing evaluation uses image-level transformations, including pixel-level brightness and contrast changes. Its validity check limits mutation size, but does not explicitly enforce the image format's valid range and integer precision. The paper also does not demonstrate that failures persist after saving and reloading the mutated images.",
+  "evidence": "Section VI-B, Table IX, p. 1209 lists pixel-level operators as “contrast, brightness,” alongside affine and texture-level transformations. Section VI-B, p. 1209 states that is_valid() accepts a mutation if “the #changed-pixels is less than α× #pixels” or “the maximum of changed pixel value is less than β × 255.”"
+}
+```

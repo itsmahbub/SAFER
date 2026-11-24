@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DistXplore explicitly supports targeted attack discovery. It takes a specific source class $c$ and a predefined target class $c'$, steering test suite exploration using a genetic algorithm to minimize the distribution difference (MMD at the logits layer) between the generated test suite and training data of the target class $c'$. This directly guides the inputs to be classified as the specified target class (measured as `Error_target Rate`).",
+  "evidence": "Section 3.2, Page 6: 'Algorithm 1: Test generation\nInput : f: the target DNN, S_c: a seed test suite from class c, c': the target class, v: target distribution difference... For the goal of model evaluation, v is set as 0, i.e., to generate S_c that is statistically indistinguishable from the training data in c'.'\nSection 4.1.4, Page 7: 'For each class c, we run DistXplore multiple times (i.e., 9) by setting different target classes c' with Algo. 1.'"
+}
+```

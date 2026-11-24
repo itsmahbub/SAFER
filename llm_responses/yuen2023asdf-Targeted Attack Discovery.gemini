@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "ASDF performs untargeted exploration via differential testing. The testing objective is simply to find general transcription errors and prediction inconsistencies across ASR systems, where an ASR system's output fails to match the original input text. It does not guide the search toward specific attacker-chosen transcriptions or broader safety/security violation classes.",
+  "evidence": "Page 1, Section II (TOOL DESIGN): 'If there exists at least one system that can correctly transcribe the audio while a specific ASR system fails to do so, we say that a failed test case is uncovered for this specific ASR system.' and Page 2, Section IV (USAGE): 'A failed test case is defined as a specific text output from an individual ASR service that does not match its corresponding input text.'"
+}
+```

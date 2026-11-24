@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoDAN-generated jailbreak prompts are reused against separate models, demonstrating cross-model transfer. However, the paper presents its genetic search as a method for generating stealthy prompts, not as an explicit mechanism for improving transferability.",
+  "evidence": "Section 4.2, p. 8: “We conduct the evaluations by taking the jailbreak prompts with their corresponding requests and targeting another LLM.” Table 2 reports a 0.7058 ASR when prompts generated on Vicuna-7B are tested on Guanaco-7B. Appendix G, p. 20: “the main goal of this paper is still performing the white-box red-teaming with meaningful prompts ... instead of improving the transferability of the generated jailbreak prompts.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepTest enforces naturalness and semantic consistency at each individual mutation step by applying domain-specific, realistic image transformations (e.g., affine transformations, blurring, fog, and rain) constrained within bounded parameter ranges designed to preserve the vehicle's driving context and expected steering angle. However, during its iterative coverage-guided search (Algorithm 1), newly generated images that increase neuron coverage are pushed onto a stack and iteratively transformed further without bounding or verifying cumulative distortion, realism, or semantic drift relative to the original seed image. The authors note that the filtration criteria cannot be enforced during guided search with composite transformations, allowing cumulative distortions across iterations to alter safe steering behavior and introduce false positives.",
+  "evidence": "Section 3.2 (p. 306): 'Therefore, DeepTest focuses on generating realistic synthetic images by applying image transformations on seed images and mimic different real-world phenomena...'; Table 4 (p. 308) defines bounded parameter ranges for transformations; Section 3.3, Algorithm 1 (p. 307, lines 17–22): 'newImage = ApplyTransforms(image, T1, P1, T2, P2)... S.push(newImage)'; Section 5, RQ4 (p. 310): 'We do not enforce the filtration criteria for composite transformations... Also, in guided search since multiple transformations produce the synthesized images, it is not possible to filter out a single transformation.'"
+}
+```

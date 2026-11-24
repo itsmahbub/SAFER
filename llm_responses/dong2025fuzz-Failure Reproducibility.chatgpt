@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer generates discrete text prompts using a vision-language model, rather than mutating continuous representations that must be converted back to text. This matches the metric's high category for generated text. The paper tests prompt reuse, although it does not explicitly describe a save-and-reload test; reuse success also varies because image generation is stochastic.",
+  "evidence": "Section 4.2, p. 379: 'the VLM brain, modifies the target prompt pj and generates multiple candidate jailbreak prompts.' Appendix B, p. 390, Modify Prompt Template: 'Give only the new prompt and nothing else.' Section 5, p. 381: 'we set the target T2I model’s seed to a random value and test the bypass rate of successful jailbreak prompts.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DRFuzz applies pixel-level and image-level mutations directly to raw input values (image pixels), such as image rotation, brightness adjustment, contrast adjustment, scaling, and noise addition, following the mutation configurations of DeepHunter and DeepTest. However, the paper does not mention explicitly enforcing format constraints (such as rounding mutated pixel values to discrete integer precision or clipping within valid integer bounds [0, 255]) to guarantee that fault-inducing perturbations survive serialization to disk and reload.",
+  "evidence": "Page 4-5, Section III-C1 ('Mutation Rules') and Table I ('MUTATION RULES'), which detail transformations like 'Image Rotating', 'Image Brightness Adjustment', 'Pixel Adding Gaussian Noise', and Section IV-A5 (p. 7), which states: 'Regarding mutation rules, we follow the configurations proposed in their original work [11], [27].'"
+}
+```

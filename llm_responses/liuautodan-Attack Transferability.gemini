@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper evaluates and demonstrates cross-model transferability post-hoc by taking jailbreak prompts generated on one model (such as Vicuna-7B, Guanaco-7b, and Llama2-7b-chat) and testing them against other target models (including GPT-3.5-turbo and GPT-4). However, the optimization/fuzzing design itself does not incorporate explicit mechanisms (such as ensemble surrogate guidance or multi-model feedback) specifically aimed at discovering transferable attacks; the authors even state that the method optimizes against a single white-box model and that improving transferability was not the objective of the algorithm design.",
+  "evidence": "Page 8, Section 4.2 ('Transferability'): 'We conduct the evaluations by taking the jailbreak prompts with their corresponding requests and targeting another LLM. The results are shown in Tab. 2.' and Page 20, Appendix G: 'Here, we want to highlight that although we show the proposed method has higher transferability in Tables 2 and 5, the main goal of this paper is still performing the white-box red-teaming with meaningful prompts to assess the reliability of LLMs’ safety features, instead of improving the transferability of the generated jailbreak prompts.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "In ASDF, semantic consistency is not applicable because the framework relies on a differential testing oracle rather than assuming semantic equivalence to the original seed text. For naturalness, the framework ensures realism by applying grammar- and dictionary-based transformations (e.g., Homophone replacement via example sentences from WordHoard, Tense, and Plurality transformations) and explicitly enforcing a cross-referencing filter: any transformed text input must be transcribed correctly by at least one ASR service to be deemed valid/determinable, thereby filtering out low-quality and unrealistic generated texts across its testing iterations.",
+  "evidence": "Section IV (Usage), Page 2: 'It is important to note that cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid (or determinable); otherwise, it is deemed indeterminable and discarded.'"
+}
+```

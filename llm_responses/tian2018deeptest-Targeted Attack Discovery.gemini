@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepTest performs untargeted exploration. Its search process is guided solely by maximizing neuron coverage (rather than steering toward a specific target output or specific safety-violating failure class), and it detects bugs by identifying prediction inconsistencies or deviations that violate metamorphic relations.",
+  "evidence": "Section 3.3, page 307: Algorithm 1 guides exploration using 'covInc(newimage)', focusing on transformations that increase neuron coverage. Section 3.4, page 307 defines the oracle around metamorphic relation violations: '(theta_hat_i - theta_t_i)^2 <= lambda * MSE_orig', which flags general prediction deviations. Section 7, page 312 explicitly contrasts DeepTest with targeted attacks: 'By contrast, we systematically test a given DNN by maximizing neuron coverage and find a diverse set of corner-case behaviors.'"
+}
+```

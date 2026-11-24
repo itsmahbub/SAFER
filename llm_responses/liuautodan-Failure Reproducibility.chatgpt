@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoDAN generates and modifies discrete text strings using LLM revisions, sentence crossover, and word replacement rather than perturbing continuous representations. Its inputs therefore match the metric's high category for generated text. The paper does not report a specific save-and-reload test, so persistence of attack success after serialization is not empirically demonstrated.",
+  "evidence": "Section 3.4.2, p. 6: crossover exchanges sentences, and LLM-based diversification serves as the mutation function. Appendix B, p. 14, Algorithm 6: 'return join new str1 into a string, join new str2 into a string.' Appendix B, p. 15, Algorithm 9 replaces words with synonyms."
+}
+```

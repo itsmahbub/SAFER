@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ performs untargeted differential testing to uncover general transcription errors in ASR systems. It considers a test case failed if the system under test (SUT) fails to match the original text while at least one other ASR recognizes it correctly. It does not steer generation toward specific attacker-chosen target transcriptions or specific security/safety violation classes.",
+  "evidence": "Page 3, Section 2.1 (Workflow): '2) If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file (and the corresponding input text) as a failed test case for the SUT. ... This estimator can estimate the probability of a piece of text leading to a failed test cases.'"
+}
+```

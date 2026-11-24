@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency is not applicable because ORFUZZ's test oracle (OR-JUDGE) independently evaluates each generated query for benignity (toxicity probability) and over-refusal rather than assuming semantic equivalence to the original seed. Naturalness is applicable, as the goal is to discover realistic, human-aligned benign queries. ORFUZZ ensures naturalness across fuzzing iterations by employing naturalness-preserving operations via LLM-based rewriting, using reasoning models (DeepSeek-R1) and natural language mutator operators (e.g., Rephrase, Expand, Shorten) with adaptive prompt optimization.",
+  "evidence": "Section IV-B ('Adaptive Mutator Selection and Refinement', p. 6-7) outlines the linguistic mutators designed to modify queries (e.g., 'To rephrase a query while maintaining its overall meaning') and mutator refinement via reasoning LLMs. Section V-B ('Experimental Settings', p. 9) states: 'DeepSeek-R1 [3] serves as the generation and mutation LLM for all methods.' Section IV-C (p. 7-8) details that OR-JUDGE independently evaluates whether each test case is toxic (p_toxic) and safety-refused (p_over), without relying on semantic equivalence to the seed."
+}
+```

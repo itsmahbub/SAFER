@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LipFuzzer mutates voice command templates at discrete linguistic levels (pronunciation phonemes, vocabulary words, and grammar entities) and directly generates test inputs in serialized formats, converting them into audio recordings using Text-to-Speech (TTS) engines (e.g., Amazon Polly, Google Cloud TTS, and ESpeak) to evaluate physical voice assistant devices. Under the metric criteria, generating inputs directly in a serialized format, specifically including audio synthesized by a TTS engine, warrants a High rating.",
+  "evidence": "Page 9, Section V-A ('Speech Synthesis'): 'In order to work with real VA platforms, We generate voice command records to verify the effectiveness of fuzzing results. For machine-generated voice commands, we use two types of speech synthesis methods to generate LAPSUS... We use each vApp platforms' native speech synthesis tools: Amazon Polly [6] and Google Cloud TTS [9]. The second speech synthesis method is for vocabulary and grammar levels. We direct input fuzzing results generated with LipFuzzer to the above mentioned services and perform a Text-to-Speech conversion.'"
+}
+```

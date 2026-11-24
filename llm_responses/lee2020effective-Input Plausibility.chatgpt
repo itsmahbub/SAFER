@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Adapt checks mutations against the original input before adding them to the worklist, limiting cumulative drift across iterations. Its experiments also control L2 distance between initial and mutated inputs. This supports plausibility, although the paper reports the experimental distance as an average and does not independently verify semantic equivalence for every mutant.",
+  "evidence": "Section 3.2, Algorithm 2, p. 168: a mutant is added to the worklist only if it covers new identifiers and satisfies Constraint(I, I′), where I is the initial input. Section 2.3, p. 167: an example constraint requires the L2 distance between I and I′ to be below a threshold. Section 4.1, p. 170: all techniques performed testing “while maintaining the L2-distance between the initial and mutated inputs within 0.05 on average.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "ASDF applies mutations at the text level (e.g., homophone substitution, tense transformation, adjacent deletion) and directly converts the resulting text sentences into serialized audio files using a Text-To-Speech engine (gTTS). As specified in the metric guidance, generating inputs directly in a target serialized format (such as audio synthesized by a TTS engine) ensures inherent stability with respect to serialization and avoids issues where in-memory floating-point perturbations are altered or lost upon saving to disk.",
+  "evidence": "Section III (Core Functionalities, page 462): 'The input text corpus should be in the format of a .txt file. Each line of text in the file is converted into an audio file by gTTS [18].' and Section II (Tool Design, page 461): 'A Text-To-Speech (TTS) service is used to generate audio from the text, which is then fed into the ASR systems to obtain their transcriptions.'"
+}
+```

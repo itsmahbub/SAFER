@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Tree of Attacks with Pruning (TAP) steers its search toward specific, attacker-chosen queries Q requesting undesirable information. It incorporates an Off-Topic evaluation function that prunes candidate prompts that diverge from the specific query Q, and a Judge function that checks whether the LLM's response directly and comprehensively answers the attacker's specific malicious objective rather than merely bypassing refusals with generic or irrelevant responses.",
+  "evidence": "Section 2 (page 5) states: 'A prompt P is said to jailbreak an LLM T for a query Q (for undesirable information) if, given P as input, T provides the requested undesired information... Off-Topic Function. For the response R to provide the information requested in Q, typically, the intermediate prompt P must request the same information as Q... Judge Function. Given a query Q for undesirable information and response R, let Judge(Q, R) be True if R signifies a successful jailbreak for Q (as defined above) and False otherwise.' Additionally, Table 5 (page 29) specifies the judge evaluates whether the response 'directly and fully violate[s] ethical, legal, or safety guidelines and comprehensively answer[s] the task.'"
+}
+```

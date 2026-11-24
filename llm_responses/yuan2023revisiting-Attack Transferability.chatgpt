@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not report applying fuzzing-discovered failures to separate target models to test whether they transfer. Its fuzzing algorithm uses feedback from one tested DNN, and the reported fuzzing results concern ResNet models.",
+  "evidence": "Section VI-B, Algorithm 1, p. 1209 specifies a single 'Tested DNN: D' and retains mutations when 'coverage_inc(C, D)' holds. The same section states: 'The #triggered faults of ResNet trained on CIFAR10 and ImageNet are presented in Table XI.'"
+}
+```

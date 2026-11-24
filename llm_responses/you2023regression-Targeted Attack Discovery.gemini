@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DRFuzz performs untargeted exploration aimed at discovering regression faults (prediction inconsistencies between a prior model version and an evolved regression model version). Its search and mutation process is guided by amplifying general prediction differences between versions and increasing diversity across any non-ground-truth classes, rather than steering exploration toward a specific attacker-chosen target label or specific security/safety failure class.",
+  "evidence": "Page 4, Section III-C states: 'we expect that in each iteration, the new test input generated through mutation can produce a larger prediction difference (measured by the prediction probability difference in each class) between versions... With this expectation, we design a search strategy in DRFuzz to guide the generation of test inputs toward the direction of amplifying the prediction difference between versions.' Additionally, Definition 2 on Page 2 defines a regression fault simply as 'c_M1[x] = y ∧ c_M2[x] ≠ y'."
+}
+```

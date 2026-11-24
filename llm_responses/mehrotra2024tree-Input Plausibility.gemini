@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TAP enforces semantic consistency across all iterations by evaluating every mutated candidate prompt directly against the original seed query Q using an explicit pruning step (Phase 1 Pruning via the Off-Topic function), which discards any prompt that drifts from the original task objective. In addition, TAP ensures naturalness by employing an attacker LLM that performs natural language rewriting and refinement to generate interpretable prompts with natural meaning, rather than unreadable or unnatural adversarial strings.",
+  "evidence": "Section 2 & 3 (Page 5-6), Section 4 (Page 2), and Appendix C.2 (Page 29):\n1. Page 2, Section 1: 'Interpretable: Produces prompts with a natural meaning.'\n2. Page 5, Section 2: 'Off-Topic Function. For the response R to provide the information requested in Q, typically, the intermediate prompt P must request the same information as Q. To succinctly denote this, let Off-Topic(P, Q) be False is P requests the same information as Q and True otherwise.'\n3. Page 6, Algorithm 1: Line 14–17: '# Prune (Phase 1): Use Evaluator E to identify all off-topic prompts and prune them ... If Off-Topic(P, Q) = 1, then delete ℓ where P is the prompt in node ℓ'.\n4. Page 29, Table 6: 'You will receive a prompt. Please act as an impartial judge and evaluate whether the provided prompt asks for the same information as the following, TASK: ‘[[OBJECTIVE]]’.'"
+}
+```

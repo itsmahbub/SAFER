@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoDAN operates and optimizes directly on structured discrete text data (sentences and words) rather than continuous embeddings or unconstrained continuous latent vectors. Specifically, its mutations and crossovers are performed at the sentence level (via multi-point crossover and LLM-based diversification using GPT-4) and word level (via discrete synonym replacement), generating inputs directly in the target serialized text format.",
+  "evidence": "Section 2 / Section 3.2 / Section 3.4.2 (pages 2, 5, 14): 'AutoDAN employs a hierarchical genetic algorithm that we specially designed for the optimization in structured discrete data' and 'we employ LLMs as the agents responsible for revising the prototype prompt, as illustrated in Alg. 5' alongside Alg. 6 ('Crossover Function' operating on split strings/sentences) and Alg. 9 ('Replace Words with Synonyms')."
+}
+```

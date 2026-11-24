@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by characterizing the properties of the discovered failures. Rather than just reporting raw counts of error-triggering inputs (ETIs), it categorizes and analyzes failures according to the input transformations and semantic properties that induce them (erroneous properties, or EPs). It further analyzes failure relationships across different input structures and transformation types, discovering that ~50% of transformations exhibit mutual exclusivity (e.g., finding that mutually exclusive transformations for pixel-based failures primarily stem from style- and perception-based categories). However, the paper does not trace discovered failures to underlying model vulnerabilities such as biased/corrupted training data, spurious features, or overfitting.",
+  "evidence": "In Section 8.1 ('RQ2.1: The Mutual Exclusivity'), the authors evaluate failure properties across transformation structures: 'The mutual exclusivity is studied from two levels of granularity: 1) the types of transformations and 2) the transformations themselves... We report that for each transformation, (50 ± 4)% of the remaining transformations are mutually exclusive. For pixel-based transformations, their mutually exclusive transformations are mainly from other categories (i.e., style- and perception-based). In contrast, the mutually exclusive transformations of the other categories are evenly distributed among all categories' (p. 1613)."
+}
+```

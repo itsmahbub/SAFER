@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepTest performs transformations directly on raw image pixel values (such as brightness adjustment, contrast adjustment, rotation, shearing, translation, scaling, blurring, and rain/fog effects using OpenCV and Photoshop filters). However, the paper does not mention or explicitly enforce format constraints (such as clipping pixel values to [0, 255] or rounding after transformations), nor does it evaluate whether the detected failures persist after saving and reloading from disk.",
+  "evidence": "Section 3.2 (page 5-6) describes transformations applied directly to pixels: 'An image’s brightness can be adjusted by adding/subtracting a constant parameter β to each pixel’s current value... One can adjust an image’s contrast by multiplying each pixel’s value by a constant parameter α.' Section 4 (page 7, 'Image transformations') notes: 'we leverage seven different types of simple image transformations: translation, scaling, horizontal shearing, rotation, contrast adjustment, brightness adjustment, and blurring. We use OpenCV to implement these transformations [7].'"
+}
+```

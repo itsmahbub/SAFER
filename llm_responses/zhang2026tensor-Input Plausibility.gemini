@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The framework enforces semantic consistency and bounds across fuzzing iterations by anchoring mutated inputs to the immutable original seed input. Specifically, for box and $\\ell_\\infty$-ball robustness specifications, candidate inputs are projected and clamped relative to the original seed $x_0^{(b)}$ (stored immutably in the corpus), preventing perturbation drift across iterative mutation chains of arbitrary depth.",
+  "evidence": "Page 7, Section 4.3 ('Hard Constraint Projection'): 'For $\\ell_\\infty$-ball constraints, the perturbation is clamped relative to the original input $x_0^{(b)}$, stored immutably in the corpus: $\\tilde{x}^{(b)} = x_0^{(b)} + \\text{clamp}(\\tilde{x}^{(b)} - x_0^{(b)}, -\\varepsilon, \\varepsilon)$ (15). Anchoring to the original input preserves the $\\ell_\\infty$ invariant across mutation chains of arbitrary depth.'"
+}
+```

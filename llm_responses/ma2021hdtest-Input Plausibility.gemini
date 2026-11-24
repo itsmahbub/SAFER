@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "HDTest enforces input plausibility (naturalness and semantic preservation) by constraining perturbations relative to the original seed image. To guarantee that mutations remain imperceptible and preserve the original semantics, HDTest applies a distance threshold during fuzzing (e.g., normalized L2 < 1) relative to the original image, discarding any generated seeds that exceed this boundary.",
+  "evidence": "Section IV (HDTEST FRAMEWORK), Page 4: 'To ensure the added perturbations are within an “invisible” range, we set a threshold for the distance metric during fuzzing (e.g., L2 < 1). When generated images are beyond this limit, it is regarded as unacceptable and then discarded. This constraint can be modified by the user to achieve customized and adaptive performance control when using HDTest.'"
+}
+```

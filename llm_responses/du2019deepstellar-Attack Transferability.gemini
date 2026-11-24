@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates its coverage-guided testing approach on individual RNN models (MNIST-LSTM and MNIST-GRU) separately, reporting the unique adversarial samples and crashes found per model. It does not evaluate or test whether the fault-inducing inputs generated on one model transfer to or trigger failures in other models.",
+  "evidence": "Page 10, Section 6.5 (RQ4. Coverage-guided Testing): 'We use the prepared 100 original benign samples as the initial seeds, which are correctly predicted by both MNIST-LTSM and MNIST-GRU... Table 6 summarizes the obtained coverage results for different coverage criteria and the unique adversarial samples detected with the testing tools.'"
+}
+```

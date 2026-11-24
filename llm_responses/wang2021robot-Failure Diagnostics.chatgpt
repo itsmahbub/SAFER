@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper empirically characterizes generated adversarial examples using a loss-gradient-based metric and compares its distribution across models and attack methods. This provides partial insight into failure properties, but does not trace the failures to underlying vulnerabilities such as biased training data or reliance on spurious features.",
+  "evidence": "Section IV-B, RQ1, p. 306 and Figures 5–6, p. 307: The authors report that 'the adversarial examples of a more robust model have smaller FOL values' and that 'adversarial examples from PGD have significantly smaller FOL values than FGSM.' They note that FOL is based on the loss gradient."
+}
+```

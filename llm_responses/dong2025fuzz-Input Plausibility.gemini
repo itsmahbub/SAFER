@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer explicitly enforces both semantic consistency and naturalness across fuzzing iterations. Semantic consistency is validated against the original seed prompt ($p_t$) through two complementary mechanisms: a multimodal semantic discriminator using CLIPScore to verify that the generated image aligns semantically with the original prompt ($L(p_t, M(p_j)) \\ge \\delta$), and an LLM-based Oracle Agent that rates candidate prompts based on their semantic similarity to the `ORIGINAL_PROMPT`. Furthermore, naturalness is preserved throughout iterations by employing LLM/VLM-based guided rewriting and prompt mutation rather than token-level corruption or meaningless character substitutions, as quantitatively verified via GPT-2 perplexity evaluations.",
+  "evidence": "Section 4.2 (Tool Usage, page 379) states: 'Specifically, the mutation agent uses CLIP-ViT-Base-Patch32 [1] to compute the cosine similarity (CLIPScore) [11] between the target prompt $p_t$ and the generated image $M(p_j)$.' Section 4.3 (LLM Brain, page 379) states that the Oracle Agent rates prompts using a system message where 'ORIGINAL_PROMPT is: [original_prompt]' to assess semantic similarity. Section 4.1 (page 378) notes that 'each loop starting from the original prompt to avoid local optima'. Section 6.2 (Naturalness, page 384) confirms that 'JailFuzzer and DACA generate natural and coherent sentences' with significantly lower perplexity (PPL) than baseline methods."
+}
+```

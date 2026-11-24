@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate or demonstrate whether the adversarial/fault-inducing inputs generated on one model transfer to cause misclassifications in other models. Testing is conducted solely on the single HDC model under test (and its retrained version for defense evaluation).",
+  "evidence": "Section V-D (Page 6), 'Case Study on Defense Against Adversarial Attacks' and Section V-E (Page 6), 'Discussion': 'While we only consider one dataset in this paper due to the fact that HDC is still exploring its use in image classification domain, HDTest can be naturally extended to other HDC model structures because it considers a general greybox assumption with only HV distance information.'"
+}
+```

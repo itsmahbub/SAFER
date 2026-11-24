@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepCruiser applies transformations to audio signals, including waveform pitch shifts and volume changes, rather than mutating the ASR's extracted features. The paper does not specify amplitude clipping or other serialization-format constraints, nor does it demonstrate that failures persist after saving and reloading. Its transformation limits are intended to preserve human recognizability, not serialization fidelity.",
+  "evidence": "Section 6.1, pp. 12–13 and Table 1: DeepCruiser uses 'transformation operators to mimic the environment interference,' including 'Pitch-shift the waveform of the audio' and 'Randomly adjust the volume of the audio.' Section 6.1, pp. 13–14: it constrains transformations to ensure that 'audio seeds and the corresponding mutants sound the same to human beings.' Section 6.2, p. 14: DeepCruiser generates a new audio and checks it against the system; no save-and-reload check is described."
+}
+```

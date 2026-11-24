@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "FOL-Fuzz adds gradient-derived continuous perturbations to model inputs. The described algorithm checks distance from the seed but does not specify pixel-range clipping or integer rounding, nor does the paper demonstrate that failures persist after saving and reloading images. The exact input preprocessing is not stated.",
+  "evidence": "Section III-E, Algorithm 3, p. 305: “Let x′ = x′ + perb” and check “dis ≤ ε”. The accompanying text says the perturbation is calculated from the gradient by multiplying it by “a learning rate and a randomized coefficient (0.5 to 1.5)”. Section IV-A, p. 306: the evaluation uses four image classification datasets."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepXplore explicitly enforces domain-specific format constraints on the mutated inputs during gradient ascent. Specifically, it restricts pixel values to valid integer values within the range [0, 255] and rounds gradients to integers for discrete features, ensuring that the generated test inputs respect target format constraints.",
+  "evidence": "Section 3 (Page 6): 'We further add domain-specific constraints (e.g., ensure the pixel values are integers within 0 and 255 for image input) to make sure that the modified inputs still represent real-world images.' Section 4.2 (Page 8): 'For example, for a generated test image x the pixel values must be within a certain range (e.g., 0 to 255)... For discrete features, we round the gradient to an integer.'"
+}
+```

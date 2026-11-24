@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The testing method performs untargeted exploration. A DNN error is defined simply as any mis-prediction or prediction change resulting from mutating an input with a transformation (e.g., metamorphic testing checking whether the model's prediction changes between the original input and its mutated variant), without steering the search toward a specific attacker-chosen target label or predefined failure class.",
+  "evidence": "Page 1, Section 1: 'given an input x and a transformation t (e.g., rotation), a DNN error is detected if the DNN’s prediction for a slightly mutated input x' = t(x) changes.' and Page 3, Section 2.1, Definition 2: 'If applying a transformation t to a DNN’s input x can trigger mis-predictions (i.e., the DNN has different predictions for x and t(x)), the DNN is erroneous to the input property targeted by t.'"
+}
+```

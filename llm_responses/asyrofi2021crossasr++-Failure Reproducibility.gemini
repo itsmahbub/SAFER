@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CrossASR++ generates test inputs directly in a serialized format by using Text-to-Speech (TTS) engines to synthesize audio files from text, which are saved to disk and fed into ASR systems. As defined in the metric, generating inputs directly in a serialized format (such as audio synthesized by a TTS engine) ensures high failure reproducibility.",
+  "evidence": "Page 3, Section 2.1 (Workflow): 'Then, TTS is used to generate an audio file for each piece of selected text (Line 9). In the next step, we use all ASR systems (including the System Under Test (SUT)) to convert the audio files back to texts (Line 11), and then we perform cross-reference (Line 12).'"
+}
+```

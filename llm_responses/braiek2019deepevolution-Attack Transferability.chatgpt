@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not report applying failures discovered on one model to a separate target model to test whether they transfer. Its comparison of an original model with its quantized version detects differences introduced by quantization, rather than demonstrating that the same failure carries over across models.",
+  "evidence": "Section V-A, p. 456: “For each dataset (i.e., MNIST and CIFAR-10), we took, respectively, the official open-source implementation of Tensorflow models, LeNet and CifarNet.” Section V-D, p. 457: The evaluation examines “difference-inducing inputs that expose potential quantization defects” and counts inputs that “induce a difference between the DNN’s outcomes.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The classification robustness oracle compares mutants with the original label, and the fuzzer controls cumulative distortion by projecting every mutant into its specification-defined feasible region. For ℓ∞ specifications, this region is explicitly anchored to the immutable original input, even across repeated mutations. This supports plausibility under the metric’s original-seed perturbation-control criterion. The paper does not independently validate semantic equivalence or visual realism, and the protection depends on the supplied bounds.",
+  "evidence": "Section 4.3, p. 1326: “For ℓ∞-ball constraints, the perturbation is clamped relative to the original input x₀, stored immutably in the corpus” and “Anchoring to the original input preserves the ℓ∞ invariant across mutation chains of arbitrary depth.” Section 4.4, p. 1327: the experiments evaluate “top-1 (classification) robustness,” flagging a violation when the predicted class differs from the label."
+}
+```

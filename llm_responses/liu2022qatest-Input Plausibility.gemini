@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "QATest relies on metamorphic relations that assume semantic equivalence between transformed questions and seed questions, and it employs ROUGE-1 filtering and perplexity guidance to preserve quality and naturalness. However, as defined in Algorithm 1, the quality check (ROUGE-1) is evaluated strictly between the current seed in the batch and the newly mutated question (`quality_score <- Rouge1(s, s')`), rather than against the initial/original seed. Since mutants are added back to the seed pool and can undergo multiple successive rounds of transformation (up to 11 iterations as shown in Figure 4), this step-by-step constraint does not account for cumulative semantic distortion and drift across iterations.",
+  "evidence": "Page 4, Section 3.1, Algorithm 1 (Lines 4-7): 'for s ∈ batch_seed do s′ ← genTransData(T, s, max_try); quality_score ← Rouge1(s, s′); if quality_score > τ then // acceptable D.append(s′);'; and Page 10, Section 5.3, Figure 4: 'The number of transformations applied on each test case and the corresponding failed test rate on UnifiedQA system and BoolQ dataset' (showing test cases with up to 11 iterations)."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz searches for prediction inconsistencies and increased neuron coverage, rather than an attacker-chosen output or a specific safety-violation class. Its optimization promotes the top-k alternative labels, but these are selected by model confidence, and the oracle accepts any changed class label.",
+  "evidence": "Section 3.1, p. 740: “If the mutated input t′ and the original input t are both fed to the CNN but classified to be of different class labels, we treat this as an incorrect behavior.” Section 3.2, p. 741: “Maximizing the first part guides the input to cross the decision boundary of the original class and lie in the decision space of top k other classes.”"
+}
+```

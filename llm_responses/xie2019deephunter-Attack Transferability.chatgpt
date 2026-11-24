@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter fuzzes individual models and does not report whether failures found on one model also cause failures on another. Its quantization experiment compares an original model with its quantized version to find prediction disagreements, not failures shared across independently trained models.",
+  "evidence": "Section 6, p. 155: “DeepHunter is a grey-box testing technique focusing on a single DNN model.” Section 4, p. 152: “we allocate 10 hours for test generation on each original unquantized model.” Section 3.2.1, p. 149: quantization error detection checks whether “the prediction of a test is correct in one model but incorrect in the other.”"
+}
+```

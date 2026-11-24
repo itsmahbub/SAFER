@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper performs mutations directly on raw input values (image pixels) using image manipulation libraries (OpenCV, Pillow, and NumPy) by shifting colors/lightness in HSL space and overlaying segmented image regions onto base images. However, the paper does not explicitly describe enforcing input format constraints (such as explicit clipping to [0, 255] or rounding to integer precision), nor does it explicitly discuss saving the generated test inputs to disk in a standard serialized format to verify that failure-inducing perturbations persist after serialization.",
+  "evidence": "Section 4.1 (page 5) states: 'We implemented each mutation using Numpy [13] along with OpenCV for Python [4] and Pillow [6], two common image processing libraries for Python.' Section 4.2.1 (page 6) describes color mutations directly on pixel values: 'To affect the color change, we manipulate the color in the HSL color space... Specifically, if the average lightness of the vehicle is over 100, then all pixels with a lightness value over 100 have their lightness decreased by a random amount between 20 and 50.' Section 4.3.1 (page 7) describes object insertion directly on raw image coordinates: 'When adding the entity, the mutation takes the isolated portion of the image and overlays it at the same pixel coordinates on the base image.'"
+}
+```

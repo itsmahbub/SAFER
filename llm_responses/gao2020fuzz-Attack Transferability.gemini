@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate attack transferability across models. Sensei generates augmented data on-the-fly during training for each specific model using that model's own loss (or neuron coverage) feedback, and evaluates the resulting robust accuracy on test sets independently per model. At no point are the fault-inducing variants generated for one model evaluated against separate target models to see if failures transfer.",
+  "evidence": "Section 6 (Related Work, page 12) explicitly states that 'DeepXplore [24] generates test inputs that lead to exhibit different behaviors by different models for the same task. Our approach does not require multiple models.' Throughout Section 4 and Section 5, each model is trained and evaluated individually on standard test sets without any cross-model evaluation of discovered perturbations."
+}
+```

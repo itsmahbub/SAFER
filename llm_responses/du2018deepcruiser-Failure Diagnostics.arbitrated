@@ -1,0 +1,22 @@
+**Verdict: Low.** The paper reports the failures DeepCruiser finds only in aggregate. Its one analysis linking failures to model internals (RQ2) works as empirical validation of the coverage criterion. That falls under design justification, which the coding guidance excludes as failure diagnostics.
+
+**Fuzzing results are reported only as aggregate WER.** The RQ4 results (Fig. 8) give only the average Word Error Rate for each abstraction configuration, ranging from 7.7% to 21.5%. The paper does not analyse the failing inputs themselves. It never examines:
+- which metamorphic transformations or transformation categories (VRT/SRT/CRT/UAT) cause failures;
+- which words, phonemes or acoustic conditions the model mis-transcribes;
+- whether failures cluster in particular abstract states or regions;
+- any underlying cause, such as training-data gaps, sensitivity to noise or pitch, or distribution shift.
+
+**The RQ2 analysis is closer to criterion validation than to failure diagnosis.** This is the strongest case for Medium, and Evaluator A relies on it. RQ2 correlates WER with the Jaccard index of abstract-state coverage relative to the seed, which on its face is a correlation with a model-internal signal. However:
+- The paper states RQ2's aim as evaluating "whether the testing criteria can help to find potential defects". Its conclusion is that "by improving BSC coverage, more states are covered and more erroneous behaviors would potentially be captured."
+- The analysed inputs are 10,000 randomly transformed audios, not the failures discovered by the coverage-guided fuzzer.
+- The finding says nothing about why the model fails or which weakness is exploited. It only says failing inputs drive the RNN through states different from the seed's, which mainly supports using coverage as a guidance signal.
+
+**Assessment of the two evaluators.** The paper does contain an internal-signal correlation, so Evaluator A's Medium reading is defensible. Under the coding guidance, though, I agree with Evaluator B: this analysis is criterion justification rather than diagnostic characterisation of the discovered failures.
+
+```json
+{
+  "value": "Low",
+  "why": "The failures DeepCruiser discovers are reported only as aggregate average WER per abstraction configuration (RQ4, Fig. 8). There is no breakdown by transformation type, error pattern, transcription content, acoustic property, or abstract-state region, and no attempt to explain why the ASR fails. The RQ2 correlation between Jaccard state similarity and WER uses randomly transformed inputs rather than fuzzer-discovered failures. Its stated purpose is to validate that the coverage criterion helps find defects ('By improving BSC coverage... more erroneous behaviors would potentially be captured'). That is design justification of the testing criterion, which the coding guidance excludes, rather than diagnostic characterisation of the failures. The paper therefore reports failures without meaningful diagnostic insight.",
+  "evidence": "Section 7.5 / Fig. 8 (pp. 18–19): only average WER per configuration is reported ('Fig. 8 shows the average WER of generated audio under different abstraction configurations'). Section 7.3 (p. 17): 'we aim to evaluate whether the testing criteria can help to find potential defects and issues in RNNs'; Answer to RQ2 (p. 18): 'By improving BSC coverage, more states are covered and more erroneous behaviors would potentially be captured.'"
+}
+```

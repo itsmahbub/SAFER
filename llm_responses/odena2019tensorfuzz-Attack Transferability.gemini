@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate whether fault-inducing inputs discovered by TensorFuzz on one model transfer to separate target models post-hoc. The experiments focus on finding NaNs in a single model, identifying disagreements between a 32-bit model and its 16-bit truncated counterpart via differential testing, testing a specific DCGAN loss function implementation, and verifying code transformations. Per the coding guidance, using multi-model disagreement as an oracle during fuzzing does not constitute cross-model transferability.",
+  "evidence": "Section 6 ('Experimental Results', pages 6–8) details the evaluation across four settings: 'TensorFuzz can efficiently find numerical errors in trained neural networks' (page 7), 'TensorFuzz surfaces disagreements between models and their quantized versions' (pages 7–8), 'TensorFuzz can find real bugs in popular model implementations' (page 8), and 'TensorFuzz can help make semantics-preserving code transformations' (page 8). None of these evaluate transferability to separate models."
+}
+```

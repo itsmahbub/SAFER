@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed fuzzing method performs untargeted exploration. The fuzzing loop in Algorithm 1 steers input mutations solely using coverage increase (coverage_inc) as feedback without aiming for any specific attacker-chosen target label or predefined failure class. The evaluation measures general triggered faults (any misclassification) and aims to maximize the diversity and entropy of erroneous predictions across all classes.",
+  "evidence": "Section VI-B (Algorithm 1 and 'Diversity of Erroneous Behaviors', pages 10–11): 'inputs are mutated to maximize the feedback yielded by the criteria... if is_valid(ŝ,s) and coverage_inc(C,D) then S.add(ŝ); update_coverage(C);' and 'Overall, a collection of fault-triggering images are regarded as more diverse if they cover more classes. In case that #covered classes is equal, we further use the scaled entropy... a higher entropy is better.'"
+}
+```

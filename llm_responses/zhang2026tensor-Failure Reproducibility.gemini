@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper operates on continuous floating-point tensor representations of inputs in $\\mathbb{R}^{B \\times D}$ and partially enforces format constraints by clamping/projecting mutated candidates to specification-defined continuous bounds (e.g., box constraints $[l, u]$ or $\\ell_\\infty$-balls $[-\\varepsilon, \\varepsilon]$). However, it does not enforce full input format constraints such as integer rounding for image pixels, nor does it evaluate whether discovered perturbations survive serialization or denormalization when saving to disk.",
+  "evidence": "Page 7, Section 4.3, 'Hard Constraint Projection': 'After mutation, each candidate is projected onto the feasible region. For box constraints, the projection is an element-wise clamp: $\\tilde{x}_{b,d} = \\text{clamp}(\\tilde{x}_{b,d}, l_{b,d}, u_{b,d})$ (14). For $\\ell_\\infty$-ball constraints, the perturbation is clamped relative to the original input $x_0^{(b)}$... $\\tilde{x}^{(b)} = x_0^{(b)} + \\text{clamp}(\\tilde{x}^{(b)} - x_0^{(b)}, -\\varepsilon, \\varepsilon)$ (15).'"
+}
+```
