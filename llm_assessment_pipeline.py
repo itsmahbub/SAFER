@@ -8,13 +8,10 @@ from google.genai import types
 import pathlib
 import base64
 import anthropic
-import subprocess
-import tempfile
 
 # Previous run: ARBITRATOR_MODEL = "o4-mini", OPENAI_MODEL = "gpt-5-mini", GEMINI_MODEL = "gemini-2.5-pro"
 ARBITRATOR_MODEL = "claude-opus-5-5"
 ARBITRATOR_EFFORT = "high"
-ARBITRATOR_VIA_CLI = False  # set by --claude-cli: arbitrate through `claude -p` (subscription) instead of the API
 OPENAI_MODEL = "gpt-6.1-terra"
 GEMINI_MODEL = "gemini-3.8-flash"
 
@@ -169,17 +166,6 @@ def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info
             "}\n"
             "```"
     )
-    content = [
-        {
-            "type": "document",
-            "source": {"type": "base64", "media_type": "application/pdf", "data": paper_data},
-        },
-        {"type": "text", "text": f"Assessment Metric:\n{metric_prompt}"},
-        {"type": "text", "text": f"Evaluator A output:\n{chat_output}"},
-        {"type": "text", "text": f"Evaluator B output:\n{gemini_output}"},
-    ]
-    if ARBITRATOR_VIA_CLI:
-        return arbitration_via_claude_cli(arbitrator_prompt, content, metric_name)
     response = claude_client.beta.messages.create(
         model=ARBITRATOR_MODEL,
         max_tokens=16000,
@@ -188,7 +174,20 @@ def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         system=arbitrator_prompt,
-        messages=[{"role": "user", "content": content}],
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "document",
+                        "source": {"type": "base64", "media_type": "application/pdf", "data": paper_data},
+                    },
+                    {"type": "text", "text": f"Assessment Metric:\n{metric_prompt}"},
+                    {"type": "text", "text": f"Evaluator A output:\n{chat_output}"},
+                    {"type": "text", "text": f"Evaluator B output:\n{gemini_output}"},
+                ],
+            }
+        ],
     )
     if response.stop_reason == "refusal":
         print(f"Arbitrator refused ({metric_name}): {response.stop_details}")
@@ -196,51 +195,6 @@ def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info
     if response.model != ARBITRATOR_MODEL:
         print(f"Note: {metric_name} arbitrated by fallback model {response.model}")
     return "".join(b.text for b in response.content if b.type == "text").strip()
-
-def arbitration_via_claude_cli(arbitrator_prompt, content, metric_name):
-    """Same single request as the API path, sent through `claude -p` so it bills the
-    Claude subscription (`claude auth login`) instead of ANTHROPIC_API_KEY.
-    --system-prompt replaces Claude Code's system prompt; --tools "" leaves the model
-    no tools; --safe-mode skips CLAUDE.md, plugins, hooks, skills and MCP servers."""
-    cmd = [
-        "claude", "-p",
-        "--model", ARBITRATOR_MODEL,
-        "--effort", ARBITRATOR_EFFORT,
-        "--system-prompt", arbitrator_prompt,
-        "--tools", "",
-        "--safe-mode", "--strict-mcp-config", "--disable-slash-commands",
-        "--no-session-persistence",
-        "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-    ]
-    # Without ANTHROPIC_API_KEY the CLI uses the subscription login.
-    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-    env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = "16000"  # same max_tokens as the API call
-    message = {"type": "user", "message": {"role": "user", "content": content}}
-    try:
-        proc = subprocess.run(cmd, input=json.dumps(message) + "\n", capture_output=True, text=True,
-                              env=env, cwd=tempfile.gettempdir(), timeout=1800)
-    except subprocess.TimeoutExpired:
-        print(f"Arbitrator timed out ({metric_name})")
-        return ""
-    result = None
-    for line in proc.stdout.splitlines():
-        try:
-            event = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if event.get("type") == "result":
-            result = event
-    if result is None or result.get("is_error"):
-        error = (result or {}).get("result") or proc.stderr.strip() or f"exit code {proc.returncode}"
-        print(f"Arbitrator failed ({metric_name}): {error}")
-        return ""
-    if result.get("stop_reason") == "refusal":
-        print(f"Arbitrator refused ({metric_name})")
-        return ""
-    models = set(result.get("modelUsage", {})) - {ARBITRATOR_MODEL}
-    if models:
-        print(f"Note: {metric_name} arbitrated by fallback model {', '.join(models)}")
-    return (result.get("result") or "").strip()
 
 def process_paper(paper_path, assessments, papers, results_dir, output_json_path, override=False, no_cache=False):
     paper_name = os.path.splitext(os.path.basename(paper_path))[0]
@@ -334,11 +288,7 @@ def main():
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--paper", help="Assess only this paper: its key (e.g. mehrotra2024tree) or a PDF path")
     parser.add_argument("--metric", help="Assess only this metric, named as in the codebook (e.g. \"Safeguard Bypass\")")
-    parser.add_argument("--claude-cli", action="store_true",
-                        help="Arbitrate through `claude -p` using your Claude subscription login instead of ANTHROPIC_API_KEY")
     args = parser.parse_args()
-    global ARBITRATOR_VIA_CLI
-    ARBITRATOR_VIA_CLI = args.claude_cli
 
     results_dir = "llm_responses"
     os.makedirs(results_dir, exist_ok=True)
