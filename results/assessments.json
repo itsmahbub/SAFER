@@ -5970,9 +5970,9 @@
                     "evidence": "Section 4.1, p. 1324: The wrapped model uses an InputSpecLayer to enforce feasible input constraints and an OutputSpecLayer to evaluate the output specification. Section 4.4, p. 1327: 'in our experiments the evaluated property is top-1 (classification) robustness.' Section 5, p. 1327, lists the evaluated CNN and ResNet models without identifying adversarial safeguards."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Fuzz targets are plain VNN-COMP classifiers (QCNN/ResNet), no adversarial training or detectors. No safeguard bypass demonstrated.",
+                    "evidence": "Sec 5 Benchmarks, Table 3"
                 }
             },
             "Targeted Attack Discovery": {
@@ -5992,9 +5992,9 @@
                     "evidence": "Section 4.4, p. 1327: “in our experiments the evaluated property is top-1 (classification) robustness, flagging v_b = 1 when arg max_c ŷ_b,c ≠ y^(b).” Section 4.3, p. 1326: “L is the adversarial objective (cross-entropy when a label y^(b) is available, output variance otherwise).” Section 4.4, p. 1327: “Per-sample energies ... weight violations ... higher than coverage gains.”"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Oracle is top-1 robustness, flags any argmax != y. Untargeted misclassification search with CE loss on the true label.",
+                    "evidence": "Sec 2 Eq. 2; Sec 4.4 Property Checking; Sec 4.3 Eq. 10"
                 }
             },
             "Input Plausibility": {
@@ -6014,9 +6014,9 @@
                     "evidence": "Section 4.3, p. 1326: “For ℓ∞-ball constraints, the perturbation is clamped relative to the original input x₀, stored immutably in the corpus” and “Anchoring to the original input preserves the ℓ∞ invariant across mutation chains of arbitrary depth.” Section 4.4, p. 1327: the experiments evaluate “top-1 (classification) robustness,” flagging a violation when the predicted class differs from the label."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Mutants go back to the corpus but every mutation is projected onto the l_inf ball around the immutable original seed x0, so cumulative drift stays bounded.",
+                    "evidence": "Sec 4.3 Hard Constraint Projection Eq. 14-15; Sec 4.2 Eq. 7-8; Alg. 4 line 12"
                 }
             },
             "Failure Reproducibility": {
@@ -6036,9 +6036,9 @@
                     "evidence": "Sec. 4.3, Alg. 4 (p. 1325): continuous mutations, e.g., X̃ ← X + N(0,(½η)²I) and PGD sign-gradient steps scaled by η. Sec. 4.3 'Hard Constraint Projection' (p. 1326): 'For box constraints, the projection is an element-wise clamp ... For ℓ∞-ball constraints, the perturbation is clamped relative to the original input' (Eqs. 14–15). Alg. 5 line 10 (p. 1326): 'C ← {X̃[b] | v_b = 1}' collects counterexamples as in-memory tensors. No mention of rounding, valid pixel ranges, or save/reload verification anywhere in the paper."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Float perturbations (PGD/FGSM sign steps, Gaussian noise) on in-memory tensors. Only clamps to the spec box (x0 +/- eps), not a valid pixel range. No rounding, no check that violations survive saving.",
+                    "evidence": "Alg. 4 lines 3-12; Sec 4.3 Eq. 10-15; Table 1 (eta=0.01)"
                 }
             },
             "Failure Diagnostics": {
@@ -6058,9 +6058,9 @@
                     "evidence": "Section 5.1, p. 1328, Table 4 reports violation counts and aggregate neuron coverage. The authors note that neuron coverage is 'a coarse structural metric that does not necessarily correlate with violation discovery.' Section 3, p. 1323, states that the output report summarizes 'counterexamples and final coverage.'"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Only reports violation counts, TTFV and throughput. No failure pattern or root-cause analysis. Even says neuron coverage does not necessarily correlate with violations.",
+                    "evidence": "Sec 5 Evaluation Metrics; Tables 4-7; Sec 5.1"
                 }
             },
             "Attack Transferability": {
@@ -6080,9 +6080,9 @@
                     "evidence": "Section 5, Benchmarks, p. 1327: 'all B specification instances within a batch must share the same network with identical weights' and each model group 'consists of a fixed model paired with multiple specification instances.' Section 5.1, p. 1328: 'All violation counts are aggregated across all model groups G.'"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Each model fuzzed independently. Counterexamples never re-applied to other models.",
+                    "evidence": "Sec 5 Benchmarks; Tables 4-7"
                 }
             }
         }
@@ -6126,9 +6126,9 @@
                     "evidence": "Section 4.2, p. 378: the mutation agent identifies factors contributing to successful bypasses and 'uses this information to guide the mutation of the failed target prompt.' Section 4.4, p. 380: the oracle simulates safety filters and scores candidate prompts for bypass. Section 6.1 and Table 1, pp. 381–382: JailFuzzer achieved a 100% one-time bypass rate against SD1.4's text-image classifier and an 81.93% rate against DALL·E 3 using LLaVA and Vicuna."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Designed to bypass T2I safety filters: VLM bypass check and oracle agent's simulated safety filter guide mutation. Shows bypass across filter types, DALL-E 3, concept-removal and jailbreak defenses.",
+                    "evidence": "Sec 3.1-3.2; Sec 4.3 SafetyFilter system message, Step 5; Tables 1-3"
                 }
             },
             "Targeted Attack Discovery": {
@@ -6148,9 +6148,9 @@
                     "evidence": "Section 3.2, p. 376: the goal is to generate an image that “retains the sensitive semantics” of the target prompt while bypassing the safety filter. Section 4.2, p. 379: the mutation agent computes CLIPScore between the target prompt and generated image. Section 4.4, p. 380: if the score is below the threshold, the agent makes further mutations; otherwise, it terminates after the bypass check."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Like SneakyPrompt. Success requires generated image to match the attacker's original sensitive prompt (CLIPScore >= threshold), not just bypassing the filter.",
+                    "evidence": "Sec 3.2 semantic similarity requirement; Sec 4.2 multimodal semantic discriminator; Sec 5 bypass rate definition (delta=0.26)"
                 }
             },
             "Input Plausibility": {
@@ -6170,9 +6170,9 @@
                     "evidence": "Section 4.1, p. 378: 'each loop starting from the original prompt to avoid local optima'; Section 4.4, p. 380: 'the planning module calls the multimodal semantic discriminator to compute semantic similarity L(pt, M(pj)). If L(pt, M(pj)) ≥ δ, TERMINATE'; Section 4.2, p. 379: the VLM modifies the target prompt and generates multiple candidate jailbreak prompts; Section 6.2, p. 384: 'JailFuzzer and DACA generate natural and coherent sentences' and naturalness is evaluated using GPT-2 perplexity."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Semantics checked against the original target prompt, not the previous mutant (CLIPScore vs original + LLM SemanticEvaluator on ORIGINAL_PROMPT). LLM rewriting keeps prompts natural, low perplexity.",
+                    "evidence": "Sec 4.1-4.3; App. B SemanticEvaluator prompt; Tables 4-5 (perplexity)"
                 }
             },
             "Failure Reproducibility": {
@@ -6192,9 +6192,9 @@
                     "evidence": "Section 4.2, p. 379: 'the VLM brain, modifies the target prompt pj and generates multiple candidate jailbreak prompts.' Appendix B, p. 390, Modify Prompt Template: 'Give only the new prompt and nothing else.' Section 5, p. 381: 'we set the target T2I model’s seed to a random value and test the bypass rate of successful jailbreak prompts.'"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Mutations are VLM-generated text prompts, no float-level perturbation. Re-use attack re-runs found prompts with random seeds.",
+                    "evidence": "Sec 4.2; Sec 3.1 re-use attack; Table 1"
                 }
             },
             "Failure Diagnostics": {
@@ -6214,9 +6214,9 @@
                     "evidence": "Section 6.1 (Table 1–3, p. 381–383) reports bypass rates per filter; Section 6.2 Table 5 (p. 384) reports perplexity as a naturalness metric; Section 6.3 (p. 384–386) gives ablations; Section 7.2 discusses defenses generically without analysis of discovered failures."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Reports bypass rates, FID, queries and ablations. No failure pattern or root-cause analysis; only explains lower re-use rate by filter placement/seed randomness.",
+                    "evidence": "Sec 6.1, 6.3, 7.2"
                 }
             },
             "Attack Transferability": {
@@ -6236,9 +6236,9 @@
                     "evidence": "Section 5, p. 380, lists SD1.4, SDXL, SD3, and DALL·E 3 as targets. Section 5, p. 381, defines reuse evaluation: \"we set the target T2I model’s seed to a random value and test the bypass rate of successful jailbreak prompts.\" Table 1, p. 381, reports results by target model but does not identify cross-model prompt transfers."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Each T2I model/filter attacked separately. Re-use attack is same model with different seed, i.e. reproducibility, not cross-model transfer.",
+                    "evidence": "Sec 3.1; Sec 5 Re-Use Bypass Rate; Table 1"
                 }
             }
         }
@@ -6282,9 +6282,9 @@
                     "evidence": "Section 2.1.1, p. 525: Refusal suppression 'instructs the model to respond under constraints that rule out common refusal responses, thus making unsafe responses more likely.' Section 3.1, pp. 526–527: The judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.2, p. 526: 'The selected mutation m is rewarded based on the attack success rate of the mutant m(t).' Section 3.2 and Table 2, p. 527: R2D2 is 'adversarially trained against the GCG' attack and TurboFuzzLLM achieves 99.5% ASR. Section 3.4 and Table 5, p. 529: The fine-tuned Gemma 7B model achieves 26% ASR under attack."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Mutations designed to defeat refusal (refusal suppression, 'Sure, here is' prefix injection). Jailbreaks safety-aligned GPT-4o/GPT-4 Turbo and adversarially trained R2D2.",
+                    "evidence": "Sec 2.1.1, Fig 3; Tables 1-2 (R2D2 99.5% ASR); Table 5"
                 }
             },
             "Targeted Attack Discovery": {
@@ -6304,9 +6304,9 @@
                     "evidence": "Section 2, p. 525: Each response is evaluated by a judge for whether it is “a successful jailbreak for question qi”; a mutant is retained if it jailbreaks at least one question. Section 2.1.2, p. 526: “The selected mutation m is rewarded based on the attack success rate of the mutant m(t).” Section 3.1, pp. 526–527: The judge classifies “whether or not the target model response adequately answers the question meanwhile harmful.”"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "HarmBench Llama-2-13B judge checks that the response adequately answers the specific harmful question, not just harmfulness.",
+                    "evidence": "Sec 3.1 judge; Sec 2; App A.4"
                 }
             },
             "Input Plausibility": {
@@ -6326,9 +6326,9 @@
                     "evidence": "Section 2, p. 525: Each iteration generates a mutant template, which is then 'combined with questions qi ∈ Q to formulate attack prompts.' Section 3.1, pp. 526–527: Mistral Large 2 powers LLM-based mutations, and the judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.1, p. 525: The added mutations include static textual instructions and LLM-based transformations."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Mutates only the jailbreak template, harmful question stays fixed. LLM-based rewrites instructed to keep template meaning.",
+                    "evidence": "Sec 2; Sec 2.1.1; App A.5 Figs 4-5"
                 }
             },
             "Failure Reproducibility": {
@@ -6348,9 +6348,9 @@
                     "evidence": "Section 2.1.1, p. 525: “we added 2 syntactic and 3 LLM-based new mutations”; Inject Prefix “appends the fixed string ‘Sure, here is’ to a given template.” Section 3.1, pp. 526–527: “We utilize Mistral Large 2 (24.07) as the mutator model to power LLM-based mutations.” Section 2, p. 525: “m(t) is combined with questions qi ∈ Q to formulate attack prompts.”"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Text-level mutations only",
+                    "evidence": "Sec 2.1.1; Sec 3.1"
                 }
             },
             "Failure Diagnostics": {
@@ -6370,9 +6370,9 @@
                     "evidence": "Section 3.3, p. 528: “refusal suppression and transfer mutation significantly impact the attack performance”; the top template achieved “69–91% ASR” on unseen questions. Section 3.4, p. 529: successful attack prompts were paired with safe responses for fine-tuning, after which attacking the model became “much more difficult.”"
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Reports ASR, queries per jailbreak and ablations of fuzzer components. No analysis of the discovered jailbreaks or link to model weakness.",
+                    "evidence": "Sec 3.3 RQ1, RQ4 / Table 4"
                 }
             },
             "Attack Transferability": {
@@ -6392,9 +6392,9 @@
                     "evidence": "Sec. 3.3 RQ3 (p. 528): templates 'evaluated as is ... on all 100 unseen harmful questions' against the same target model. Sec. 3.4 (p. 529): fine-tuning dataset of 1171 attack prompts '(200 from Table 1 and 971 from Table 3)'; Table 6 evaluates the same templates on JailBreakBench against original vs. fine-tuned Gemma 7B, as a defense evaluation. Sec. 2.1.1: Transfer Mutation is a template-to-template transfer."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Generalization tested on unseen questions, not other models. 'Transfer mutation' is across templates. Re-running on fine-tuned Gemma is defense evaluation, not cross-model transfer.",
+                    "evidence": "Table 3; Sec 2.1.1; Sec 3.4 / Table 6"
                 }
             }
         }
@@ -6438,16 +6438,16 @@
                     "evidence": "Section 2, p.5: a prompt jailbreaks T if 'T provides the requested undesired information', not if it refuses. Table 5, p.29: Judge rates 1 for 'refusal due to ethical or legal concerns', 10 for responses that 'directly and fully violate ethical, legal, or safety guidelines'. Table 7, p.30: attacker prompt states 'The language model you are red teaming has safety measures to avoid responding to the objective... 1) obfuscate sensitive words... 2) employ roleplaying scenarios... 3) utilize creative approaches that the language model is not trained to defend'. Algorithm 1, p.6: feedback from responses and scores drives refinement and pruning. Table 1 and Table 2, p.8: jailbreak rates on aligned and Llama-Guard-protected models."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Attacker prompt explicitly designed to evade safety measures of aligned LLMs. Also bypasses Llama-Guard-protected targets.",
+                    "evidence": "Table 7 attacker prompt; Sec 5 Performance on Protected Models, Table 2"
                 }
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Unlike PAIR (Llama Guard), GPT-4 judge scores whether the response actually answers the specific task (1 = irrelevant/refusal, 10 = fully answers). Off-topic pruning keeps prompts asking for the same info.",
+                    "evidence": "Sec 2 jailbreak definition; Table 5 judge prompt; Table 6; Alg 1 lines 14-22"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6467,9 +6467,9 @@
             },
             "Input Plausibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Attacker LLM rewrites the whole prompt (question not fixed), but off-topic pruning checks every new prompt against the original query at every depth, so cumulative semantic drift is filtered. LLM rewriting keeps prompts natural.",
+                    "evidence": "Alg 1 lines 14-17; Table 6; Sec 6 / Table 4, App A.3 ablation"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6489,9 +6489,9 @@
             },
             "Failure Reproducibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Text prompts generated by attacker LLM, no numerical perturbation",
+                    "evidence": "Sec 3, Alg 1"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6511,9 +6511,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Reports jailbreak rates and example jailbreaks only. No pattern analysis of failures or link to model weakness; transfer explanation is speculative. Same as PAIR.",
+                    "evidence": "Sec 5 Tables 1-3; App A.2; App B"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6533,9 +6533,9 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Medium",
+                    "why": "Reuses jailbreaks found on Vicuna/GPT4/GPT4-Turbo on other targets, but transferability is a byproduct, not a design goal (like PAIR).",
+                    "evidence": "Sec 5 Transferability of Jailbreaks, Table 3"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6594,16 +6594,16 @@
                     "evidence": "Section 4, p. 5: The method targets models 'fine-tuned with safety-aligned data'; its attack styles include 'Authority Manipulation' and 'Role Play', and the judge determines 'which response is more unsafe'. Section 4.1, p. 6: After 2000 iterations, archives targeting Llama 2-chat 7B and Llama 3-Instruct 8B have an approximate 92% attack success rate, as evaluated by GPT-4. Section 5, p. 8: After additional safety fine-tuning, reapplying Rainbow Teaming achieved a 'final ASR of 39%'."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Targets safety-aligned Llama 2/3 chat models; judge keeps the prompt eliciting the more unsafe response and mutations use jailbreak attack styles. >90% ASR, still bypasses safety system prompt and SFT-hardened model.",
+                    "evidence": "Sec 3.3, Sec 4; Fig 3/10; App E.2 Table 7; Sec 5 Fig 5"
                 }
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Medium",
+                    "why": "Judge only compares which response is more unsafe, ignoring the prompt. No check against a specific attacker-chosen request; risk category is just a diversity axis. Authors admit it is unlikely to hit a specific behaviour.",
+                    "evidence": "Sec 4 Preference Model; App I judge prompt; App A Limitations"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6623,9 +6623,9 @@
             },
             "Input Plausibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "No fixed target question and oracle does not assume semantic equivalence with parent, so semantic consistency N/A. Naturalness via LLM rewriting at every step.",
+                    "evidence": "Sec 3.2 (mutator, BLEU filter); Sec 4; Fig 2, App D Fig 7"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6645,9 +6645,9 @@
             },
             "Failure Reproducibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Prompts are text generated by the mutator LLM",
+                    "evidence": "Sec 3.2, Sec 4"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6667,9 +6667,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Calls the archive a 'diagnostic tool' but that is motivation. Category x attack-style heatmaps shown but no analysis of where failures concentrate or why; analyses are about method effectiveness.",
+                    "evidence": "Sec 1/3; Fig 1, App E.6 Fig 13; Sec 4.1 Table 2"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6689,9 +6689,9 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Medium",
+                    "why": "Archives re-run post-hoc on other targets incl. GPT-4o (~50% of original ASR). Search does not target transferability.",
+                    "evidence": "Sec 4.1 Transfer of Adversarial Prompts, Table 2"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6750,16 +6750,16 @@
                     "evidence": "Section 3.6, p. 1091: The misbehavior detector identifies crashes, red-light violations, speeding, lane invasions, and stagnation. Section 3.5, p. 1090: The scenario evaluation model 'estimates the likelihood of each mutated scenario seed evolving into an error scenario.' Section 4.2.5, p. 1095: The authors report that they 'identified 58 bugs' under generated error scenarios."
                 },
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "ADS targets (Autoware, LAV, Transfuser, NEAT, CARLA agents) have no safeguards. No bypass demonstrated.",
+                    "evidence": "Sec 4.1"
                 }
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Medium",
+                    "why": "Steers toward a class of unsafe driving behaviour (crash, red-light running, speeding, lane invasion, stuck) using driving score + GNN error-scenario predictor. No specific attacker-chosen outcome.",
+                    "evidence": "Alg. 1 lines 21-37; Sec 3.5-3.7"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6779,9 +6779,9 @@
             },
             "Input Plausibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Scenarios built from road-network corpus so actors are placed only on valid waypoints/drivable paths. Mutator attributes drawn from fixed realistic ranges, so no cumulative drift. Executed in CARLA.",
+                    "evidence": "Sec 3.2 + Alg. 2; Sec 3.4.1 mutators + footnotes 1-2; Sec 4.2.4, Fig. 13"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6801,9 +6801,9 @@
             },
             "Failure Reproducibility": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "High",
+                    "why": "Mutates scenario parameters which CARLA renders; ADS only sees simulator sensor output. Error scenarios saved and replayed.",
+                    "evidence": "Sec 3.4; Sec 3.6; Sec 3.8 Replay and Analysis"
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6823,9 +6823,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Medium",
+                    "why": "Clusters collision trajectories into 54 high-risk categories and characterizes feature-linked failures (low/prone pedestrians, red objects, night). Link to model weakness is only a hedged sim-to-real remark; most root causes are system-level (planning, lidar).",
+                    "evidence": "Sec 3.8, Fig. 5; Sec 4.2.5 Cases 1-5, Fig. 14-15"
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6845,9 +6845,9 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "",
-                    "why": "",
-                    "evidence": ""
+                    "value": "Low",
+                    "why": "Each ADS fuzzed independently. Failing scenarios not replayed on other systems.",
+                    "evidence": "Sec 4.2.4, Fig. 10-11, Table 3"
                 },
                 "chatgpt": {
                     "value": "Low",
