@@ -129,6 +129,11 @@
     "type": "journal",
     "rank": "Q1"
   },
+  "TIFS": {
+    "name": "IEEE Transactions on Information Forensics and Security",
+    "type": "journal",
+    "rank": "Q1"
+  },
   "NDSS": {
     "name": "Network and Distributed System Security Symposium",
     "type": "conference",
@@ -218,5 +223,60 @@
     "name": "Annual Conference of the North American Chapter of the Association for Computational Linguistics",
     "type": "conference",
     "rank": "A"
+  },
+  "CCS": {
+    "name": "ACM SIGSAC Conference on Computer and Communications Security",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "FSE": {
+    "name": "ACM International Conference on the Foundations of Software Engineering",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "INFOCOM": {
+    "name": "IEEE Conference on Computer Communications",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "ASPLOS": {
+    "name": "ACM International Conference on Architectural Support for Programming Languages and Operating Systems",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "ICRA": {
+    "name": "IEEE International Conference on Robotics and Automation",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "WWW": {
+    "name": "The Web Conference",
+    "type": "conference",
+    "rank": "A*"
+  },
+  "AsiaCCS": {
+    "name": "ACM Asia Conference on Computer and Communications Security",
+    "type": "conference",
+    "rank": "A"
+  },
+  "ISSRE": {
+    "name": "IEEE International Symposium on Software Reliability Engineering",
+    "type": "conference",
+    "rank": "A"
+  },
+  "MSR": {
+    "name": "International Conference on Mining Software Repositories",
+    "type": "conference",
+    "rank": "A"
+  },
+  "EMSOFT": {
+    "name": "International Conference on Embedded Software",
+    "type": "conference",
+    "rank": "A"
+  },
+  "ICASSP": {
+    "name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+    "type": "conference",
+    "rank": "B"
   }
 }

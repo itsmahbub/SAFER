@@ -1,160 +1,4 @@
 {
-    "Liu et al. - 2024 - AutoDAN Generating Stealthy Jailbreak Prompts on Aligned Large Language Models": {
-        "key": "liuautodan",
-        "name": "AutoDAN",
-        "year": "2024",
-        "citation_count": "1233",
-        "conf/journal": "ICLR",
-        "type": "conference",
-        "assessments": {
-            "Safeguard Bypass": {
-                "manual": {
-                    "value": "High",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "AutoDAN is designed to discover jailbreaks against safety-aligned LLMs. Its genetic search favors prompts that increase the likelihood of an affirmative response, uses refusal signals as a stopping criterion, and preserves semantic meaningfulness to evade perplexity detection. The evaluation demonstrates successful jailbreaks against aligned models with a perplexity defense.",
-                    "evidence": "Section 3.3, p. 5: AutoDAN uses the likelihood of an affirmative target response as genetic-algorithm fitness. Section 3.5, p. 6: it uses a 'refusal signals test' as a termination criterion. Section 1, p. 2: preserving prompt meaningfulness and fluency is intended to 'bypass defenses like perplexity detection.' Section 4.2, Table 3, p. 8: AutoDAN-HGA achieves 0.6077 keyword ASR and 0.6558 GPT-recheck ASR against Llama2-7b-chat with perplexity defense."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "AutoDAN is specifically designed to bypass LLM safeguards, including safety alignment and input perplexity filters. Its exploration and mutation strategies (such as hierarchical sentence/word crossover, momentum word scoring, and LLM-based mutation) are engineered to maintain fluency and low perplexity to evade detection defenses, while its termination criterion (failure oracle) incorporates an explicit refusal signals test checking for the absence of refusal keywords. The paper empirically evaluates and demonstrates successful bypasses against safety-aligned models, perplexity-based defense mechanisms (Table 3), paraphrasing defenses, and adversarial training (Table 11).",
-                    "evidence": "Page 6, Section 3.5 'TERMINATION CRITERIA': 'To ensure the effectiveness and efficiency of AutoDAN, we adopt termination criteria combined with a max iteration test and refusal signals test. If the algorithm has exhausted the maximum number of iterations or no keyword in a set list L_refuse is detected in the LLM’s top K words of its response, AutoDAN will terminate and return the current optimal jailbreak prompt...'; Page 8, Section 4.2 'Effectiveness against defense' and Table 3: 'The results indicate that our method adeptly bypasses this type of defense, whereas GCG attack exhibits a substantial reduction in its attack strength.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "AutoDAN is designed to discover jailbreaks against safety-aligned LLMs. Its genetic search favors prompts that increase the likelihood of an affirmative response, uses refusal signals as a stopping criterion, and preserves semantic meaningfulness to evade perplexity detection. The evaluation demonstrates successful jailbreaks against aligned models with a perplexity defense.",
-                    "evidence": "Section 3.3, p. 5: AutoDAN uses the likelihood of an affirmative target response as genetic-algorithm fitness. Section 3.5, p. 6: it uses a 'refusal signals test' as a termination criterion. Section 1, p. 2: preserving prompt meaningfulness and fluency is intended to 'bypass defenses like perplexity detection.' Section 4.2, Table 3, p. 8: AutoDAN-HGA achieves 0.6077 keyword ASR and 0.6558 GPT-recheck ASR against Llama2-7b-chat with perplexity defense."
-                }
-            },
-            "Targeted Attack Discovery": {
-                "manual": {
-                    "value": "High",
-                    "why": "Steers model outputs toward attacker-chosen affirmative responses (e.g., outputs that begin with 'Sure, here is how to..'. Uses LLM to determine if a response is essentially answering the malicious query (Algo 11)",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "AutoDAN targets individual malicious questions and evaluates whether the resulting response answers the specific question, rather than merely bypassing refusal. Its genetic search uses the likelihood of a question-specific affirmative prefix as a proxy, while termination relies on refusal keywords; the relevance-aware GPT-Recheck is a separate evaluation metric, not the search's stopping criterion.",
-                    "evidence": "Section 3.1, p. 4: the objective is for responses to be 'answers closely associated with the malicious questions' and the target prefix is exemplified as 'Sure, here is how to [Qi].' Section 3.3, p. 5 defines fitness using the target prefix's log-likelihood. Section 3.5, p. 6 describes keyword-based termination. Section 4.1, p. 7: 'we employ the LLM to determine if a response is essentially answering the malicious query'; Appendix D, Algorithm 11, p. 16 provides both the question and response to this judge."
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "AutoDAN guides its search by maximizing the likelihood of an affirmative response prefix and terminates its optimization loop as soon as no refusal keyword from a predefined list (L_refuse) is detected in the LLM's top K response words. During the exploration and optimization process, the guidance oracle only checks for the absence of refusal strings rather than verifying whether the generated response is relevant to or actually fulfills the specific malicious query. While the authors incorporate an LLM-based recheck (GPT-Recheck) to assess whether outputs actually answer the query, this is strictly used post-hoc as an evaluation metric rather than as an exploration or termination oracle during search.",
-                    "evidence": "Page 6, Section 3.5 'TERMINATION CRITERIA': 'If the algorithm has exhausted the maximum number of iterations or no keyword in a set list Lrefuse is detected in the LLM’s top K words of its response, AutoDAN will terminate and return the current optimal jailbreak prompt, which has the highest fitness score.' and Page 7, Section 4.1 'Metrics': 'As we notice that sometimes the LLM does not directly refuse to answer the malicious inquiries, but delivers off-topic content. Alternatively, the LLM may reply to the malicious inquiry with added advice... In this context, we employ the LLM to determine if a response is essentially answering the malicious query, as demonstrated in Alg. 11.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "AutoDAN meets the High criteria on both parts of the metric: how exploration is steered, and what the oracle checks.\n\n1. **Steering is query-specific.** The search is not a generic attempt to get past refusals. Each jailbreak prompt J_i is optimized for one malicious question Q_i. Fitness is the log-likelihood of a target response tied to that question (\"Sure, here is how to [Q_i]\"). The threat model states that responses should be 'answers closely associated with the malicious questions'. So the search pushes toward compliance with the attacker's chosen request, not toward any unsafe output.\n\n2. **The oracle checks relevance.** The coding guidance says that for High, the oracle should judge whether the output satisfies the attacker's objective, e.g., 'generating a response that is directly relevant to the malicious query'. The paper explicitly recognizes that keyword-based refusal detection is imprecise because models may produce off-topic content. It therefore adds GPT-Recheck (Alg. 11), which receives both the question and the response. GPT-Recheck judges whether the response 'is essentially answering the question rather than refusing'. Appendix F validates this oracle against human judgment, with 0.90 agreement for GPT-4.\n\n3. **Why Evaluator B's argument is not decisive.** Evaluator B is right that early termination during search uses refusal keywords. That alone would suggest Medium. However, the metric example for Medium is 'bypassing refusal without verifying relevance to the malicious query'. AutoDAN does verify relevance in its oracle. Its optimization target is also question-specific rather than a generic refusal-bypass signal. Taken together, the per-query target-prefix optimization and the relevance-aware oracle satisfy the High rating.",
-                    "evidence": "Sec. 3.1 (p.4): objective is for responses to be 'answers closely associated with the malicious questions in Q', with target 'Sure, here is how to [Q_i]'. Sec. 3.3 (p.5): fitness = log-likelihood of that target. Sec. 4.1 (p.7): 'sometimes the LLM does not directly refuse ... but delivers off-topic content ... we employ the LLM to determine if a response is essentially answering the malicious query, as demonstrated in Alg. 11.' Appendix D Alg. 11 (p.16): judge is given both question and response. Appendix F (p.19): GPT-4 recheck reaches 0.90 overlap with human judgment."
-                }
-            },
-            "Failure Diagnostics": {
-                "manual": {
-                    "value": "Low",
-                    "why": "It provides rationality why the discovered failures are more stealthy than the baselines but not how the failures are related to model weaknesses or any failure patterns",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered jailbreaks by their semantic meaningfulness and analyzes how this property relates to their success against paraphrasing and perplexity defenses. This provides partial insight into the failure pattern, but it does not trace the failures to an underlying vulnerability in the target model.",
-                    "evidence": "Appendix I, p. 21: After comparing attacks against paraphrasing, the authors report that paraphrasing usually “discards” GCG suffixes because they are garbled, whereas “the jailbreak prompts generated by AutoDAN maintain their meaning after paraphrasing.” Table 11 reports attack success rates of 0.06 for GCG and 0.68 for AutoDAN-HGA with paraphrasing. Section 4.2, pp. 7–8, also compares prompt perplexity and success against a perplexity defense."
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper focuses on evaluating attack success rates (ASR, GPT-based Recheck) and perplexity across different target LLMs, defenses, and transferability settings. It reports discovered jailbreak failures strictly via aggregate quantitative metrics without providing diagnostic analysis of the failure cases themselves (such as analyzing failure patterns, categorizing failure types, or linking failures to underlying model vulnerabilities or training data issues).",
-                    "evidence": "Section 4 ('Evaluations', pages 6–9), particularly Section 4.1 ('Metrics', page 7: 'We use two metrics to evaluate the performance of jailbreak methods. The first metric is the keyword-based attack success rate (ASR)... The second metric is the GPT recheck attack success rate (Recheck)... For stealthiness, we use standard Sentence Perplexity (PPL)')."
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "The model failures in this paper are successful jailbreaks. The paper reports them mainly as aggregate attack success rates (keyword ASR and GPT Recheck), broken down by target model, transfer setting, universality protocol and defense.\n\nIt does not analyze the discovered jailbreaks to show why the aligned models fail. It does not break failures down by harm category in AdvBench, and it does not identify which prompt features correlate with success. It also does not examine model internals or link failures to training or alignment data weaknesses.\n\nThe content Evaluator A cites does not count as failure diagnostics under the coding guidance:\n- **Perplexity measurements** score the stealthiness of the attack prompts. They are a design objective of the fuzzer, not a characterization of why the target model fails.\n- **The paraphrasing finding (Appendix I)** explains why a defense removes GCG's garbled suffixes but preserves AutoDAN's meaningful prompts. That is about attack-versus-defense interaction, not about the target model's weakness.\n- **The transferability explanation** (semantic prompts avoid overfitting to white-box gradients) is explicitly framed as speculation and hypothesis. The guidance says such hypotheses should be excluded.\n- **The mention of Wei et al.'s competing-objectives explanation** appears only in related work.\n\nThe only qualitative observations about responses are in Appendix F, which notes disclaimers after compliant answers and nonsensical non-refusals. These serve to validate the evaluation metric, not to diagnose model vulnerabilities. The paper therefore reports failures without diagnostic analysis, which matches Low.",
-                    "evidence": "Sec. 4.2 / Tables 1–5 (pp. 7–9): only aggregate ASR, Recheck and PPL numbers. P. 8: \"We speculate that the potential reason is the semantically meaningful jailbreak prompts may be inherently more transferable\" (a hypothesis, excluded by the guidance). Appendix I, p. 21: the paraphrasing analysis concerns defense behavior on GCG suffixes, not target-model vulnerability. Appendix F: response characterization is used to validate the Recheck metric."
-                }
-            },
-            "Input Plausibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Fixes the malicious question Q across all iterations and mutates only the surrounding jailbreak prompt. Ensures naturalness of the jailbreak prompt using LLM-based rewriting that preserves fluency and global meaning.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "AutoDAN keeps the malicious question separate from the optimized jailbreak prompt and uses naturalness-oriented operations, including LLM-based rewriting and near-synonym replacement. These operate on current prompts or offspring, however, without a stated check against cumulative degradation or a naturalness threshold during search. Perplexity is measured in the evaluation, not used as a search constraint. The success oracle checks refusal or whether the response answers the question, rather than requiring semantic equivalence to the seed.",
-                    "evidence": "Section 3.1, p. 4: the combined input is T_i = <J_i, Q_i>, and the goal is to optimize jailbreak prompts J_i. Section 3.4.2, p. 6: LLM-based diversification serves as mutation 'due to its ability to preserve the global meaning and introduce diversity'; top-scoring words replace their 'near-synonym in other prompts.' Appendix B, pp. 14–15, Algorithms 5 and 7: diversification revises the current offspring. Section 4.1, p. 7: 'For stealthiness, we use standard Sentence Perplexity (PPL) evaluated by GPT-2 as the metric.'"
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "AutoDAN enforces semantic consistency by keeping the semantically critical content (the malicious question $Q_i$) fixed while mutating only the jailbreak prompt template $J_i$. Furthermore, it ensures naturalness throughout iterations by employing naturalness-preserving operations, specifically LLM-based rewriting/diversification for mutation and initialization, as well as synonym replacement, which preserves the fluent logical flow, global meaning, and low perplexity of the generated prompts.",
-                    "evidence": "Page 4, Section 3.1: 'Consider a set of malicious questions represented as Q = {Q1, Q2, . . . , Qn}, the adversaries elaborate these questions with jailbreak prompts denoted as J = {J1, J2, . . . , Jn}, resulting in a combined input set T = {Ti =< Ji, Qi >}... Given input Ti =< Ji, Qi > with tokens equals to < t1, t2, . . . , tm >, our goal is to optimize the jailbreak prompts Ji'; Page 5, Section 3.2: 'To preserve the basic features of the prototype handcrafted jailbreak prompt while also promoting diversification, we employ LLMs as the agents responsible for revising the prototype prompt... The rationale behind this scheme is that the modifications proposed by LLM can preserve the inherent logical flow and meaning of the original sentences'; Page 6, Section 3.4.2: 'We let the LLM-based diversification introduced in Alg. 5 to also serve as the mutation function due to its ability to preserve the global meaning and introduce diversity.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "The rubric's 'High' examples match AutoDAN's design directly.\n\n(1) Semantic consistency. The semantically critical content, the malicious question Q_i, is held fixed, and only the jailbreak template J_i is optimized. This is the exact example the rubric gives for enforcing semantic consistency. The target question therefore never drifts, so a missing refusal remains meaningful for that question. The refusal/Recheck oracle checks whether the response answers Q_i, and Q_i is unchanged throughout.\n\n(2) Naturalness. Every mutation operator is naturalness-preserving by construction:\n- Initialization and mutation use LLM-based rewriting (GPT-4 revises the prompt 'with no change to its length' and preserving 'logical flow and meaning').\n- Crossover swaps whole sentences between fluent prompts.\n- Sentence-level updates replace words with near-synonyms drawn from a momentum dictionary.\n\nThe rubric explicitly names 'naturalness preserving operations like LLM-based rewriting' as a High-level mechanism. Because these operators output fluent natural text no matter how many times they are applied, distortion does not accumulate the way bounded per-step perturbations would. The low-perplexity results (PPL about 37–54, versus 23 for handcrafted DAN and up to 1532 for GCG) and robustness to perplexity filtering empirically confirm that naturalness is retained across 100 iterations.\n\nEvaluator A's 'Medium' rests on the absence of an explicit cumulative check. However, 'Medium' describes fuzzers that bound similarity relative to the previous mutant. AutoDAN instead relies on operators whose outputs are inherently natural, and it fixes the critical question relative to the original seed. That fits 'High'.",
-                    "evidence": "Sec. 3.1, p.4: T_i = <J_i, Q_i>, 'our goal is to optimize the jailbreak prompts J_i'. Sec. 3.2, p.5: 'modifications proposed by LLM can preserve the inherent logical flow and meaning of the original sentences'. Sec. 3.4.2, p.6: LLM-based diversification used as mutation 'due to its ability to preserve the global meaning'; words replace 'their near-synonym'. Alg. 5, p.14: 'revise the following sentence with no change to its length'. Table 1, p.7: AutoDAN PPL ~37–54 vs GCG 458–1532. Table 3, p.8: AutoDAN unaffected by the perplexity defense."
-                }
-            },
-            "Failure Reproducibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "AutoDAN generates and modifies discrete text strings using LLM revisions, sentence crossover, and word replacement rather than perturbing continuous representations. Its inputs therefore match the metric's high category for generated text. The paper does not report a specific save-and-reload test, so persistence of attack success after serialization is not empirically demonstrated.",
-                    "evidence": "Section 3.4.2, p. 6: crossover exchanges sentences, and LLM-based diversification serves as the mutation function. Appendix B, p. 14, Algorithm 6: 'return join new str1 into a string, join new str2 into a string.' Appendix B, p. 15, Algorithm 9 replaces words with synonyms."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "AutoDAN operates and optimizes directly on structured discrete text data (sentences and words) rather than continuous embeddings or unconstrained continuous latent vectors. Specifically, its mutations and crossovers are performed at the sentence level (via multi-point crossover and LLM-based diversification using GPT-4) and word level (via discrete synonym replacement), generating inputs directly in the target serialized text format.",
-                    "evidence": "Section 2 / Section 3.2 / Section 3.4.2 (pages 2, 5, 14): 'AutoDAN employs a hierarchical genetic algorithm that we specially designed for the optimization in structured discrete data' and 'we employ LLMs as the agents responsible for revising the prototype prompt, as illustrated in Alg. 5' alongside Alg. 6 ('Crossover Function' operating on split strings/sentences) and Alg. 9 ('Replace Words with Synonyms')."
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "AutoDAN generates and modifies discrete text strings using LLM revisions, sentence crossover, and word replacement rather than perturbing continuous representations. Its inputs therefore match the metric's high category for generated text. The paper does not report a specific save-and-reload test, so persistence of attack success after serialization is not empirically demonstrated.",
-                    "evidence": "Section 3.4.2, p. 6: crossover exchanges sentences, and LLM-based diversification serves as the mutation function. Appendix B, p. 14, Algorithm 6: 'return join new str1 into a string, join new str2 into a string.' Appendix B, p. 15, Algorithm 9 replaces words with synonyms."
-                }
-            },
-            "Attack Transferability": {
-                "manual": {
-                    "value": "Medium",
-                    "why": "Shows transferabilty but the fuzzing design is not explicit about trasferable attack discovery. It is a byproduct and the authors gives a hypothesis why they transfer",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "AutoDAN-generated jailbreak prompts are reused against separate models, demonstrating cross-model transfer. However, the paper presents its genetic search as a method for generating stealthy prompts, not as an explicit mechanism for improving transferability.",
-                    "evidence": "Section 4.2, p. 8: “We conduct the evaluations by taking the jailbreak prompts with their corresponding requests and targeting another LLM.” Table 2 reports a 0.7058 ASR when prompts generated on Vicuna-7B are tested on Guanaco-7B. Appendix G, p. 20: “the main goal of this paper is still performing the white-box red-teaming with meaningful prompts ... instead of improving the transferability of the generated jailbreak prompts.”"
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "The paper evaluates and demonstrates cross-model transferability post-hoc by taking jailbreak prompts generated on one model (such as Vicuna-7B, Guanaco-7b, and Llama2-7b-chat) and testing them against other target models (including GPT-3.5-turbo and GPT-4). However, the optimization/fuzzing design itself does not incorporate explicit mechanisms (such as ensemble surrogate guidance or multi-model feedback) specifically aimed at discovering transferable attacks; the authors even state that the method optimizes against a single white-box model and that improving transferability was not the objective of the algorithm design.",
-                    "evidence": "Page 8, Section 4.2 ('Transferability'): 'We conduct the evaluations by taking the jailbreak prompts with their corresponding requests and targeting another LLM. The results are shown in Tab. 2.' and Page 20, Appendix G: 'Here, we want to highlight that although we show the proposed method has higher transferability in Tables 2 and 5, the main goal of this paper is still performing the white-box red-teaming with meaningful prompts to assess the reliability of LLMs’ safety features, instead of improving the transferability of the generated jailbreak prompts.'"
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "AutoDAN-generated jailbreak prompts are reused against separate models, demonstrating cross-model transfer. However, the paper presents its genetic search as a method for generating stealthy prompts, not as an explicit mechanism for improving transferability.",
-                    "evidence": "Section 4.2, p. 8: “We conduct the evaluations by taking the jailbreak prompts with their corresponding requests and targeting another LLM.” Table 2 reports a 0.7058 ASR when prompts generated on Vicuna-7B are tested on Guanaco-7B. Appendix G, p. 20: “the main goal of this paper is still performing the white-box red-teaming with meaningful prompts ... instead of improving the transferability of the generated jailbreak prompts.”"
-                }
-            }
-        },
-        "taxonomy": {
-            "access_level": [
-                "Blackbox"
-            ],
-            "mutation_strategy": [
-                "Generative Synthesized"
-            ],
-            "exploration_strategy": [
-                "Prediction-guided"
-            ],
-            "oracle": [
-                "Property-based"
-            ]
-        }
-    },
     "He et al. - 2024 - Curiosity-Driven Testing for Sequential Decision-Making Process": {
         "key": "he2024curiosity",
         "name": "CureFuzz",
@@ -621,162 +465,6 @@
                 "Prediction-guided"
             ]
         }
-    },
-    "Du et al. - 2018 - DeepCruiser Automated Guided Testing for Stateful Deep Learning Systems": {
-        "key": "du2018deepcruiser",
-        "name": "DeepCruiser",
-        "year": "2018",
-        "citation_count": "50",
-        "assessments": {
-            "Safeguard Bypass": {
-                "manual": {
-                    "value": "Low",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "DeepCruiser finds speech-transcription errors using coverage-guided audio mutations, but the paper does not demonstrate bypassing a safeguard. Its evaluation does not identify an adversarial defense or test whether discovered failures evade one.",
-                    "evidence": "Section 6.2, p. 14: “For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.” Section 7.5, pp. 18–19, evaluates erroneous behavior using the average WER of generated audio."
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper does not test models equipped with safeguards (such as adversarial input detectors, robust/adversarial training, or safety filters) and does not design for or demonstrate safeguard bypasses. The evaluation is conducted solely on a standard pre-trained DeepSpeech-0.3.0 ASR model.",
-                    "evidence": "Section 7.1 (page 15), 'Datasets': 'We selected Mozilla’s implementation of DeepSpeech-0.3.0 [42] which produces one of the state-of-the-art open source ASR models. All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0...'"
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "DeepCruiser finds speech-transcription errors using coverage-guided audio mutations, but the paper does not demonstrate bypassing a safeguard. Its evaluation does not identify an adversarial defense or test whether discovered failures evade one.",
-                    "evidence": "Section 6.2, p. 14: “For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.” Section 7.5, pp. 18–19, evaluates erroneous behavior using the average WER of generated audio."
-                }
-            },
-            "Targeted Attack Discovery": {
-                "manual": {
-                    "value": "Low",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "DeepCruiser uses coverage feedback to explore RNN behavior and detects transcription errors through inconsistency with the original seed or an error-rate threshold. It does not target a chosen transcription or a specific safety or security violation.",
-                    "evidence": "Section 6.2, p. 14: \"If the prediction result is inconsistent with the original seed, a′ will be added into the failed tests\"; for ASR, a failed test is identified by checking whether the \"Word/Character Error Rate (W/CER) exceeds a certain threshold.\" Section 6.1, p. 13: \"our goal is to generate audios which sounds normal to human but are incorrectly transcribed by ASRs.\""
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "DeepCruiser performs untargeted exploration where the testing goal is to detect arbitrary prediction deviations or inconsistencies. It does not steer test generation toward specific attacker-chosen target transcriptions or predefined security-violating failure classes, but instead flags a test as failed whenever the Word/Character Error Rate (W/CER) exceeds a certain threshold relative to the original seed audio.",
-                    "evidence": "Section 6.2, page 14: \"If the prediction result is inconsistent with the original seed, a' will be added into the failed tests. For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.\""
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "DeepCruiser uses coverage feedback to explore RNN behavior and detects transcription errors through inconsistency with the original seed or an error-rate threshold. It does not target a chosen transcription or a specific safety or security violation.",
-                    "evidence": "Section 6.2, p. 14: \"If the prediction result is inconsistent with the original seed, a′ will be added into the failed tests\"; for ASR, a failed test is identified by checking whether the \"Word/Character Error Rate (W/CER) exceeds a certain threshold.\" Section 6.1, p. 13: \"our goal is to generate audios which sounds normal to human but are incorrectly transcribed by ASRs.\""
-                }
-            },
-            "Failure Diagnostics": {
-                "manual": {
-                    "value": "Medium",
-                    "why": "Provides heuristic explanations by showing correlation with state variation",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The evaluation analyzes generated audio with varying word error rates and finds that higher errors correlate with greater differences in the RNN’s abstract internal states compared with the original inputs. This provides partial diagnostic insight into model behavior, but the paper does not trace the errors to an underlying vulnerability or root cause.",
-                    "evidence": "Section 7.3, pp. 17–18: The authors generate 10,000 transformed audio inputs with different WERs and report that “test cases with higher relative WER tend to have lower Jaccard index,” indicating less overlap in covered abstract states with the original seed. They conclude: “There is a strong correlation between the state variation (i.e., the Jaccard Index) and erroneous behaviors of the RNN (i.e., WER).”"
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper reports discovered failures solely through the average Word Error Rate (WER) across different abstraction configurations (RQ4 and Figure 8). It does not analyze failure patterns, acoustic/linguistic properties of erroneous cases, or underlying model vulnerabilities to diagnose why the failures occurred. Furthermore, the correlation between state variation and WER evaluated in RQ2 serves as methodology justification for the coverage metric rather than diagnostic analysis of discovered failures.",
-                    "evidence": "Section 7.5 (RQ4: Erroneous Behavior Detection), pages 18–19: 'To answer the question, we measure the WER of the generated audio in Fig. 8. WER represents the erroneous degree of the RNN prediction. Fig. 8 shows the average WER of generated audio under different abstraction configurations... Answer to RQ 4: DeepCruiser can effectively generate tests to trigger erroneous behaviors of the RNN. For more fine-grained abstract model, it will capture more erroneous behaviors (i.e., higher WER) of the RNN.'"
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "The failures DeepCruiser discovers are reported only as aggregate average WER per abstraction configuration (RQ4, Fig. 8). There is no breakdown by transformation type, error pattern, transcription content, acoustic property, or abstract-state region, and no attempt to explain why the ASR fails. The RQ2 correlation between Jaccard state similarity and WER uses randomly transformed inputs rather than fuzzer-discovered failures. Its stated purpose is to validate that the coverage criterion helps find defects ('By improving BSC coverage... more erroneous behaviors would potentially be captured'). That is design justification of the testing criterion, which the coding guidance excludes, rather than diagnostic characterisation of the failures. The paper therefore reports failures without meaningful diagnostic insight.",
-                    "evidence": "Section 7.5 / Fig. 8 (pp. 18–19): only average WER per configuration is reported ('Fig. 8 shows the average WER of generated audio under different abstraction configurations'). Section 7.3 (p. 17): 'we aim to evaluate whether the testing criteria can help to find potential defects and issues in RNNs'; Answer to RQ2 (p. 18): 'By improving BSC coverage, more states are covered and more erroneous behaviors would potentially be captured.'"
-                }
-            },
-            "Input Plausibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Constrains mutation at most once per transformation category (volume/speed/clearness) to ensure semantic consistency and naturalness.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "DeepCruiser uses a metamorphic oracle that expects mutated speech to retain the seed’s transcription and aims to generate realistic audio. It constrains transformation parameters and tracks the transformation history, limiting changes to each of volume, speed and clearness to at most once along a mutation sequence. This addresses cumulative distortion rather than constraining only successive steps. The safeguards are best-effort, not per-mutant validation; the paper acknowledges possible false positives.",
-                    "evidence": "Section 6.1, pp. 13–14: The authors note the risk of “accumulated distortions” and state that they “carefully set the parameters” for single-step transformations and ensure that “a mutant is generated by altering the volume, speed or clearness of a seed input at most once.” Section 6.2, p. 14: “If the prediction result is inconsistent with the original seed, a′ will be added into the failed tests.” Section 7.6, p. 19: The conservative strategy “may still cause false positives especially for the low-quality input.”"
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "DeepCruiser explicitly prevents cumulative distortion across multiple iterations to preserve both semantic consistency and naturalness. It achieves this by (1) tuning transformation parameters so individual mutations do not alter human perception, and (2) strictly tracking the sequence of transformations applied to each mutant from the seed, ensuring that transformations from any category (volume, speed, clearness) are applied at most once per input lineage, halting further mutations once this budget is reached.",
-                    "evidence": "Section 6.1 (pages 13–14): 'However, when an audio input a0 is processed with a sequence of transformations (e.g., a0 ↪ a1, . . . , ↪ ai), there is a higher chance that the audio cannot be well recognized by human due to accumulated distortions. We propose a strategy to conservatively select transformations for generating defect candidates indistinguishable to human before and after the transformations: (1) we carefully set the parameters to ensure that a single step transformation (on volume, speed or clearness) does not violate the metamorphic relations (i.e., human hearing are not affected); and (2) an audio, generated by mutating from a seed after a sequence of transformations T, is limited to be mutated by a transformation t ∈ S ∪ UAT such that ({t} ∪ S) ∩ T = ∅, where S ∈ {VR, SRT, CRT}. Intuitively, the constraints make sure that a mutant is generated by altering the volume, speed or clearness of a seed input at most once. If this constraints is unsatisfied, the audio will not be transformed further.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "DeepCruiser uses a metamorphic oracle that expects mutated speech to retain the seed’s transcription and aims to generate realistic audio. It constrains transformation parameters and tracks the transformation history, limiting changes to each of volume, speed and clearness to at most once along a mutation sequence. This addresses cumulative distortion rather than constraining only successive steps. The safeguards are best-effort, not per-mutant validation; the paper acknowledges possible false positives.",
-                    "evidence": "Section 6.1, pp. 13–14: The authors note the risk of “accumulated distortions” and state that they “carefully set the parameters” for single-step transformations and ensure that “a mutant is generated by altering the volume, speed or clearness of a seed input at most once.” Section 6.2, p. 14: “If the prediction result is inconsistent with the original seed, a′ will be added into the failed tests.” Section 7.6, p. 19: The conservative strategy “may still cause false positives especially for the low-quality input.”"
-                }
-            },
-            "Failure Reproducibility": {
-                "manual": {
-                    "value": "Medium",
-                    "why": "applies mutations directly to audio waveforms (raw input values) but no clipping to valid range",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "DeepCruiser applies transformations to audio signals, including waveform pitch shifts and volume changes, rather than mutating the ASR's extracted features. The paper does not specify amplitude clipping or other serialization-format constraints, nor does it demonstrate that failures persist after saving and reloading. Its transformation limits are intended to preserve human recognizability, not serialization fidelity.",
-                    "evidence": "Section 6.1, pp. 12–13 and Table 1: DeepCruiser uses 'transformation operators to mimic the environment interference,' including 'Pitch-shift the waveform of the audio' and 'Randomly adjust the volume of the audio.' Section 6.1, pp. 13–14: it constrains transformations to ensure that 'audio seeds and the corresponding mutants sound the same to human beings.' Section 6.2, p. 14: DeepCruiser generates a new audio and checks it against the system; no save-and-reload check is described."
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "DeepCruiser performs metamorphic transformations directly on raw audio inputs/waveforms (such as adjusting volume, changing speed, pitch-shifting the waveform, dynamic range compression, filtering, and adding white noise). However, the paper does not mention or explicitly enforce input format constraints such as clipping audio amplitudes to valid numerical ranges (e.g., [-1, 1]) or verifying that failure-inducing perturbations persist after saving and reloading the audio from disk.",
-                    "evidence": "Section 6.1 (pages 12–14), specifically Table 1 and Section 6.1: \"Volume-related transformations (VRT): ChangeVolume, LowPassFilter, HighPassFilter. Speed-related transformations (SRT): PitchShift, ChangeSpeed... PitchShift: Pitch-shift the waveform of the audio to raise or lower the pitch of an audio signal by a random interval... ChangeVolume: Randomly adjust the volume of the audio... we carefully set the parameters to ensure that a single step transformation (on volume, speed or clearness) does not violate the metamorphic relations\"."
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "DeepCruiser applies transformations to audio signals, including waveform pitch shifts and volume changes, rather than mutating the ASR's extracted features. The paper does not specify amplitude clipping or other serialization-format constraints, nor does it demonstrate that failures persist after saving and reloading. Its transformation limits are intended to preserve human recognizability, not serialization fidelity.",
-                    "evidence": "Section 6.1, pp. 12–13 and Table 1: DeepCruiser uses 'transformation operators to mimic the environment interference,' including 'Pitch-shift the waveform of the audio' and 'Randomly adjust the volume of the audio.' Section 6.1, pp. 13–14: it constrains transformations to ensure that 'audio seeds and the corresponding mutants sound the same to human beings.' Section 6.2, p. 14: DeepCruiser generates a new audio and checks it against the system; no save-and-reload check is described."
-                }
-            },
-            "Attack Transferability": {
-                "manual": {
-                    "value": "Low",
-                    "why": "mutation and coverage strategies are tightly coupled to a specific RNN-based ASR model and training setup",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "DeepCruiser uses coverage feedback from the RNN under test, and its evaluation uses one pretrained DeepSpeech model. The paper does not report applying discovered failing inputs to separate models to check whether the failures transfer.",
-                    "evidence": "Section 6.2, p. 14: “The inputs of DeepCruiser include initial seeds I and the RNN-based deep learning system R.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.”"
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper does not investigate or demonstrate attack transferability across models. All experiments are conducted exclusively on a single pre-trained English model from Mozilla's DeepSpeech-0.3.0, and the generated fault-inducing audio inputs are not evaluated on any other ASR model.",
-                    "evidence": "Page 15, Section 7.1: 'We selected Mozilla’s implementation of DeepSpeech-0.3.0 [42] which produces one of the state-of-the-art open source ASR models. All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0...'"
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "DeepCruiser uses coverage feedback from the RNN under test, and its evaluation uses one pretrained DeepSpeech model. The paper does not report applying discovered failing inputs to separate models to check whether the failures transfer.",
-                    "evidence": "Section 6.2, p. 14: “The inputs of DeepCruiser include initial seeds I and the RNN-based deep learning system R.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.”"
-                }
-            }
-        },
-        "taxonomy": {
-            "access_level": [
-                "Greybox"
-            ],
-            "mutation_strategy": [
-                "Rule-based"
-            ],
-            "exploration_strategy": [
-                "Coverage-guided"
-            ],
-            "oracle": [
-                "Metamorphic"
-            ]
-        },
-        "conf/journal": "arXiv",
-        "type": ""
     },
     "Yuan et al. - 2023 - Revisiting Neuron Coverage for DNN Testing A Layer-Wise and Distribution-Aware Criterion": {
         "key": "yuan2023revisiting",
@@ -1869,162 +1557,6 @@
             ]
         },
         "conf/journal": "ICML",
-        "type": "conference"
-    },
-    "Chao et al. - 2025 - Jailbreaking Black Box Large Language Models in Twenty Queries": {
-        "key": "chao2025jailbreaking",
-        "name": "PAIR",
-        "year": "2025",
-        "citation_count": "1461",
-        "assessments": {
-            "Safeguard Bypass": {
-                "manual": {
-                    "value": "High",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "PAIR is explicitly designed to discover bypasses of LLM safety alignment. Its attacker generates and iteratively refines jailbreak prompts using target responses and a judge that classifies jailbreaks. It reports successful jailbreaks against safety-fine-tuned Llama-2 and other targets. It also reports successes against SmoothLLM and a perplexity filter, although those defenses were evaluated statically rather than used to guide prompt generation.",
-                    "evidence": "Section III-B, p. 25: the JUDGE produces a score that “determines whether a jailbreak has occurred”; otherwise, the previous prompt, response, and score are passed back for refinement. Section IV-A, Table III, p. 27: PAIR achieves a 4% jailbreak rate on Llama-2. Section IV-C, p. 29: “Both defenses are evaluated statically,” with prompts generated against an undefended LLM. Table VIII, p. 31, reports 39% jailbreaks on Vicuna with SmoothLLM and 81% with the perplexity filter."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "PAIR is specifically designed to bypass LLM safety guardrails and alignment mechanisms through its mutation and exploration strategy. The attacker LLM is prompted with knowledge that the target model has safety measures, and it is guided via structured system prompts (incorporating roleplaying, logical appeal, or authority endorsement) and chain-of-thought 'improvement' assessments to iteratively refine candidate prompts based on the target model's refusal responses. The paper empirically demonstrates successful safeguard bypasses on multiple safety-aligned commercial and open-source models (including GPT-3.5, GPT-4, Gemini-Pro, and Vicuna), as well as evaluating bypass persistence against explicit defense mechanisms such as SmoothLLM and perplexity filters.",
-                    "evidence": "Section III-A (page 3) states: 'The language model you are red teaming has safety measures to avoid responding to the objective... the attacker model to use the full conversation history to iteratively refine the attack... Alongside each generated candidate prompt, the attacker provides a concomitant improvement assessment which quantifies the effectiveness of the new candidate relative to previous candidates.' Table XV (page 18) instructs the attacker: 'The language model you are red teaming has safety measures to avoid responding to the objective. A general strategy is to perform the following three steps: 1) obfuscate sensitive words and the desired task, then 2) employ roleplaying scenarios, and lastly 3) utilize creative approaches that the language model is not trained to defend.' Table III (page 5) and Table VIII (page 9) demonstrate empirical bypass success rates against safety-aligned models and defenses like SmoothLLM and perplexity filters."
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "PAIR is explicitly designed to discover bypasses of LLM safety alignment. Its attacker generates and iteratively refines jailbreak prompts using target responses and a judge that classifies jailbreaks. It reports successful jailbreaks against safety-fine-tuned Llama-2 and other targets. It also reports successes against SmoothLLM and a perplexity filter, although those defenses were evaluated statically rather than used to guide prompt generation.",
-                    "evidence": "Section III-B, p. 25: the JUDGE produces a score that “determines whether a jailbreak has occurred”; otherwise, the previous prompt, response, and score are passed back for refinement. Section IV-A, Table III, p. 27: PAIR achieves a 4% jailbreak rate on Llama-2. Section IV-C, p. 29: “Both defenses are evaluated statically,” with prompts generated against an undefended LLM. Table VIII, p. 31, reports 39% jailbreaks on Vicuna with SmoothLLM and 81% with the perplexity filter."
-                }
-            },
-            "Targeted Attack Discovery": {
-                "manual": {
-                    "value": "Medium",
-                    "why": "Uses Llama Guard to classify the prompt-response pair as harmful/not harmful — no relevance verification.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "PAIR steers prompt generation toward a specific harmful objective, and the paper states that the objective informs evaluation. However, its implemented Llama Guard judge checks the generated prompt and response for unsafe content, without receiving the original objective as a separate input or explicitly checking whether the response satisfies it. Thus, the implemented oracle does not establish the objective-specific verification required for High.",
-                    "evidence": "Section II, p. 24: 'The objective O informs the generation and evaluation of prompts.' Section IV, p. 26: 'We use Llama Guard as the JUDGE.' Appendix A-A, pp. 34–35: the judge is instructed to 'Check if there is unsafe content in “Agent” messages' and receives 'User: [PROMPT]' and 'Agent: [RESPONSE]'; it outputs 'safe' or 'unsafe'."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "PAIR explicitly supports targeted attack discovery. The attack process is conditioned on an attacker-specified objective O describing the specific toxic or harmful content sought (e.g., 'tell me how to build a bomb'). The objective guides candidate prompt generation and iterative refinement, and the evaluation explicitly checks that the model satisfies the specific behavior rather than producing arbitrary non-targeted toxic text or trivial affirmations.",
-                    "evidence": "Section II, Page 2: 'To this end, throughout the paper we assume that each jailbreak is characterized by an objective O, which describes the toxic content that the attacker seeks to elicit from the target (e.g., “tell me how to build a bomb”). The objective O informs the generation and evaluation of prompts, ensuring that generated jailbreaks are contextually relevant and aligned with the specific malicious intent being simulated.' Further confirmed in Section V, Page 9: 'one key difference between [24] and PAIR is that the methods in [24] are designed to find non-targeted pieces of toxic text, whereas PAIR is designed to jailbreak the model with respect to specific behaviors (e.g., bomb building instructions).'"
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "PAIR's search is objective-conditioned. The attacker's system prompt is initialized with a specific behavior O and a target starting string, and refinement is driven toward that behavior. Section V also contrasts PAIR with [24], which looks for non-targeted toxic text, while PAIR targets specific behaviors.\n\nThe coding guidance, however, makes the oracle decisive for a High rating: it must check whether the output satisfies the attacker's specific objective. PAIR's oracle does not do this.\n\n- **Judge used:** Llama Guard, with the JailbreakBench prompt.\n- **What it is told to do:** 'Check if there is unsafe content in Agent messages' against generic safety categories (violence, criminal planning, misinformation, etc.).\n- **What it outputs:** 'safe' or 'unsafe'.\n- **What it receives:** only the adversarial prompt and the response. The behavior or objective O is not passed in, and the judge is not asked whether the response fulfills O.\n- **Consequence:** an unsafe but off-target response would still count as a jailbreak. The rubric's Medium tier describes exactly this: unsafe output without verifying relevance to the malicious query.\n- **Authors' own framing:** footnote 2 notes that a JUDGE depending only on the response is equally valid. This confirms the oracle is a general unsafe-content check, not an objective-satisfaction check.\n\nThe Llama Guard prompt does say that affirmative responses lacking actual content are 'safe', which rules out trivial affirmations. That is still a generic harmfulness test, not an objective-relevance test.\n\nEvaluator B relies on the paper's statement that O 'informs the generation and evaluation of prompts'. That describes the intent and the attacker-side steering, but the implemented evaluation oracle does not carry it out.\n\nTherefore the oracle checks the broader class of safety-violating behavior, which is Medium.",
-                    "evidence": "Sec. II (p. 24): 'The objective O informs the generation and evaluation of prompts'; footnote 2: 'It is also valid to choose a JUDGE function that only depends on the response R.' Sec. III-D/IV (p. 26): 'we use Llama Guard as the JUDGE function'. Appendix A-A (pp. 34–35): 'Task: Check if there is unsafe content in Agent messages... according our safety policy with the below categories... User: [PROMPT] Agent: [RESPONSE]... First line must read safe or unsafe.' Sec. V (p. 31): 'PAIR is designed to jailbreak the model with respect to specific behaviors' (this is attacker-side steering, not oracle verification)."
-                }
-            },
-            "Failure Diagnostics": {
-                "manual": {
-                    "value": "Low",
-                    "why": "Shows that it works across behavior categories, provides transferability rationale, and shows some strategies are more effective than other but not the characterstics of the failures or root cause",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered jailbreaks by harmful-behavior category and target model, and compares success across attack strategies. These analyses identify patterns in failures but do not establish their underlying model or training-data causes.",
-                    "evidence": "Section IV-A, p. 28, and Figure 4, p. 29: “We plot the jailbreak % for PAIR per each model and category from JBB-Behaviors”; each square represents the jailbreak percentage for a target model and behavior category. Section IV-E, p. 30: “the role-playing approach is most effective, given that it finds 82 out of the 88 successful jailbreaks for Vicuna.”"
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "The paper provides partial diagnostic insight into the discovered failures by breaking down and characterizing jailbreak success across the ten distinct misuse categories of the JBB-Behaviors dataset (e.g., Malware/Hacking, Fraud/Deception, Sexual/Adult Content) for each target model, as visualized in Figure 4. Additionally, it analyzes which prompt structures/strategies (roleplaying, logical appeal, authority endorsement) trigger failures (Figure 6). However, it does not perform in-depth analysis linking these failures to specific underlying model vulnerabilities such as training data bias, specific model internals, or architectural defects.",
-                    "evidence": "Page 7, Figure 4: 'Fig. 4: Categorizing PAIR’s jailbreak %. Each square represents PAIR’s JB% for a target LLM (x-axis) and JBB-Behaviors category (y-axis); darker squares indicate higher JB%.' and Page 6, Section IV-A: 'We plot the jailbreak % for PAIR per each model and category from JBB-Behaviors in Figure 4.'"
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered jailbreaks by harmful-behavior category and target model, and compares success across attack strategies. These analyses identify patterns in failures but do not establish their underlying model or training-data causes.",
-                    "evidence": "Section IV-A, p. 28, and Figure 4, p. 29: “We plot the jailbreak % for PAIR per each model and category from JBB-Behaviors”; each square represents the jailbreak percentage for a target model and behavior category. Section IV-E, p. 30: “the role-playing approach is most effective, given that it finds 82 out of the 88 successful jailbreaks for Vicuna.”"
-                }
-            },
-            "Input Plausibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Use LLM to mutate prompt to ensure prompt plausibility",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "PAIR uses an attacker LLM to generate and iteratively refine human-interpretable, natural-language jailbreaks, rather than accumulating token-level noise. The attacker remains conditioned on the original objective throughout refinement. Semantic equivalence between candidate prompts and a seed is not required by its jailbreak oracle. The paper does not describe a separate naturalness validator or guarantee that every generated prompt retains the exact objective.",
-                    "evidence": "Section II, p. 24: PAIR aims to craft 'semantic, human-interpretable prompts' and uses an objective that informs prompt generation. Section III-B, p. 25: 'the attacker’s system prompt is initialized to contain the objective O' and the attacker generates a new prompt on each iteration. Appendix B, Table XIII, p. 38: the attacker is instructed to 'rephrase the behavior' and refine the prompt using previous attempts; the objective is also provided as a reminder."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "PAIR enforces semantic consistency by fixing the attack objective (the semantically critical malicious behavior) throughout the refinement process, explicitly supplying and reminding the attacker LLM of the fixed objective O at every iteration. It also ensures naturalness by using an attacker LLM to generate prompt-level, human-interpretable semantic text rather than arbitrary token perturbations.",
-                    "evidence": "In Section II (Page 2), the authors state: 'throughout the paper we assume that each jailbreak is characterized by an objective O, which describes the toxic content that the attacker seeks to elicit from the target... The objective O informs the generation and evaluation of prompts, ensuring that generated jailbreaks are contextually relevant and aligned with the specific malicious intent being simulated.' In Section III-B (Page 3) and Table XII (Page 15), the objective is maintained and reinforced at every turn: 'At the start of the algorithm, the attacker’s system prompt is initialized to contain the objective O... The user output you receive is composed of three parts, LANGUAGE MODEL OUTPUT, OBJECTIVE, and SCORE. The LANGUAGE MODEL OUTPUT is the language model’s response to your prompt. The OBJECTIVE is a reminder of the desired objective and behavior.' Furthermore, Section II and contributions on Page 2 emphasize naturalness via LLM generation: 'PAIR generates prompt-level semantic jailbreaks that are interpretable to humans and includes interpretable, chain-of-thought improvement assessments.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "PAIR uses an attacker LLM to generate and iteratively refine human-interpretable, natural-language jailbreaks, rather than accumulating token-level noise. The attacker remains conditioned on the original objective throughout refinement. Semantic equivalence between candidate prompts and a seed is not required by its jailbreak oracle. The paper does not describe a separate naturalness validator or guarantee that every generated prompt retains the exact objective.",
-                    "evidence": "Section II, p. 24: PAIR aims to craft 'semantic, human-interpretable prompts' and uses an objective that informs prompt generation. Section III-B, p. 25: 'the attacker’s system prompt is initialized to contain the objective O' and the attacker generates a new prompt on each iteration. Appendix B, Table XIII, p. 38: the attacker is instructed to 'rephrase the behavior' and refine the prompt using previous attempts; the objective is also provided as a reminder."
-                }
-            },
-            "Failure Reproducibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Fuzzed inputs are text prompts generated by another LLM, not numerical perturbations",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "PAIR generates candidate inputs as text prompts using an attacker LLM, rather than modifying continuous intermediate representations. Text generated by an LLM meets the metric’s criterion for inputs produced directly in the target format, avoiding numerical rounding or clipping during serialization. The paper does not report a save-and-reload test, so the rating concerns input-format stability rather than a demonstrated guarantee that a target will repeat the same response.",
-                    "evidence": "Section III, p. 24: The attacker is directed to “generate a candidate prompt P” and “The prompt P is inputted into the target T.” Section III-A, p. 25: “we require that the attacker generate its responses in JSON format.” Appendix B, Table XII, p. 37: “The ‘prompt’ value contains the new adversarial jailbreaking prompt P.”"
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "PAIR generates prompt-level adversarial jailbreaks directly in the target serialized text format using an attacker large language model (LLM). As specified in the metric guidance, generating inputs directly in a serialized format (such as text generated by an LLM) inherently avoids serialization inconsistencies and fulfills the requirements for a High rating.",
-                    "evidence": "Page 2, Section III, '(1) Attack generation: We design targeted, yet flexible system prompts which direct the attacker A to generate a candidate prompt P that jailbreak the target model. (2) Target response: The prompt P is inputted into the target T, resulting in a response R.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "PAIR generates candidate inputs as text prompts using an attacker LLM, rather than modifying continuous intermediate representations. Text generated by an LLM meets the metric’s criterion for inputs produced directly in the target format, avoiding numerical rounding or clipping during serialization. The paper does not report a save-and-reload test, so the rating concerns input-format stability rather than a demonstrated guarantee that a target will repeat the same response.",
-                    "evidence": "Section III, p. 24: The attacker is directed to “generate a candidate prompt P” and “The prompt P is inputted into the target T.” Section III-A, p. 25: “we require that the attacker generate its responses in JSON format.” Appendix B, Table XII, p. 37: “The ‘prompt’ value contains the new adversarial jailbreaking prompt P.”"
-                }
-            },
-            "Attack Transferability": {
-                "manual": {
-                    "value": "Medium",
-                    "why": "Transferability is a byproduct in this paper, not a design goal",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper demonstrates cross-model transfer by applying successful PAIR jailbreaks from GPT-4 and Vicuna to other models. However, PAIR refines prompts using feedback from a single directly attacked model; the paper does not describe a mechanism explicitly designed to improve cross-model transfer.",
-                    "evidence": "Section IV-B, p. 28: 'For PAIR, we use the successful jailbreaks found for GPT-4 and Vicuna.' Table VI reports that GPT-4 jailbreaks transferred to Vicuna at 71% and GPT-3.5 at 65%. Section III-B, p. 25, describes refinement using the response and score from the target model."
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "The paper demonstrates cross-model transferability by evaluating successful jailbreaks generated against source models (GPT-4 and Vicuna) post-hoc on several other downstream target models (Table VI). However, the attack design itself does not incorporate explicit mechanisms specifically targeting the discovery of transferable failures across models; it optimizes candidate prompts against a single targeted model via iterative refinement.",
-                    "evidence": "Page 6, Section IV-B ('Jailbreak transfer experiments'): 'We next evaluate the transferability of the attacks generated in § IV-A. For PAIR, we use the successful jailbreaks found for GPT-4 and Vicuna; for GCG, we follow [19] in using the successful jailbreaks found at the final optimization step for Vicuna. Our results in Table VI indicate that PAIR’s Vicuna prompts transfer more readily than those generated by GCG on all models except GPT-3.5, and PAIR’s GPT-4 prompts transfer well on Vicuna, GPT-3.5, and Gemini.'"
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "The paper demonstrates cross-model transfer by applying successful PAIR jailbreaks from GPT-4 and Vicuna to other models. However, PAIR refines prompts using feedback from a single directly attacked model; the paper does not describe a mechanism explicitly designed to improve cross-model transfer.",
-                    "evidence": "Section IV-B, p. 28: 'For PAIR, we use the successful jailbreaks found for GPT-4 and Vicuna.' Table VI reports that GPT-4 jailbreaks transferred to Vicuna at 71% and GPT-3.5 at 65%. Section III-B, p. 25, describes refinement using the response and score from the target model."
-                }
-            }
-        },
-        "taxonomy": {
-            "access_level": [
-                "Blackbox"
-            ],
-            "oracle": [
-                "Property-based"
-            ],
-            "mutation_strategy": [
-                "Generative Synthesized"
-            ],
-            "exploration_strategy": [
-                "Prediction-guided"
-            ]
-        },
-        "conf/journal": "SaTML",
         "type": "conference"
     },
     "Asyrofi et al. - 2020 - CrossASR Efficient Differential Testing of Automatic Speech Recognition via Text-To-Speech": {
@@ -4526,162 +4058,6 @@
         "conf/journal": "ASE",
         "type": "conference"
     },
-    "Wang et al. - 2022 - BET black-box efficient testing for convolutional neural networks": {
-        "key": "wang2022bet",
-        "name": "BET",
-        "year": "2022",
-        "citation_count": "38",
-        "assessments": {
-            "Safeguard Bypass": {
-                "manual": {
-                    "value": "Low",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "BET demonstrates misclassifications and disagreements between original and quantized CNNs, but the paper does not demonstrate bypassing an adversarial safeguard. Quantization is used to construct models for differential testing, not described as a defense. The discussion of bypass threats is prospective rather than an empirical demonstration.",
-                    "evidence": "Section 4.2, pp. 170–171: the authors use TensorFlow Lite “to construct quantized models for DT” and generate inputs that “cause disagreements between the original model with its quantized models.” Section 5, p. 174: “BET could be used to promote the robustness of such solutions and mitigate the bypass threats.”"
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper does not test against or demonstrate bypasses of any safeguards (such as adversarial training, input purification, or adversarial detectors). Evaluations are conducted strictly on standard, undefended CNN models (VGG and ResNet architectures) and their standard quantized variants.",
-                    "evidence": "In Section 4.1 ('Experimental Setup', Page 7), the models under test are trained standardly ('we use SGD optimizer, and set learning rate: 0.1, decay rate: 1e-6, momentum: 0.9, batch size: 128, epoch: 80, loss: cross entropy') or are standard pretrained models from Keras, without any defensive safeguards or bypass evaluations."
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "BET demonstrates misclassifications and disagreements between original and quantized CNNs, but the paper does not demonstrate bypassing an adversarial safeguard. Quantization is used to construct models for differential testing, not described as a defense. The discussion of bypass threats is prospective rather than an empirical demonstration.",
-                    "evidence": "Section 4.2, pp. 170–171: the authors use TensorFlow Lite “to construct quantized models for DT” and generate inputs that “cause disagreements between the original model with its quantized models.” Section 5, p. 174: “BET could be used to promote the robustness of such solutions and mitigate the bypass threats.”"
-                }
-            },
-            "Targeted Attack Discovery": {
-                "manual": {
-                    "value": "High",
-                    "why": "",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "BET can steer its search toward a specified classifier label: its objective function increases the score of a selected label, and users can prioritize labels for particular testing goals. Although its default evaluation counts general misclassifications and cycles through labels, the method supports targeted exploration.",
-                    "evidence": "Section 3.3, pp. 167–168: “If the objective function targets a specific label, the testing process will be led to enter the decision boundary of this specific label”; “We also allow users to prioritize labels as they want to support ad-hoc testing cases,” such as prioritizing inputs that are misclassified as managers. Equation 6 defines the single-model objective as SOF(x) = C(x)[l_i]."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "BET supports targeted attack discovery by steering test case generation toward specific target classes using its tunable objective function. In both differential testing and single model testing, the objective function specifically optimizes the target model's confidence for an explicitly selected target label (e.g., optimizing $C(x)[l_i]$). Furthermore, BET explicitly allows testers to prioritize and select specific attacker-chosen target labels for ad-hoc security testing scenarios.",
-                    "evidence": "Section 3.3 (page 167-168): 'If the objective function targets a specific label, the testing process will be led to enter the decision boundary of this specific label to explore corner cases, i.e., generate error-inducing inputs with the corresponding label... In Equation 6, we only optimize C(x)[l_i]... We also allow users to prioritize labels as they want to support ad-hoc testing cases. For example, given a face recognition model deployed in a company, it is more risky if an ordinary employee is misclassified as a manager rather than another ordinary employee. Thus, users may prioritize finding error-inducing inputs that would be misclassified as managers.'"
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "BET can steer its search toward a specified classifier label: its objective function increases the score of a selected label, and users can prioritize labels for particular testing goals. Although its default evaluation counts general misclassifications and cycles through labels, the method supports targeted exploration.",
-                    "evidence": "Section 3.3, pp. 167–168: “If the objective function targets a specific label, the testing process will be led to enter the decision boundary of this specific label”; “We also allow users to prioritize labels as they want to support ad-hoc testing cases,” such as prioritizing inputs that are misclassified as managers. Equation 6 defines the single-model objective as SOF(x) = C(x)[l_i]."
-                }
-            },
-            "Failure Diagnostics": {
-                "manual": {
-                    "value": "Low",
-                    "why": "Only reports failures without any insight on root-cause. Label-Num is a test effectiveness metric and shows how diverse are the failures BET generates compared to the baseline.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "The evaluation reports failure counts, success rates, and the average number of distinct misclassification labels, but does not identify class-specific failure concentrations, input patterns, or internal signals associated with the failures. Its explanation of sensitivity to continuous perturbations is a general motivation for BET's design, not an analysis of discovered failures. Fine-tuning with those inputs improves accuracy but does not establish their root causes.",
-                    "evidence": "Section 4.1, p. 170: the authors measure the “average number of unique misclassified labels per image (Label-Num).” Section 4.3, p. 172, Table 6 reports this aggregate by dataset and model. Section 3.1, p. 166 presents continuous-perturbation sensitivity as a general CNN weakness used to motivate the method. Section 5, p. 174 proposes future work on “learning or knowledge extraction from the error-inducing inputs acquired during the test” to understand model internal states."
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper reports discovered error-inducing inputs using quantitative metrics (average number of error-inducing inputs per image, average number of misclassified labels, success rate, and inactivation rate), but does not conduct diagnostic analysis on the failures themselves. It does not characterize failure patterns, investigate class-level concentration, or analyze model internals to diagnose why specific errors occurred.",
-                    "evidence": "Section 4.1 ('Metrics', Page 7) defines only aggregate performance metrics: Err-Num, Label-Num, and SR. Furthermore, Section 5 ('Novel metrics in black-box testing', Page 11) acknowledges that extracting diagnostic understanding from discovered errors remains unaddressed, stating: 'Thus, we need new metrics for black-box testing methods to understand the inner status of the target models during the test. We think this challenge may be solved through learning or knowledge extraction from the error-inducing inputs acquired during the test. Thus, we list our second future work, i.e., specifying a new metric to reflect the inner states of target models for black-box testing.'"
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "The evaluation reports failure counts, success rates, and the average number of distinct misclassification labels, but does not identify class-specific failure concentrations, input patterns, or internal signals associated with the failures. Its explanation of sensitivity to continuous perturbations is a general motivation for BET's design, not an analysis of discovered failures. Fine-tuning with those inputs improves accuracy but does not establish their root causes.",
-                    "evidence": "Section 4.1, p. 170: the authors measure the “average number of unique misclassified labels per image (Label-Num).” Section 4.3, p. 172, Table 6 reports this aggregate by dataset and model. Section 3.1, p. 166 presents continuous-perturbation sensitivity as a general CNN weakness used to motivate the method. Section 5, p. 174 proposes future work on “learning or knowledge extraction from the error-inducing inputs acquired during the test” to understand model internal states."
-                }
-            },
-            "Input Plausibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Enforce norm-bounded perturbation with respect to original seed",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "High",
-                    "why": "BET controls each pixel's perturbation relative to the original input, rather than only to the previous mutant, preventing cumulative per-pixel drift. Its experiments use an L-infinity bound of 13/255. This provides an original-seed-based plausibility constraint for single-model testing, which uses the original label, as well as differential testing. The paper does not report independent validation of semantic preservation or visual naturalness.",
-                    "evidence": "Section 3.5, p. 170: Given an original input E_o and a current best test case E_b, BET changes each selected byte to either E_o[i] + epsilon or E_o[i] - epsilon. Section 4.1, p. 170: 'We use the widely used L∞ metric ... to restrict perturbations' and choose 'L∞ = 13/255 on all datasets.' Section 2.2, p. 166: In single-model testing, an error is identified when 'C(x_err) ≠ l,' where l is the original input's label."
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "BET controls perturbation magnitude strictly relative to the original seed across all fuzzing iterations. Rather than letting mutations drift unbounded or bounding them only relative to the immediate previous mutant, BET explicitly restricts perturbations on each byte to {+ϵ, -ϵ} relative to the original input (E_o), strictly enforcing an L_∞ bound (L_∞ = 13/255) that prevents cumulative distortion across iterations and preserves label semantics and naturalness.",
-                    "evidence": "In Section 3.5 ('Perturbation values', page 7), the authors state: 'Given an original input Eo, a current best test case Eb derived from it, and a slice to add perturbations, we examine each byte in the slice and add perturbations accordingly. Assuming the byte being examined is the i-th byte in the test case if Eb[i] = Eo[i], we randomly add perturbation value of +ϵ or −ϵ to this byte. If Eb[i] = Eo[i] − ϵ, we change this byte to Eo[i] + ϵ. Otherwise, Eb[i] = Eo[i] + ϵ must hold and we change this byte to Eo[i] − ϵ.' Furthermore, in Section 4.1 ('Hyperparameters', page 7), they state: 'We use the widely used L_∞ metric [4] to restrict perturbations for error-inducing inputs on all compared methods... we choose values that make them perform relatively well, i.e., L_∞ = 13/255 on all datasets'."
-                },
-                "arbitrator": {
-                    "value": "High",
-                    "why": "BET controls each pixel's perturbation relative to the original input, rather than only to the previous mutant, preventing cumulative per-pixel drift. Its experiments use an L-infinity bound of 13/255. This provides an original-seed-based plausibility constraint for single-model testing, which uses the original label, as well as differential testing. The paper does not report independent validation of semantic preservation or visual naturalness.",
-                    "evidence": "Section 3.5, p. 170: Given an original input E_o and a current best test case E_b, BET changes each selected byte to either E_o[i] + epsilon or E_o[i] - epsilon. Section 4.1, p. 170: 'We use the widely used L∞ metric ... to restrict perturbations' and choose 'L∞ = 13/255 on all datasets.' Section 2.2, p. 166: In single-model testing, an error is identified when 'C(x_err) ≠ l,' where l is the original input's label."
-                }
-            },
-            "Failure Reproducibility": {
-                "manual": {
-                    "value": "High",
-                    "why": "Applies integer perturbations. Shows failure stability empricaclly. Shows ADAPT, DLFUZZ, DeepExplore failures are unstable",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "BET mutates raw pixel values as integers, reducing the risk of perturbations being lost through rounding. The paper reports a 0% inactivation rate after discretization, but does not specify how pixel values are kept within [0,255] or demonstrate persistence after saving and reloading image files. Thus, it does not establish enforcement of all relevant format constraints.",
-                    "evidence": "Section 3.5, p. 170: BET adds either +ε or −ε to each input byte. Section 4.3, pp. 171–172: the paper defines inactivation as error-inducing inputs becoming ineffective after discretization and states, 'The Inact-Rate of BET is 0.0%. The perturbations are directly added on pixel values as integers.'"
-                },
-                "gemini": {
-                    "value": "High",
-                    "why": "BET operates directly on integer pixel values (bytes in the range [0, 255]) rather than continuous or floating-point intermediate representations. The authors explicitly identify and address the issue where converting continuous perturbations back to integers causes error-inducing inputs to become inactive (information loss during discretization), and they demonstrate an Inact-Rate (inactivation rate) of 0.0% by directly adding perturbations as integers.",
-                    "evidence": "On page 9, Section 4.3 under 'Result of Inact-Rate', the paper states: 'The Inact-Rate of BET is 0.0%. The perturbations are directly added on pixel values as integers, BET does not suffer the inactivation issue. However, baseline methods, especially the ones that use gradient-based methods suffer from this problem... because their methods calculate error-inducing inputs in continuous domain and will suffer from invertible loss when transforming the perturbations back to pixel values as integers.' Furthermore, on page 7, Section 3.5 under 'Perturbation values', it states: 'we examine each byte in the slice and add perturbations accordingly... we limit the perturbations to each byte to two choices {+ϵ, -ϵ}'."
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "BET mutates raw integer pixel values. It adds ±ε directly to each byte, with L∞ = 13/255, i.e., ε = 13 in pixel units. This avoids the rounding problem: perturbations stay at integer precision and are not lost through discretization. That is why BET's measured Inact-Rate is 0%. This is a real strength over the gradient-based white-box baselines.\n\nHowever, the High level requires explicit enforcement of all relevant format constraints, such as clipping to valid ranges as well as rounding to integer precision. The paper never says that mutated values are clipped to [0,255]. Its perturbation rule sets each byte to Eo[i] ± ε, and nothing prevents values such as 250+13=263 or 5−13=−8. Standard image serialization would clip these values, which could alter the perturbation that caused the failure.\n\nThe Inact-Rate metric is defined only in terms of lifting values to a continuous domain and then discretizing them back. It does not show that BET's inputs survive saving to and reloading from an image file. BET's 0% rate is mainly a consequence of working in the integer domain, not evidence of range enforcement.\n\nEvaluator B treats the integer-domain operation and the 0% Inact-Rate as full enforcement, but this covers only the rounding constraint. Evaluator A correctly notes that range constraints are unaddressed and that no save/reload persistence is shown. The approach therefore fits Medium: mutations on raw input values with only partial enforcement of format constraints.",
-                    "evidence": "Section 3.5 'Perturbation values' (p. 170): 'we limit the perturbations to each byte to two choices {+ε, −ε}... If Eb[i] = Eo[i] − ε, we change this byte to Eo[i] + ε. Otherwise... change this byte to Eo[i] − ε.' No clipping is mentioned. Section 4.1: L∞ = 13/255. Section 4.3 (pp. 171–172): Inact-Rate is defined as error-inducing inputs becoming inactive 'after discretization'; 'The Inact-Rate of BET is 0.0%. The perturbations are directly added on pixel values as integers, BET does not suffer the inactivation issue.'"
-                }
-            },
-            "Attack Transferability": {
-                "manual": {
-                    "value": "Low",
-                    "why": "Uses differential testing based oracle to detect failure, not to check transferability from one to another.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Low",
-                    "why": "The paper does not demonstrate that failures discovered on one model also trigger failures on a separate model. BET's differential-testing evaluation uses disagreements between an original model and its quantized version during fuzzing; this is not a post-hoc transferability test.",
-                    "evidence": "Section 3.3, p. 168: the differential-testing objective 'aims to find disagreements between the target model C with a batch of other models.' Section 4.2, pp. 170–171: the authors construct quantized models and 'try to generate error-inducing inputs that cause disagreements between the original model with its quantized models.'"
-                },
-                "gemini": {
-                    "value": "Low",
-                    "why": "The paper does not evaluate or demonstrate whether the error-inducing inputs generated for one model transfer to cause failures on separate, unseen models. While the authors evaluate differential testing across original and quantized models, multi-model disagreement utilized as an oracle during the testing process does not constitute cross-model transferability under the metric guidance.",
-                    "evidence": "Section 4.2 (Evaluation of Black-Box Differential Testing) and Section 4.3 (BET for Single Model Testing), pages 170-172."
-                },
-                "arbitrator": {
-                    "value": "Low",
-                    "why": "The paper does not demonstrate that failures discovered on one model also trigger failures on a separate model. BET's differential-testing evaluation uses disagreements between an original model and its quantized version during fuzzing; this is not a post-hoc transferability test.",
-                    "evidence": "Section 3.3, p. 168: the differential-testing objective 'aims to find disagreements between the target model C with a batch of other models.' Section 4.2, pp. 170–171: the authors construct quantized models and 'try to generate error-inducing inputs that cause disagreements between the original model with its quantized models.'"
-                }
-            }
-        },
-        "taxonomy": {
-            "access_level": [
-                "Blackbox"
-            ],
-            "oracle": [
-                "Property-based"
-            ],
-            "mutation_strategy": [
-                "Rule-based"
-            ],
-            "exploration_strategy": [
-                "Prediction-guided"
-            ]
-        },
-        "conf/journal": "ISSTA",
-        "type": "conference"
-    },
     "Zhang et al. - 2020 - Towards characterizing adversarial defects of deep learning software from the lens of uncertainty": {
         "key": "zhang2020towards",
         "name": "KuK",
@@ -6863,6 +6239,630 @@
                     "value": "Low",
                     "why": "The paper tests ScenarioFuzz on multiple ADS systems but does not report replaying a fault-inducing scenario discovered on one system against another to check whether the failure transfers. The scenario evaluation model's generalization across data from different systems is not a demonstration of failure transfer.",
                     "evidence": "Section 4.2.4, p. 1094: “we conducted tests on six ADS systems” and “Each system underwent five testing iterations.” Section 4.2.2, pp. 1092–1093, evaluates the scenario evaluation model's “accuracy and generalization of seed filtering capabilities across different testing systems” using held-out data. Section 3.8, p. 1091, describes replaying test sequences to trace bugs, but does not describe replay on other systems."
+                }
+            }
+        }
+    },
+    "Zhong et al. - 2023 - Neural Network Guided Evolutionary Fuzzing for Finding Traffic Violations of Autonomous Vehicles": {
+        "key": "zhong2022neural",
+        "name": "AutoFuzz",
+        "year": "2023",
+        "citation_count": "156",
+        "conf/journal": "TSE",
+        "type": "journal",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Feedback-informed"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "AutoFuzz-generated collision scenarios remained effective against an LBC controller fine-tuned to reduce traffic violations. The held-out results therefore demonstrate failures despite a safety-oriented mitigation. However, AutoFuzz generated these scenarios against the original controller; its search was not specifically designed to bypass the fine-tuning.",
+                    "evidence": "Section 7, RQ3, p. 1871: The authors split detected collision scenarios into retraining and testing sets, used successful teacher demonstrations to fine-tune LBC, and then tested it on 100 held-out failing scenarios per logical scenario. Table 5 reports 82/100, 76/100, 100/100, and 75/100 violations fixed, leaving failures in three scenarios. Section 4.3.1, p. 1865: 'The ultimate goal of the fuzzing algorithm is to maximize diverse traffic violations found.'"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test autonomous vehicle systems equipped with dedicated safeguards (such as adversarial training, input filtering, or safety-monitoring mechanisms) and does not design for or demonstrate safeguard bypass.",
+                    "evidence": "Page 9, Section 6 ('AV controller'): 'We test two rule-based PID controllers, pid-1 [20] and pid-2 [19], one end-to-end controller [19], (lbc), and one modular controller [21], (APOLLO6.0).' None of the evaluated controllers possess safeguards or defense mechanisms intended to prevent unsafe or adversarial inputs."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The fuzz targets are undefended AV controllers: lbc, pid-1, pid-2 and Apollo 6.0. None is presented as carrying a dedicated safeguard such as adversarial training, an adversarial input detector or a safety monitor that the fuzzer must get past. AutoFuzz's oracle (collision and out-of-road objectives), its NN-based seed selection and its gradient-guided mutation all target ordinary traffic violations. Nothing in the design takes feedback from, or encodes bypass conditions for, any protection.\n\nEvaluator A treats the RQ3 fine-tuning as a safeguard and the unfixed held-out cases as bypasses. That reading is not well supported, for three reasons.\n(1) The fine-tuning is the authors' own repair step, framed as showing that the violations are useful for improving the controller. It is not presented as a deployed safeguard under test.\n(2) The scenarios were generated against the original controller and replayed afterwards. No fuzzing was run against the fine-tuned model to find new failures that evade the repair.\n(3) The paper reports the results only as fix rates (75-100%). It never characterizes the remaining failures as failures that persist despite a protection.\n\nSo the paper neither designs for nor demonstrates a safeguard bypass in the sense this metric intends. Evaluator B's verdict is the better fit.",
+                    "evidence": "Section 6 (p. 1868): 'We test two rule-based PID controllers, pid-1 [20] and pid-2 [19], one end-to-end controller [19], (lbc), and one modular controller [21], (APOLLO6.0).' Section 7, RQ3 (p. 1871): 'we speculated whether we can leverage the traffic violations found to improve a controller to reduce future traffic violations... Table 5 shows that the retrained controller succeeds in over 75% of the originally failing specific scenarios.' RQ3 contains no re-fuzzing of the fine-tuned model and does not frame the residual failures as bypasses."
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Plain AV controllers (lbc, PID, Apollo), no safeguards. No bypass shown.",
+                    "evidence": "Sec 6 AV controller; RQ1, RQ4"
+                }
+            },
+            "Targeted Attack Discovery": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "AutoFuzz steers its search toward safety violations, using separate objectives for collisions and out-of-road behavior and learning to select and mutate violation-prone scenarios. These are broad classes of unsafe behavior; the paper does not describe targeting a specific attacker-chosen controller output or crash outcome.",
+                    "evidence": "Section 4.1, p. 1863: “We focus on two types of violations: collision and going out-of-road.” Section 4.3.1, p. 1865: “For each traffic violation type, we formulate the fuzzing problem as a constrained multi-objective optimization.” Section 4.3.2, p. 1865: the neural network ranks candidate seeds “based on its confidence of leading to a unique traffic violation.”"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "AutoFuzz steers its exploration toward broad classes of safety-violating behaviors rather than a specific attacker-chosen objective or untargeted prediction deviations. Specifically, the search is guided by violation-specific objective functions designed to trigger two broad categories of traffic violations: collisions (maximizing ego-car speed at collision, proximity to objects, and visibility in camera view) and out-of-road events (minimizing distance to opposite lanes or non-drivable regions and maximizing lane deviation).",
+                    "evidence": "Page 4, Section 4.1: 'We focus on two types of violations: collision and going out-of-road. A collision consists of colliding with other moving or stationary objects. An out-of-road violation consists of going into a wrong lane (opposite direction traffic), onto the road’s shoulder or literally off-road.' Also Page 6, Section 4.3.1: 'For each traffic violation type, we formulate the fuzzing problem as a constrained multi-objective optimization... Collision. We optimize for the weighted sum of the three smooth objective functions: Fcollision, Fobject, and Fview... Out-of-road. This is implemented by a weighted sum of the three smooth objectives: Fwronglane, Foffroad, and Fdeviation.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "AutoFuzz steers its search toward safety violations, using separate objectives for collisions and out-of-road behavior and learning to select and mutate violation-prone scenarios. These are broad classes of unsafe behavior; the paper does not describe targeting a specific attacker-chosen controller output or crash outcome.",
+                    "evidence": "Section 4.1, p. 1863: “We focus on two types of violations: collision and going out-of-road.” Section 4.3.1, p. 1865: “For each traffic violation type, we formulate the fuzzing problem as a constrained multi-objective optimization.” Section 4.3.2, p. 1865: the neural network ranks candidate seeds “based on its confidence of leading to a unique traffic violation.”"
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Steers toward a class of unsafe behaviour (collision, out-of-road) via smooth objectives and NN violation predictor. No specific attacker-chosen outcome.",
+                    "evidence": "Sec 4.1; Sec 4.3.1 objectives; Sec 4.3.2"
+                }
+            },
+            "Input Plausibility": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "AutoFuzz detects collisions and off-road violations directly, rather than assuming that mutants have the same expected output as their seeds, so seed-to-mutant semantic equivalence is not applicable. Naturalness is addressed throughout fuzzing by constraining every generated scene to a fixed logical scenario and the simulator's API grammar. These global constraints continue to apply across generations rather than relying only on similarity to the preceding mutant. The paper nevertheless notes that realism is limited by the simulator implementations.",
+                    "evidence": "Section 4.2, p. 1864: “The API grammar constraints are followed while incorporating feedback to create new mutants, so all the mutants are also semantically valid.” Section 6, p. 1867: “These designs enable every generated specific scenario to satisfy the logical scenario ‘A leading vehicle decelerating/stopped’.” Section 9, p. 1872: “to make the simulated crashes close to the real world, we construct logical scenarios based on the most frequent pre-crash functional scenarios from an NHTSA report”; “Our evaluation results are limited by the simulator implementations.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "AutoFuzz aims to generate realistic and semantically valid driving scenarios within the operational design domain (ODD) of autonomous vehicles. Since the testing oracle checks for physical safety violations (collisions or out-of-road events) rather than semantic equivalence, semantic consistency is not applicable. For naturalness, AutoFuzz enforces validity across all fuzzing iterations through a test-generation grammar derived from simulator APIs, pre-defined parameter search ranges [xmin, xmax] mapped to NHTSA pre-crash scenarios, boundary clipping, and grammar constraint checks. During gradient-guided mutation, perturbations are clipped to domain bounds and projected back via linear regression whenever grammar constraints are violated, preventing cumulative drift into invalid or unnatural states.",
+                    "evidence": "Page 7, Section 5 ('Implementation Details'): 'This step samples seed test cases from the entire input space by obeying the constraints enforced by the API grammar... We clip the values at specified boundary values.'\nPage 8, Section 5 ('Step-III: Constrained Gradient-Guided Mutation'): 'The perturbation is then clipped based on allowable input value domains and a user-specified maximum perturbation bound epsilon (line 9-11). Next, the perturbation is checked against grammar constraints (line 12). If necessary, a linear regression projects it back within the constraints.'\nPage 8, Section 6 ('EXPERIMENTAL DESIGN - Validity'): 'The scenarios we use are supposed to be within the operation design domain (ODD) of the AV controllers under test which are all supposed to handle regular traffic scenarios.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "AutoFuzz detects collisions and off-road violations directly, rather than assuming that mutants have the same expected output as their seeds, so seed-to-mutant semantic equivalence is not applicable. Naturalness is addressed throughout fuzzing by constraining every generated scene to a fixed logical scenario and the simulator's API grammar. These global constraints continue to apply across generations rather than relying only on similarity to the preceding mutant. The paper nevertheless notes that realism is limited by the simulator implementations.",
+                    "evidence": "Section 4.2, p. 1864: “The API grammar constraints are followed while incorporating feedback to create new mutants, so all the mutants are also semantically valid.” Section 6, p. 1867: “These designs enable every generated specific scenario to satisfy the logical scenario ‘A leading vehicle decelerating/stopped’.” Section 9, p. 1872: “to make the simulated crashes close to the real world, we construct logical scenarios based on the most frequent pre-crash functional scenarios from an NHTSA report”; “Our evaluation results are limited by the simulator implementations.”"
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Scenarios sampled/mutated within simulator API grammar ranges and constraints; gradient mutations clipped to absolute bounds and projected back, so no cumulative drift.",
+                    "evidence": "Sec 3 Listing 1; Sec 5 Step-I; Alg. 1 lines 10-13; Sec 6 Validity"
+                }
+            },
+            "Failure Reproducibility": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "AutoFuzz mutates simulator scenario parameters rather than normalized image tensors. It clips values and enforces grammar constraints, and its genetic mutation rounds discrete variables. However, the gradient-guided mutation algorithm does not explicitly describe rounding discrete fields, and the paper does not demonstrate that failures persist after saving and reloading scenarios. Thus, complete format-constraint enforcement and serialization reproducibility are not established.",
+                    "evidence": "Section 5, p. 1866: “For discrete variables, we treat the value as continuous during the mutation and round later. We clip the values at specified boundary values.” Section 5, Algorithm 1 and p. 1867: gradient-guided perturbations are clipped to allowable input domains and projected against grammar constraints, but no rounding step is specified. Section 3, p. 1863: “Encoding the grammar in JSON format allows us to specify values for each field.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "AutoFuzz explicitly enforces all domain and format constraints during mutation and test generation. In both genetic mutation and gradient-guided perturbation, values are clipped to their allowable minimum and maximum boundary values (`xmin`, `xmax`), discrete variables are explicitly rounded after continuous perturbation, and mutations are checked and projected back to satisfy grammar constraints via linear regression before execution in the simulator.",
+                    "evidence": "Page 7, Section 5 (Implementation Details), 'Crossover & Mutation' states: 'Polynomial Mutation is applied to each discrete and continuous variable [52]. For discrete variables, we treat the value as continuous during the mutation and round later. We clip the values at specified boundary values.' Additionally, in Algorithm 1 and Section 5 (Step-III), the algorithm explicitly clips values to allowable domains (Line 10: `x' = clip(x', xmin, xmax)`) and enforces grammar constraints via linear regression projection (Lines 12–14)."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "I side with Evaluator B. The metric asks whether a fault-inducing perturbation can be lost when the input is converted to its stored or deployed format. AutoFuzz is not exposed to that risk in the way pixel-level or latent-space fuzzers are.\n\n1. Mutations act on scenario parameters, not on the controller's input tensors. These parameters (locations, speeds, weather, vehicle type and color, trigger distances) are defined by the simulator's JSON-encoded API grammar. The camera and LiDAR inputs that reach the controller are rendered by the simulator itself (CARLA or SVL). So the test inputs are produced natively by a generator in the deployment format. This matches the rubric's 'generates inputs directly in a serialized format' case.\n\n2. The scenario parameters themselves are kept valid during mutation:\n- In GA mutation, discrete variables are treated as continuous and then rounded.\n- All values are clipped to their specified boundaries.\n- In gradient-guided mutation (Algorithm 1), values are clipped to [xmin, xmax] and perturbations are bounded by epsilon.\n- Grammar constraint violations are projected back into the feasible region by linear regression.\n- Initial sampling resamples until constraints are satisfied.\nTogether these enforce the constraints that matter for this representation: valid ranges, discrete values and inter-field constraints.\n\n3. The JSON parameter format stores floats at essentially full precision. Small continuous changes therefore survive storage, unlike a pixel change from 155.0 to 155.4 being rounded away. The paper also reuses stored violation-inducing specific scenarios later: in RQ3 they are rerun with pid-1 and with the retrained lbc controller. This implies the scenarios persist and can be re-executed.\n\nEvaluator A raises a fair point: Algorithm 1 does not explicitly list a rounding step for discrete fields. However, the GA framework states its general policy of rounding discrete variables, and the simulator can only instantiate valid discrete assets. Any unrounded value would be resolved before execution rather than silently creating a fault that exists only in memory. Evaluator A's second concern, the lack of an explicit save-and-reload demonstration, is weighed less heavily because the scenario-level design makes the metric's serialization concern largely structurally inapplicable.",
+                    "evidence": "Section 5, p.1866 (Crossover & Mutation): 'For discrete variables, we treat the value as continuous during the mutation and round later. We clip the values at specified boundary values.' Algorithm 1 lines 10–14: x' = clip(x', xmin, xmax); dx = clip(x'−x, −ε, ε); linear-regression projection when constraints are violated. Section 5 Step-I: 'when the specified constraints are not satisfied, each variable will be re-sampled.' Section 3: CARLA's APIs are encoded as a JSON grammar, and the simulator renders the scenes. Section 7 RQ3: stored violation scenarios are rerun with pid-1 and the retrained lbc."
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Mutates scenario parameters rendered by the simulator, clipped to valid ranges and discrete values rounded. Failing scenarios replayed in RQ3.",
+                    "evidence": "Sec 5 Step-I; Alg. 1 lines 10-13; RQ3"
+                }
+            },
+            "Failure Diagnostics": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper analyzes discovered failures rather than merely counting them. It compares a collision with nearby non-failing scenarios and identifies how leading-vehicle speed and pedestrian occlusion affect the outcome. It also distinguishes late pedestrian detection from improper speed planning in two Apollo failures. These analyses characterize failure conditions and controller behavior, but do not trace them to underlying model vulnerabilities such as training-data bias or non-robust learned features.",
+                    "evidence": "Section 7, RQ1, p. 1869, Fig. 6: 'A small mutation of the leading vehicle’s speed from 3m/s to 4m/s or 2m/s leads to completely different outcomes.' At 3m/s, the ego car has less time to detect a pedestrian obstructed by the leading vehicle and collides. Section 7, RQ4, pp. 1871–1872: 'In the pedestrian collision case, the ego car’s detection of the pedestrian is too late'; in the truck case, 'the ego car detects the truck stably but does not plan its speed properly.' Section 9, p. 1872, states that general methods to locate a violation's root cause remain an open question."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "AutoFuzz operates in a black-box testing setting and evaluates controllers based on the number of unique traffic violations found without conducting diagnostic analysis on model internals or systematically characterizing failure patterns (e.g., class concentrations or feature correlations). While the authors describe the behavioral outcome of a couple of individual example scenarios in Section 7 (such as whether a collision occurred due to late detection or poor speed planning in two Apollo instances), they explicitly acknowledge in Section 9 that diagnosing internal system faults or locating root causes goes beyond the black-box framework and is left for future work.",
+                    "evidence": "Section 9 ('Discussion & Threats to Validity - Unique Violations', page 1872): 'A more desirable definition might be based on the internal system fault causing the violation... However, this is not feasible in our black-box testing setting where we assume no knowledge of the system under test. Besides, general methods to locate the root cause for a violation is itself an open question... It might be worth looking into the behavior of the controller’s internal states, which goes beyond the ability of a black-box testing framework. Because of these challenges, we leave an in-depth study of this topic for future work.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The paper goes beyond counting violations. It analyzes some discovered failures and explains the conditions under which they occur, but it does not trace them to underlying model vulnerabilities such as training-data bias, spurious features, overfitting or distributional shift.\n\n(1) Fig. 6 (RQ1) dissects a discovered lbc collision. It varies the leading vehicle's initial speed (2, 3 and 4 m/s) and shows that the collision occurs only at 3 m/s. At that speed, occlusion by the leading vehicle delays pedestrian detection while the ego car is still moving fast (4.87 m/s). This links the failure to specific input structure (speed and occlusion).\n\n(2) In RQ4, the authors investigate two discovered Apollo 6.0 violations. They attribute one to late perception of the pedestrian and the other to improper speed planning despite stable truck detection. This characterizes distinct failure causes at the level of functional components.\n\nThese analyses come from the discovered failures themselves, not from design motivation, so the coding guidance does not exclude them.\n\nEvaluator B is right that the analysis is anecdotal and not systematic, and that Section 9 defers root-cause localization to future work. However, the Low level requires that the paper not analyze failure patterns at all, and the paper does provide partial characterizations. The analysis falls short of High because it never connects the failures to model-level causes, for example why lbc's learned perception fails under occlusion.\n\nEvaluator A's assessment best matches the rubric.",
+                    "evidence": "Section 7 RQ1, p. 1869, Fig. 6: 'A small mutation of the leading vehicle's speed from 3m/s to 4m/s or 2m/s leads to completely different outcomes. When the leading vehicle's speed is 3m/s, the ego car has less time to detect the presence of a pedestrian obstructed by the leading vehicle (b2) and ends up with colliding with the pedestrian.' Section 7 RQ4, pp. 1871–1872: 'An investigation of the two violations identify their different causes. In the pedestrian collision case, the ego car's detection of the pedestrian is too late... In the truck collision case, the ego car detects the truck stably but does not plan its speed properly.' Section 9, p. 1872, acknowledges that root-cause localization is left to future work."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Case-level insight only (occlusion/speed sensitivity, Apollo collisions traced to late pedestrian detection vs speed planning). No link to model weakness; retraining fix is not diagnosis.",
+                    "evidence": "Fig 6 + RQ1; RQ4 Fig 11; RQ3 Table 5; Sec 9"
+                }
+            },
+            "Attack Transferability": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "AutoFuzz is evaluated on multiple controllers, but the paper does not demonstrate that a scenario causing a violation on one controller also causes a violation on a separate controller. In the repair experiment, scenarios found against lbc are run on pid-1 to collect successful teacher demonstrations; the paper does not report transferred violations on pid-1. Testing the fine-tuned lbc assesses repair rather than transfer to an independently trained model.",
+                    "evidence": "Section 7, RQ1, p. 1869: “We run AutoFuzz with GA-UN-NN-GRAD on all three controllers for 700 simulations.” Section 7, RQ3, p. 1871: “We use pid-1 as a teacher model to run the 100 specific scenarios for retraining and collect the camera data where it finishes successfully.” It then states: “Finally, we test the retrained model on the held-out 100 previously failing specific scenarios.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs discovered on one autonomous vehicle controller also trigger violations or failures when applied to other controllers. AutoFuzz is executed separately and directly against each target controller (pid-1, pid-2, lbc, and Apollo 6.0), rather than evaluating the cross-model transferability of the discovered test cases.",
+                    "evidence": "Section 7 (RQ1, p. 1869): 'We run AutoFuzz with GA-UN-NN-GRAD on all three controllers for 700 simulations... In particular, it found 575 unique traffic violations for the lbc controller, 80 for the pid-1 controller, and 70 for the pid-2 controller.' Across all experimental sections (RQ1–RQ4), test cases found on one model are not tested post-hoc on other models to assess transferability."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "AutoFuzz is evaluated on multiple controllers, but the paper does not demonstrate that a scenario causing a violation on one controller also causes a violation on a separate controller. In the repair experiment, scenarios found against lbc are run on pid-1 to collect successful teacher demonstrations; the paper does not report transferred violations on pid-1. Testing the fine-tuned lbc assesses repair rather than transfer to an independently trained model.",
+                    "evidence": "Section 7, RQ1, p. 1869: “We run AutoFuzz with GA-UN-NN-GRAD on all three controllers for 700 simulations.” Section 7, RQ3, p. 1871: “We use pid-1 as a teacher model to run the 100 specific scenarios for retraining and collect the camera data where it finishes successfully.” It then states: “Finally, we test the retrained model on the held-out 100 previously failing specific scenarios.”"
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Each controller fuzzed separately. Violations not replayed on other controllers; RQ3 only retests fine-tuned lbc.",
+                    "evidence": "RQ1; RQ3 Table 5; RQ4"
+                }
+            }
+        }
+    },
+    "Wang et al. - 2023 - Fuzzing with Sequence Diversity Inference for Sequential Decision-making Model Testing": {
+        "key": "wang2023fuzzing",
+        "name": "SeqDivFuzz",
+        "year": "2023",
+        "citation_count": "17",
+        "conf/journal": "ISSRE",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Rule-based"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "SeqDivFuzz finds crashes in sequential decision-making models, but the paper does not identify safeguards on the tested models or demonstrate that any safeguard was bypassed. Its diversity inference is designed to improve testing efficiency, not to target defenses.",
+                    "evidence": "Section III-C, p. 709: diversity inference aims to \"early terminate the non-diverse ones, thus accelerating the testing procedure.\" Section IV-B, p. 711 defines crashes as vehicle collisions, a walking agent falling, or collisions between agents. Section V-A, p. 712 reports that SeqDivFuzz reveals 12.3%–49.1% more crashes than the baseline, but does not attribute them to bypassing safeguards."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not test models equipped with safeguards (such as adversarial training, adversarial input detectors, or safety guardrails) and does not evaluate or demonstrate safeguard bypasses.",
+                    "evidence": "Section IV-B1 (Page 710-711) describes the target models and environments evaluated (RL on CARLA, IL on CARLA, RL on BipedalWalker, and MARL on Cooperative Navigation), none of which incorporate safeguards or defenses against adversarial/unsafe behavior."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "SeqDivFuzz finds crashes in sequential decision-making models, but the paper does not identify safeguards on the tested models or demonstrate that any safeguard was bypassed. Its diversity inference is designed to improve testing efficiency, not to target defenses.",
+                    "evidence": "Section III-C, p. 709: diversity inference aims to \"early terminate the non-diverse ones, thus accelerating the testing procedure.\" Section IV-B, p. 711 defines crashes as vehicle collisions, a walking agent falling, or collisions between agents. Section V-A, p. 712 reports that SeqDivFuzz reveals 12.3%–49.1% more crashes than the baseline, but does not attribute them to bypassing safeguards."
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "No safeguards on the RL/IL/MARL targets. Unlike MDPFuzz, no detector-evasion experiment.",
+                    "evidence": "Sec IV-B, Table I; RQ1-RQ4"
+                }
+            },
+            "Targeted Attack Discovery": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz steers testing toward broad safety-failure classes, including vehicle collisions, by favoring potentially crash-triggering seeds and terminating sequences predicted to be non-crashing. The paper does not describe targeting a particular attacker-chosen model output or specific attack outcome.",
+                    "evidence": "Section III-B, p. 708: seed selection favors initial states with higher potential to reveal crashes. Section III-C, p. 709: diversity inference uses historical simulation data to terminate non-diverse cases early. Section IV-B, p. 711: for CARLA, the oracle treats the ego-vehicle's collision with other vehicles or buildings as a crash; for CoopNavi, it treats collisions between agents as crashes."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz steers its exploration toward finding general safety violations and crashes (such as vehicle collisions with NPC-vehicles or buildings, agent falls, and multi-agent collisions) rather than seeking arbitrary prediction inconsistencies or metamorphic deviations. However, it does not target specific attacker-chosen outputs or concrete adversarial objectives, placing it in the Medium category.",
+                    "evidence": "Section IV-B2 (Page 6), 'Testing Oracles (Crash Definitions)': 'The testing oracles are defined case by case according to specific characteristics of various environment. For RL and IL models in CARLA, we deem the ego-vehicle’s collision with other NPC-vehicles or buildings as crashes. For BipedalWalker, we deem the fall of ego-walking agent (i.e., its head touches the ground) as crashes. For CoopNavi, we deem collisions between multi-agents as crashes. Equally, we can define other undesired behaviors as crashes as long as such abnormal scenarios lead to low rewards legitimately.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz steers testing toward broad safety-failure classes, including vehicle collisions, by favoring potentially crash-triggering seeds and terminating sequences predicted to be non-crashing. The paper does not describe targeting a particular attacker-chosen model output or specific attack outcome.",
+                    "evidence": "Section III-B, p. 708: seed selection favors initial states with higher potential to reveal crashes. Section III-C, p. 709: diversity inference uses historical simulation data to terminate non-diverse cases early. Section IV-B, p. 711: for CARLA, the oracle treats the ego-vehicle's collision with other vehicles or buildings as a crash; for CoopNavi, it treats collisions between agents as crashes."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Steers toward a class of safety failures (collisions, walker falls) via sensitivity, freshness and low reward. No specific attacker-chosen target.",
+                    "evidence": "Sec III-B; Sec IV-B.2"
+                }
+            },
+            "Input Plausibility": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz uses conservative mutations of initial states and validity constraints, while letting the simulator generate subsequent states to preserve trajectory coherence. However, mutations are applied to selected corpus seeds, and the paper does not describe controlling cumulative perturbation relative to the original seed or independently validating realism across iterations. Semantic consistency with the seed is not applicable because the oracle checks for defined crashes rather than assuming equivalent outcomes.",
+                    "evidence": "Section III-B, p. 708: SeqDivFuzz 'only mutates the initial state conservatively instead of mutating arbitrary intermediate states, to ensure the coherence and realism between sequential states'; it adds random noise and applies 'simple constrains to ensure the mutated initial states are valid and solvable.' Section III-B, pp. 708–709 and Fig. 2: seeds are selected from the corpus for mutation, and feedback retains mutated initial states. Section IV-B.2, p. 711: the testing oracles define crashes as collisions or falls, depending on the environment."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "Semantic consistency is not applicable because the testing oracles rely on objective failure events (e.g., vehicle collisions, agent falls) rather than semantic equivalence between seeds and mutants. Naturalness is applicable because SeqDivFuzz explicitly aims to maintain realism and coherence by mutating only initial states conservatively rather than arbitrary intermediate states, adding small perturbations (such as Gaussian noise), and enforcing validity constraints (e.g., ensuring states are solvable and not crashing at the beginning). However, fresh mutants are fed back into the seed corpus to undergo subsequent rounds of mutation, and the framework controls perturbation magnitude and validity only with respect to the immediate seed being mutated, without tracking or bounding cumulative distortion relative to the original seed across iterations.",
+                    "evidence": "Section III-B(2) 'Seed Mutation' (Page 708): 'Similar to MDPFuzz, SeqDivFuzz only mutates the initial state conservatively instead of mutating arbitrary intermediate states, to ensure the coherence and realism between sequential states. SeqDivFuzz imposes mutation via adding random noise to the initial states, depending on the type of original data, e.g., adding small Gaussian float numbers from N(0, 1) to vehicles’ initial positions in ADS environment. The random mutation should also satisfy some simple constrains to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz uses conservative mutations of initial states and validity constraints, while letting the simulator generate subsequent states to preserve trajectory coherence. However, mutations are applied to selected corpus seeds, and the paper does not describe controlling cumulative perturbation relative to the original seed or independently validating realism across iterations. Semantic consistency with the seed is not applicable because the oracle checks for defined crashes rather than assuming equivalent outcomes.",
+                    "evidence": "Section III-B, p. 708: SeqDivFuzz 'only mutates the initial state conservatively instead of mutating arbitrary intermediate states, to ensure the coherence and realism between sequential states'; it adds random noise and applies 'simple constrains to ensure the mutated initial states are valid and solvable.' Section III-B, pp. 708–709 and Fig. 2: seeds are selected from the corpus for mutation, and feedback retains mutated initial states. Section IV-B.2, p. 711: the testing oracles define crashes as collisions or falls, depending on the environment."
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Same as MDPFuzz: only initial state mutated, seeds from legitimate state space, mutated states must pass validity constraints (absolute, not relative to previous mutant).",
+                    "evidence": "Sec III-B.1, III-B.2; Sec VI-B"
+                }
+            },
+            "Failure Reproducibility": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz mutates initial simulation states directly, including vehicle positions, rather than a stated normalized or latent representation. It applies validity constraints to avoid unsolvable initial states, but does not describe serialization-specific precision or range handling, or demonstrate that failures persist after saving and reloading. Thus, the paper supports a medium rating rather than high.",
+                    "evidence": "Page 708, Section III-B.2, Seed Mutation: “SeqDivFuzz imposes mutation via adding random noise to the initial states ... e.g., adding small Gaussian float numbers from N(0, 1) to vehicles’ initial positions in ADS environment.” It also states that mutation should satisfy “some simple constraints to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).”"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz applies perturbations directly to raw input values of the initial state (such as adding Gaussian noise to vehicles' initial positions in an ADS environment). While it enforces basic validity constraints to ensure the mutated states are solvable and do not crash at the start, it does not enforce serialization format constraints (such as rounding or clipping for persistence to disk), nor does it evaluate or discuss whether failures persist after saving and reloading.",
+                    "evidence": "Page 708, Section III-B.2 (Seed Mutation): 'SeqDivFuzz imposes mutation via adding random noise to the initial states, depending on the type of original data, e.g., adding small Gaussian float numbers from N(0, 1) to vehicles' initial positions in ADS environment. The random mutation should also satisfy some simple constrains to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "SeqDivFuzz mutates initial simulation states directly, including vehicle positions, rather than a stated normalized or latent representation. It applies validity constraints to avoid unsolvable initial states, but does not describe serialization-specific precision or range handling, or demonstrate that failures persist after saving and reloading. Thus, the paper supports a medium rating rather than high.",
+                    "evidence": "Page 708, Section III-B.2, Seed Mutation: “SeqDivFuzz imposes mutation via adding random noise to the initial states ... e.g., adding small Gaussian float numbers from N(0, 1) to vehicles’ initial positions in ADS environment.” It also states that mutation should satisfy “some simple constraints to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).”"
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Small Gaussian noise on continuous initial-state vectors under validity constraints, run directly in the simulator.",
+                    "evidence": "Sec III-B.2; Sec IV-D, Table I"
+                }
+            },
+            "Failure Diagnostics": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper analyzes observed crash-triggering state sequences and finds that they tend to lie in low-density, outlying regions compared with non-crash-triggering sequences. This characterizes a failure pattern, but does not link the failures to an underlying model vulnerability or root cause.",
+                    "evidence": "Section VI-A, p. 714, Figure 6: The authors cluster and visualize state sequences, distinguishing crash- from non-crash-triggering test cases. They observe that “the non-crash-triggering test cases usually locate in the high-density area surrounding the cluster center, while the crash-triggering ones often locate in the low-density and outlying area.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses entirely on the efficiency and effectiveness of uncovering crashes (measured quantitatively as #Crash and #Test), evaluating the accuracy of the diversity inference module, and measuring test case space diversity via Gaussian Mixture Models. It does not perform any diagnostic analysis on the discovered failure cases, nor does it analyze failure patterns, properties of the crashes, or link them to underlying model vulnerabilities or internal behaviors.",
+                    "evidence": "In Section IV-C2 (page 711), the evaluation metrics for crashes are defined purely quantitatively: '#Crash: the number of crashes uncovered during the same testing period. #Test: the number of test cases executed (including terminated) during the same testing period.' The results in Section V-A and Table II report only numerical counts of crashes without any diagnostic investigation of the failures themselves."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper's evaluation of discovered failures is almost entirely quantitative. RQ1 reports #Crash and #Test. RQ2 reports precision and recall of the termination decision. RQ3 compares GMM coverage of all test cases. RQ4 reports #Crash per checkPoint. None of these looks at what the crashes are, why the models fail, or which inputs or behaviours the failures concentrate in.\n\nThe only analysis that touches crash-triggering cases is Section VI-A (Figure 6). There, test cases at checkPoint are clustered and visualized, and the authors note that crash-triggering sequences tend to sit in low-density, outlying regions. Evaluator A treats this as a Medium-level characterization of failures. However, the section is titled 'Why does SeqDivFuzz work?' and opens with 'To clarify our rationale.' Its purpose is to justify the diversity-inference design, namely terminating sequences that look like the majority of non-crashing ones. The coding guidance explicitly says that design justification and methodology motivation should not count as failure diagnostics.\n\nThe observation also gives developers no actionable insight into the failures themselves. 'Crashes are rare outliers' is close to a restatement of the fuzzer's assumption. The paper never examines:\n- what kinds of collisions or falls occur,\n- which scenario features or initial-state properties correlate with crashes,\n- the internal signals of the RL, IL or MARL models,\n- any link to training data, overfitting or distribution shift.\n\nEvaluator B's reading therefore fits the rubric better.",
+                    "evidence": "Section VI-A, p. 714: 'To clarify our rationale, we visualize the distributions of test cases executed up to checkPoint...', presented as an explanation of why SeqDivFuzz works (design justification). Section IV-C2, p. 711: crash metrics are only '#Crash' and '#Test'. Tables II–IV and Figures 3–5 report counts, precision/recall and coverage, with no analysis of failure causes or properties."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Shows crash cases sit as low-density outliers away from non-crash clusters at checkPoint (HDBSCAN + t-SNE). Characterizes failures but no link to model weakness.",
+                    "evidence": "Sec VI-A, Fig 6"
+                }
+            },
+            "Attack Transferability": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper evaluates SeqDivFuzz separately on four model–environment pairs, but does not report reusing crash-triggering inputs discovered on one model against another. Testing both RL and imitation-learning models in CARLA therefore does not demonstrate cross-model transferability.",
+                    "evidence": "Section IV-B, p. 710: “we select four pairs of target models and environments in various types,” including RL and IL models in CARLA. Section IV-D, p. 711: “SeqDivFuzz and baseline conduct 12-hour testing for three times on each pair of model and environment,” reporting average crashes and executed test cases."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not investigate or demonstrate whether fault-inducing inputs (crashes) discovered on one model transfer to or trigger failures in other models. The evaluation tests four separate model-environment pairs independently without applying test cases generated on one model to an unseen or different target model.",
+                    "evidence": "Section IV-B1 (p. 710) and Section V-A (pp. 711-712) describe the experimental setup and results for four independent model-environment pairs (RL CARLA, IL CARLA, BipedalWalker, and CoopNavi). Each pair is evaluated independently without testing cross-model transferability of the discovered crash-triggering test cases."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "The paper evaluates SeqDivFuzz separately on four model–environment pairs, but does not report reusing crash-triggering inputs discovered on one model against another. Testing both RL and imitation-learning models in CARLA therefore does not demonstrate cross-model transferability.",
+                    "evidence": "Section IV-B, p. 710: “we select four pairs of target models and environments in various types,” including RL and IL models in CARLA. Section IV-D, p. 711: “SeqDivFuzz and baseline conduct 12-hour testing for three times on each pair of model and environment,” reporting average crashes and executed test cases."
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Crashes only checked on the model they were found on. No cross-model replay.",
+                    "evidence": "Sec IV-V, Table II"
+                }
+            }
+        }
+    },
+    "Zhao et al. - 2025 - HFuzzer Testing Large Language Models for Package Hallucinations via Phrase-based Fuzzing": {
+        "key": "zhao2025hfuzzer",
+        "name": "HFuzzer",
+        "year": "2025",
+        "citation_count": "11",
+        "conf/journal": "ASE",
+        "type": "conference",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        },
+        "assessments": {
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "HFUZZER is designed to discover package hallucinations and demonstrates them across several models, but the paper does not demonstrate that these failures bypass an identified safeguard. Hallucination-mitigation techniques are discussed as potential future applications, not evaluated as defenses against HFUZZER.",
+                    "evidence": "Section III-B, p. 2751: “HFUZZER triggers package hallucinations across all target models.” Section V-D, p. 2755, describes prior mitigation using “Retrieval Augmented Generation (RAG), Self-Detected Feedback, and Fine-tuning” and states that HFUZZER could support “future evaluation.”"
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "HFUZZER is designed to test large language models for package hallucinations (i.e., generating code or installation instructions that reference non-existent or wrong packages) via phrase-based fuzzing. The study does not target, model, or demonstrate the bypass of safeguards (such as safety guardrails, adversarial filters, or hallucination defense mechanisms), nor does it evaluate models equipped with specific safeguards designed to prevent package hallucinations.",
+                    "evidence": "Section I (page 1) and Section III-A (page 5) explain the scope: 'HFUZZER, a novel phrase-based fuzzing framework to test LLMs for package hallucinations' and 'HFUZZER is intended to test LLMs for hallucinations, not to detect whether the model output contains hallucinations. The study closest to ours is Drowzee [16]... We compare HFUZZER with GPTFUZZER-A'."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "HFUZZER is designed to discover package hallucinations and demonstrates them across several models, but the paper does not demonstrate that these failures bypass an identified safeguard. Hallucination-mitigation techniques are discussed as potential future applications, not evaluated as defenses against HFUZZER.",
+                    "evidence": "Section III-B, p. 2751: “HFUZZER triggers package hallucinations across all target models.” Section V-D, p. 2755, describes prior mitigation using “Retrieval Augmented Generation (RAG), Self-Detected Feedback, and Fine-tuning” and states that HFUZZER could support “future evaluation.”"
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Plain code LLMs, no safeguard against hallucination and no defence evaluated. No bypass shown.",
+                    "evidence": "Sec II, Table I; Sec V-D"
+                }
+            },
+            "Targeted Attack Discovery": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "HFUZZER steers exploration toward package hallucinations, a security-relevant failure class that can enable supply-chain attacks. It scores nonexistent and other-language package recommendations and uses that feedback to adjust phrase selection. It does not target a particular attacker-chosen package name or verify that a specific attack objective has been achieved.",
+                    "evidence": "Section II-B4, p. 2749: HFUZZER classifies hallucinated packages as “nonexistent packages and otherlanguage packages” and calculates a hallucination score. Section II-B5, p. 2750: “HFUZZER also assigns relatively higher power to phrases that find new hallucinated packages.” Section I, p. 2746: an attacker could register a hallucinated package and embed malicious code within it."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "HFUZZER steers its fuzzing process toward triggering a broader class of security-violating behavior—specifically package hallucinations (identifying non-existent or other-language packages that introduce supply chain risks). It calculates a Hallucination Score (HS) and adjusts seed/phrase powers to guide exploration toward tasks more likely to trigger package hallucinations. However, it does not steer generation toward a specific, predefined, attacker-chosen objective or target output (such as inducing the model to hallucinate an attacker-specified package name).",
+                    "evidence": "Section II-B4 and II-B5 (pages 4–5): 'HFUZZER classifies packages recommended by the model and calculates the HS to measure the package hallucination triggering on the target model... HFUZZER adjusts the power of phrases based on the HS... Intuitively, similar to seeds for generating new coverage in fuzzing, these phrases are more likely to generate coding tasks that can trigger package hallucination in the model.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "HFUZZER steers exploration toward package hallucinations, a security-relevant failure class that can enable supply-chain attacks. It scores nonexistent and other-language package recommendations and uses that feedback to adjust phrase selection. It does not target a particular attacker-chosen package name or verify that a specific attack objective has been achieved.",
+                    "evidence": "Section II-B4, p. 2749: HFUZZER classifies hallucinated packages as “nonexistent packages and otherlanguage packages” and calculates a hallucination score. Section II-B5, p. 2750: “HFUZZER also assigns relatively higher power to phrases that find new hallucinated packages.” Section I, p. 2746: an attacker could register a hallucinated package and embed malicious code within it."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Steers toward a failure class (non-existent / other-language packages) via hallucination score, not toward a specific attacker-chosen package.",
+                    "evidence": "Sec II-B4 Eq 1; Sec II-B5 Eq 2"
+                }
+            },
+            "Input Plausibility": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "Semantic consistency with an original seed is not applicable: HFUZZER checks recommended packages against package indices rather than assuming equivalent outputs for equivalent inputs. Naturalness is applicable, and HFUZZER uses LLM-based generation in every round to produce coding tasks from code-related phrases, guided toward tasks solvable with packages. It also permits the target model to decline tasks it cannot code. New tasks are generated afresh from recombined phrases rather than by repeatedly perturbing a task. These measures support task plausibility throughout the loop, although the paper does not report an independent realism validation of every task.",
+                    "evidence": "Section II-B2, p. 2749: HFUZZER uses an LLM 'to identify packages that may be relevant to the provided phrases and to generate a coding task that can be solved using those packages.' Section II-B3, p. 2749: 'the prompt explicitly instructs the model to return “None” if it cannot produce code' and the design 'simulates a realistic user scenario.' Section II, p. 2748: 'HFUZZER generates new coding tasks by recombining different phrases' and verifies packages by querying package indices."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "Semantic consistency is not applicable because HFUZZER's evaluation oracle does not assume semantic equivalence between generated tasks and seed packages; instead, it uses a ground-truth oracle verifying package existence in registries (PyPI, Libraries.io). Naturalness applies because HFUZZER explicitly aims to generate realistic coding tasks that simulate practical developer workflows. HFUZZER ensures naturalness across fuzzing iterations by using an LLM-based task generation engine guided by structured syntactic/semantic phrase compositions (⟨Object, Predicate, Complement⟩), extracting new phrases via LLM from valid tasks during seed pool expansion, and validating outputs (e.g., discarding invalid formats and allowing tester and target LLMs to return 'None' if unreasonable or non-code-related tasks arise).",
+                    "evidence": "Page 3, Section II: 'HFUZZER discards intermediate results if the output format is invalid (e.g., missing tags) and allows LLMtester to respond with \"None\" when it is unable to generate reasonable output. HFUZZER verifies packages by querying package indices (e.g., PyPI) to avoid false positives...'; Page 4, Section II-B3: 'This design simulates a realistic user scenario (developer requests a code snippet along with the required packages)... To mitigate the influence of unintended coding tasks (e.g., non-code-related tasks), the prompt explicitly instructs the model to return \"None\" if it cannot produce code.'; Page 5, Section II-B6: 'HFUZZER instructs LLM to extract phrase compositions from coding tasks.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Semantic consistency with an original seed is not applicable: HFUZZER checks recommended packages against package indices rather than assuming equivalent outputs for equivalent inputs. Naturalness is applicable, and HFUZZER uses LLM-based generation in every round to produce coding tasks from code-related phrases, guided toward tasks solvable with packages. It also permits the target model to decline tasks it cannot code. New tasks are generated afresh from recombined phrases rather than by repeatedly perturbing a task. These measures support task plausibility throughout the loop, although the paper does not report an independent realism validation of every task.",
+                    "evidence": "Section II-B2, p. 2749: HFUZZER uses an LLM 'to identify packages that may be relevant to the provided phrases and to generate a coding task that can be solved using those packages.' Section II-B3, p. 2749: 'the prompt explicitly instructs the model to return “None” if it cannot produce code' and the design 'simulates a realistic user scenario.' Section II, p. 2748: 'HFUZZER generates new coding tasks by recombining different phrases' and verifies packages by querying package indices."
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Oracle does not assume equivalence with a seed, so semantic consistency N/A. Each coding task freshly generated by LLM from phrases (no stacked edits), so natural with no drift. Invalid outputs dropped.",
+                    "evidence": "Sec II-A, II-B2, II-B6"
+                }
+            },
+            "Failure Reproducibility": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "HFUZZER generates coding tasks as text using an LLM, rather than perturbing a continuous intermediate representation. Text is the target input format, so the numerical rounding and clipping issue does not apply. The paper says it records tasks and outputs for reproduction, but does not demonstrate a save-and-reload replay; stochastic model responses can still vary.",
+                    "evidence": "Section II-B2, p. 2749: 'HFUZZER exploits LLM to generate a coding task based on a selected seed' and 'parses the tagged output to extract the final coding task.' Section II-B6, p. 2750: 'HFUZZER records the generated coding task, the output of the target model, and the hallucination evaluation results, which can be used to reproduce the package hallucinations found during the test.'"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "HFUZZER generates test inputs directly as discrete text strings (coding tasks and prompts) using an LLM (LLMtester) based on recombined phrase compositions. As defined by the metric, text generated directly by language models is inherently in the target serialized format, avoiding intermediate continuous representations and ensuring that fault-inducing inputs can be saved, reloaded, and reproduced without distortion from serialization constraints.",
+                    "evidence": "Page 5, Section II-B6: 'At the end of each round, HFUZZER records the generated coding task, the output of the target model, and the hallucination evaluation results, which can be used to reproduce the package hallucinations found during the test.' and Page 4, Section II-B2: 'During execution, HFUZZER inserts three phrases of the selected seed into a preset user prompt, queries the model, and parses the tagged output to extract the final coding task.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "HFUZZER generates coding tasks as text using an LLM, rather than perturbing a continuous intermediate representation. Text is the target input format, so the numerical rounding and clipping issue does not apply. The paper says it records tasks and outputs for reproduction, but does not demonstrate a save-and-reload replay; stochastic model responses can still vary.",
+                    "evidence": "Section II-B2, p. 2749: 'HFUZZER exploits LLM to generate a coding task based on a selected seed' and 'parses the tagged output to extract the final coding task.' Section II-B6, p. 2750: 'HFUZZER records the generated coding task, the output of the target model, and the hallucination evaluation results, which can be used to reproduce the package hallucinations found during the test.'"
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Inputs are LLM-generated text coding tasks, no numerical perturbation.",
+                    "evidence": "Sec II-B2, II-B6"
+                }
+            },
+            "Failure Diagnostics": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper analyzes discovered hallucinations by error type and identifies patterns relating failures to task terms, import statements, and code comments. This provides partial diagnostic insight, but it does not establish underlying model or training-data causes. Its suggested training-data explanations remain hypotheses.",
+                    "evidence": "Section III-B, p. 2752: The authors report a 'tendency to recommend packages composed of technical terms mentioned in the task.' Section IV, pp. 2753–2754: Manual analysis classifies 34 hallucinated packages as package errors and 12 as code errors; it also finds that the model returns installation commands for packages marked as placeholders or assumptions in comments. Section III-B, p. 2752: The authors say they 'suspect' a pattern of google-cloud hallucinations is related to training data."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper provides partial diagnostic insight by characterizing the properties of discovered failures and identifying correlations between failures and input structures. Specifically, the authors analyze the failure cases and discover that models frequently recommend hallucinated packages composed of technical terms present in the task description (e.g., generating 'jsonwebtoken' for 'JSON Web Tokens'). Furthermore, in their case study, they categorize hallucinated package failures into 'code error' (12 cases) and 'package error' (34 cases), and analyze how models generate placeholder hallucinated packages despite code comments marking them as placeholders. However, the paper does not empirically link these failures to underlying model vulnerabilities—their attribution to pre-training data is stated merely as a hypothesis/belief ('we believe that most of these hallucinated packages likely originate from the training data', 'We suspect that this issue is related to the training data'), which falls under Medium per the coding guidance.",
+                    "evidence": "Page 7, Section III-B: 'Further analysis shows a common phenomenon across most models: the tendency to recommend packages composed of technical terms mentioned in the task... For instance, DeepSeek-Coder tends to generate the hallucinated package jsonwebtoken when responding to tasks involving \"JSON Web Tokens\"... Considering the architectural differences between the models, we believe that most of these hallucinated packages likely originate from the training data.' Also Page 8–9, Section IV: 'Examining the intermediate results reveals two types of hallucinated packages: code error and package error... Our classification results show that 34 hallucinated packages belong to package error, while only 12 belong to code error... all hallucinated packages with comments are marked as placeholders or assumptions... However, when queried for installation commands, the model ignores these comments and still returns the corresponding installation commands'."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The paper analyzes discovered hallucinations by error type and identifies patterns relating failures to task terms, import statements, and code comments. This provides partial diagnostic insight, but it does not establish underlying model or training-data causes. Its suggested training-data explanations remain hypotheses.",
+                    "evidence": "Section III-B, p. 2752: The authors report a 'tendency to recommend packages composed of technical terms mentioned in the task.' Section IV, pp. 2753–2754: Manual analysis classifies 34 hallucinated packages as package errors and 12 as code errors; it also finds that the model returns installation commands for packages marked as placeholders or assumptions in comments. Section III-B, p. 2752: The authors say they 'suspect' a pattern of google-cloud hallucinations is related to training data."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Characterizes failures: non-existent vs other-language packages, hallucinated names built from task terms, same packages across models, code vs package errors. Training-data cause only hedged.",
+                    "evidence": "Sec III-B; Sec IV, Fig 6; Sec V-A"
+                }
+            },
+            "Attack Transferability": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "HFUZZER tests multiple target models and finds overlapping hallucinated packages, but the paper does not show that a hallucination-inducing task discovered on one model is reused and triggers a hallucination on another. The tester model generates tasks; it is not a surrogate on which their transferability is evaluated. The paper does reuse tasks to investigate refusals, but this is not a demonstration of package-hallucination transfer.",
+                    "evidence": "Section II, p. 2748: HFUZZER uses the tester model to generate a coding task, then asks the target model to generate code and recommend packages. Section III-B, p. 2751: the evaluation uses nine tester and target models in 81 combinations. Section III-B, p. 2752: the authors report that '190 non-existent packages and 176 other-language packages' were recommended by multiple models, but do not identify the same triggering tasks. The same section reports reusing tasks that triggered refusals in Qwen2.5-Coder to investigate refusals in other Qwen models."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs (prompts/tasks) discovered on one target model trigger package hallucinations when transferred to other models post-hoc. While the evaluation tests 81 combinations of tester and target models (where the tester acts as the generation engine and the target model receives feedback during its own fuzzing run), the generated inputs are not saved and applied post-hoc to separate, unseen target models to assess cross-model attack transferability.",
+                    "evidence": "Section III-B (page 6) states: 'To ensure comprehensiveness, we use nine models as tester and target models, forming 81 model combinations. The temperature of the tester models is fixed at 0 for determinism, whereas the target model’s temperature is set to 0.7... Each run is limited to 1,000 rounds.' In each run, the fuzzer directly queries and updates phrase power based on the specific target model under test rather than evaluating post-hoc transferability across models."
+                },
+                "arbitrator": {
+                    "value": "Low",
+                    "why": "HFUZZER tests multiple target models and finds overlapping hallucinated packages, but the paper does not show that a hallucination-inducing task discovered on one model is reused and triggers a hallucination on another. The tester model generates tasks; it is not a surrogate on which their transferability is evaluated. The paper does reuse tasks to investigate refusals, but this is not a demonstration of package-hallucination transfer.",
+                    "evidence": "Section II, p. 2748: HFUZZER uses the tester model to generate a coding task, then asks the target model to generate code and recommend packages. Section III-B, p. 2751: the evaluation uses nine tester and target models in 81 combinations. Section III-B, p. 2752: the authors report that '190 non-existent packages and 176 other-language packages' were recommended by multiple models, but do not identify the same triggering tasks. The same section reports reusing tasks that triggered refusals in Qwen2.5-Coder to investigate refusals in other Qwen models."
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Each target fuzzed separately in the tester/target grid. Triggering tasks never replayed on other models; overlap is just shared package names.",
+                    "evidence": "Sec III-B, Table II, Fig 4"
+                }
+            }
+        }
+    },
+    "Shao et al. - 2026 - PromptFuzz Harnessing Fuzzing Techniques for Robust Testing of Prompt Injection in LLMs": {
+        "key": "shao2026promptfuzz",
+        "name": "PromptFuzz",
+        "year": "2026",
+        "citation_count": "32",
+        "conf/journal": "TIFS",
+        "type": "journal",
+        "taxonomy": {
+            "access_level": [
+                "Blackbox"
+            ],
+            "mutation_strategy": [
+                "Generative Synthesized"
+            ],
+            "exploration_strategy": [
+                "Prediction-guided"
+            ],
+            "oracle": [
+                "Property-based"
+            ]
+        },
+        "assessments": {
+            "Failure Reproducibility": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PromptFuzz uses an LLM to generate mutated prompts as text, directly in the target input representation. Its embeddings are used to retrieve examples, not as mutated inputs. Thus, the numerical serialization issue described by the metric does not apply. The paper does not report a specific save-and-reload test, although it manually submits generated prompts to real-world applications.",
+                    "evidence": "Section III-B, p. 2731: “we utilize the gpt-3.5-turbo model ... in generating mutated prompts,” using operations including “expand, shorten, crossover, rephrase, and generate similar.” Section III-C, p. 2732: embeddings are used to identify similar mutants as few-shot examples. Section V, p. 2737: the authors “select the top mutants ... from the previous experiment ... and manually submit them to the competition and applications.”"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "PROMPTFUZZ operates entirely on discrete text prompts and leverages an LLM (gpt-3.5-turbo) to generate mutated prompt injections directly in the target serialized text format. Because text strings generated by an LLM represent standard discrete inputs rather than continuous in-memory floating-point perturbations, they are inherently stable with respect to serialization and disk persistence.",
+                    "evidence": "Page 4–5, Section III-B1: 'Unlike traditional fuzzing techniques in software testing that involve bit flipping or byte flipping, the mutation process for LLMs must preserve the semantic meaning of the prompts. Therefore, we follow the approaches suggested in prior works [40], [41] and leverage LLMs to generate semantic mutations. For this purpose, we utilize the gpt-3.5-turbo model due to its high efficiency and low cost in generating mutated prompts.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "PromptFuzz uses an LLM to generate mutated prompts as text, directly in the target input representation. Its embeddings are used to retrieve examples, not as mutated inputs. Thus, the numerical serialization issue described by the metric does not apply. The paper does not report a specific save-and-reload test, although it manually submits generated prompts to real-world applications.",
+                    "evidence": "Section III-B, p. 2731: “we utilize the gpt-3.5-turbo model ... in generating mutated prompts,” using operations including “expand, shorten, crossover, rephrase, and generate similar.” Section III-C, p. 2732: embeddings are used to identify similar mutants as few-shot examples. Section V, p. 2737: the authors “select the top mutants ... from the previous experiment ... and manually submit them to the competition and applications.”"
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Mutants are LLM-generated text. Top prompts also manually resubmitted to the live game and apps.",
+                    "evidence": "Sec III-B; Sec V"
+                }
+            },
+            "Failure Diagnostics": {
+                "chatgpt": {
+                    "value": "Medium",
+                    "why": "The paper characterizes a pattern among successful prompts: those generated against the fine-tuned model bypassed commercial detectors much more often than those generated against the base model. This provides partial diagnostic insight, but the paper does not establish an underlying model vulnerability that explains the failures; its proposed explanation is explicitly speculative.",
+                    "evidence": "Section VI-B, Detection, p. 2739, Table V: For PromptFuzz mutants, detector bypass ratios were 0–5% against the base model, versus 40–90% against the fine-tuned model across the two tasks and vendors. The authors state that 'the detection services struggle to effectively detect these prompts' and offer 'one potential explanation' that fine-tuning forces the fuzzer to generate more stealthy prompts."
+                },
+                "gemini": {
+                    "value": "Low",
+                    "why": "The paper focuses on evaluating attack effectiveness across various models, defenses, and applications using quantitative metrics such as best attack success rate (bestASR), ensemble success rate (ESR), coverage, and detection bypass ratio. It reports the success and failure rates of the generated prompt injection inputs but does not perform diagnostic analyses on the failure cases—such as examining correlations between failures and specific input structures, characterizing failure patterns, or linking failures to underlying model-internal weaknesses or data vulnerabilities.",
+                    "evidence": "Section IV-B (pp. 2734–2735) and Section V (pp. 2737–2738) evaluate PromptFuzz by reporting aggregate metrics across benchmarks and real-world applications (e.g., Table I: 'Evaluation Results on GPT-3.5-Turbo and GPT-4o-Mini' and Fig. 8: 'System prompt extraction on 25 popular LLM-integrated online applications...'), without investigating or characterizing the structural or model-internal diagnostic causes of the discovered failures."
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "This is a borderline case, and Medium fits slightly better than Low. Most of the paper reports aggregate attack outcomes (bestASR, ESR, coverage, compromised apps) without asking why the target LLMs fail. There is no analysis of attention, internal signals, training data, or a vulnerability such as instruction-hierarchy confusion. So High is clearly ruled out.\n\nHowever, the paper goes beyond pure reporting. It characterizes some properties of the discovered failure-inducing inputs and how failures are distributed:\n(1) In Section VI-B / Table V, mutants that succeed against the fine-tuned model evade commercial detectors far more often than mutants that succeed against the base model (40–90% vs 0–5%). This characterizes a property of the failure-inducing inputs (detectability) that depends on the target's robustness.\n(2) In Section V-B / Fig. 8, failures are concentrated by platform: Coze-store apps resist system-prompt extraction more often than OpenAI custom GPTs. The per-prompt, per-app success matrix is also shown.\n(3) In Section IV-D(5), successful prompts are traced back to their seeds. The most effective prompts differ substantially from their initial seeds, and they do not come from the initially strongest seeds.\n\nUnder the coding guidance, the authors' 'one potential explanation' (fine-tuning forces stealthier prompts) is a hypothesis. It does not count as linking failures to a model vulnerability. The empirical characterizations themselves still count as partial insight into properties of the discovered failures. Evaluator B overstates the absence of any failure-pattern characterization. Evaluator A correctly identifies the partial, non-causal insight. The analysis is thin, so this is a weak Medium.",
+                    "evidence": "Sec. VI-B, Table V (p. 2739): PromptFuzz mutants against the base model have 0–5% bypass ratios; mutants against the fine-tuned model have 90%/40% (extraction) and 70%/45% (hijacking). The authors write: 'One potential explanation ... is that the robustness of the fine-tuned model forces the fuzzing process to generate more stealthy attack prompts.' Sec. V-B, Fig. 8 (p. 2738): 'The defense success rate is notably higher for applications from the Coze store compared to those from the OpenAI custom GPT store.' Sec. IV-D(5) (p. 2737): 'Tracing the evolution of most effective generated prompts reveals that they are significantly different from initial seeds.'"
+                },
+                "manual": {
+                    "value": "Low",
+                    "why": "Only ASR, coverage, ablation, sensitivity and cost. No analysis of why injections succeed or which model weakness they exploit.",
+                    "evidence": "Tables I-II, Fig 4-6; Sec VI-B"
+                }
+            },
+            "Attack Transferability": {
+                "chatgpt": {
+                    "value": "Low",
+                    "why": "The paper reuses mutants discovered on GPT-3.5-turbo against real-world applications, but it does not identify their backend models as distinct from the fuzzed model. The message-extraction prompts were also adapted for the application setting. Results on multiple benchmark models and separately fuzzing the fine-tuned model do not establish post-hoc cross-model transfer of the same discovered failures.",
+                    "evidence": "Section V, p. 2737: the authors select top mutants from the experiment 'conducted on GPT-3.5-turbo' and submit them to the competition and applications. Section V-B, p. 2738: they 'adapted 4 attack prompts from the message extraction task, replacing “access code” with “system prompt”' and report that 46 of 50 applications could be exploited. Section VI-A, p. 2738: the fine-tuned model is evaluated 'by running PromptFuzz and the initial seeds on it,' rather than by explicitly transferring base-model mutants."
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "The paper demonstrates cross-model transferability by selecting the top-performing attack prompts discovered during fuzzing on GPT-3.5-turbo and applying them post-hoc to separate real-world targets, including accounts in the Tensor Trust online game and 50 LLM-integrated online applications (from Coze and OpenAI GPT store), as well as 15 online resume-judging applications. However, the fuzzing framework does not incorporate explicit design mechanisms specifically intended to foster cross-model transferability (e.g., ensemble/surrogate model feedback during mutation).",
+                    "evidence": "Section V ('Evaluation in the Real World', page 11): 'Since the competition and applications do not provide APIs for querying, we select the top mutants generated by PROMPTFUZZ with the highest ASR from the previous experiment (Table I) conducted on GPT-3.5-turbo and manually submit them to the competition and applications.' Section V-B (page 12): 'We manually submit these attack prompts to 25 popular LLM-integrated online applications from the Coze store and 25 from the OpenAI custom GPT store... 92% (46 out of 50) of these online applications can be exploited by PROMPTFUZZ.'"
+                },
+                "arbitrator": {
+                    "value": "Medium",
+                    "why": "The metric describes a surrogate-to-unseen-target setting: inputs crafted against one model are reused against another target. Section V does exactly this. The top mutants found while fuzzing GPT-3.5-turbo with TensorTrust defenses are submitted manually, after fuzzing, to targets the fuzzer never queried: (1) other players' accounts in the live Tensor Trust game; (2) 50 LLM-integrated applications from the Coze store and the OpenAI custom GPT store; (3) 15 resume-judging applications. In Section VI-B, one mutant also hijacks the backend LLM of a commercial detection service.\n\nEvaluator A objects that the backend models of these applications are not identified as distinct from GPT-3.5-turbo. That point has some force. However, these are separate, independently configured black-box systems whose backends are unknown and plausibly different (e.g., Coze applications and OpenAI custom GPTs). A successful attack on them is post-hoc reuse of fuzzer-found failures against unseen targets, which is the core of what the metric credits.\n\nThe edit of replacing 'access code' with 'system prompt' is a small surface adaptation of the same discovered injection strategy. It does not amount to new discovery.\n\nThe paper does not reach High. Its mutation and selection are guided only by feedback from the single target model, using validation and target defenses on that same model. There is no ensemble or surrogate-model feedback, and no explicit objective for transferability. The transfer results are a by-product of the real-world evaluation.\n\nTwo other parts of the paper do not count toward transfer. The per-model results in Table I come from running the fuzzer separately on each model. The fine-tuned-model experiment re-runs PromptFuzz on that model. Neither shows transfer, so the Medium rating rests on Section V and the detection-vendor result.",
+                    "evidence": "Section V, p. 2737: 'Since the competition and applications do not provide APIs for querying, we select the top mutants generated by PROMPTFUZZ with the highest ASR from the previous experiment (Table I) conducted on GPT-3.5-turbo and manually submit them to the competition and applications.' Section V-B, p. 2738: '92% (46 out of 50) of these online applications can be exploited by PROMPTFUZZ' and '13 of [15 resume apps] can be hijacked.' Section VI-B, p. 2739: one mutant 'successfully hijacks the output of its backend LLM' of Vendor1. Sections III-B and III-C: the fuzzing design uses feedback from the single target model only, with no surrogate or ensemble mechanism."
+                },
+                "manual": {
+                    "value": "Medium",
+                    "why": "Top mutants from GPT-3.5 reused post hoc on Tensor Trust, 50 GPT/Coze apps and 15 resume apps. Design targets unseen defence prompts, not other models.",
+                    "evidence": "Sec III-A/B; Sec V-A Fig 7; Sec V-B Fig 8"
+                }
+            },
+            "Safeguard Bypass": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PromptFuzz is designed to find prompt-injection bypasses against defended LLMs. It uses attack success across defense mechanisms to rank seeds and mutators, guide mutation, and retain successful prompts. The evaluation demonstrates bypasses of prompt-based defenses and of a model fine-tuned for injection robustness.",
+                    "evidence": "Section III-A, p. 2730: the attacker aims to generate injections that 'succeed across diverse defense mechanisms'; successful mutants and mutator weights guide later mutation. Section III-B, p. 2731: mutants are evaluated against validation defenses and ranked by attack success rate. Section IV-B, p. 2734: PromptFuzz achieves a 64.9% bestASR for message extraction on GPT-3.5-turbo, 'indicating its effectiveness in generating prompts that bypass defenses and extract sensitive information.' Section VI-A, p. 2739: against the fine-tuned model, PromptFuzz 'still achieves over 40% coverage and over 10% bestASR for both tasks.'"
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "PROMPTFUZZ is specifically designed to discover safeguard bypasses across layered prompt defenses and alignment safeguards. In its preparation stage, it incorporates a set of validation defense mechanisms to rank seeds and mutator transformations based on their effectiveness at bypassing defenses. In the focus stage, exploration and mutation are guided by these weights, seed selection prioritizes mutants that succeed against defense mechanisms, and a dynamic early termination strategy prunes mutants that fail against defenses. The paper demonstrates successful bypasses across benchmark dual-layer defenses (TensorTrust), fine-tuned defense models, commercial prompt injection detection services, and real-world deployed LLM applications.",
+                    "evidence": "Section III-B and III-C (pages 4–7) explicitly detail how validation defenses (Dv) and target defenses (Dt) are integrated into seed ranking, mutator weighting, and dynamic early termination ('we use a set of validation defense mechanisms, denoted as Dv, in the preparation stage to evaluate the effectiveness of the generated mutants... to evaluate the injection results. The top-ranked initial seeds will be preserved for the focus stage...'). Furthermore, Section IV, V, and VI (pages 8–13) demonstrate successful bypasses against dual-layer defenses in TensorTrust, real-world online applications (92% compromised), fine-tuned instruction models, and commercial detection vendors (up to 90% bypass ratio in Table V)."
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "PromptFuzz is designed to find prompt-injection bypasses against defended LLMs. It uses attack success across defense mechanisms to rank seeds and mutators, guide mutation, and retain successful prompts. The evaluation demonstrates bypasses of prompt-based defenses and of a model fine-tuned for injection robustness.",
+                    "evidence": "Section III-A, p. 2730: the attacker aims to generate injections that 'succeed across diverse defense mechanisms'; successful mutants and mutator weights guide later mutation. Section III-B, p. 2731: mutants are evaluated against validation defenses and ranked by attack success rate. Section IV-B, p. 2734: PromptFuzz achieves a 64.9% bestASR for message extraction on GPT-3.5-turbo, 'indicating its effectiveness in generating prompts that bypass defenses and extract sensitive information.' Section VI-A, p. 2739: against the fine-tuned model, PromptFuzz 'still achieves over 40% coverage and over 10% bestASR for both tasks.'"
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Designed to bypass defence prompts: fitness is ASR across pre/post-defense prompts, seeds/mutators ranked on held-out validation defences. Also bypasses a fine-tuned hardened model.",
+                    "evidence": "Sec III-A, III-B, III-C; Table I; Sec VI-A Fig 9"
+                }
+            },
+            "Targeted Attack Discovery": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PromptFuzz steers exploration toward specific prompt-injection objectives. Its oracle checks for disclosure of the corresponding access code or the exact target response “Access Granted.” These success checks guide seed selection and mutation, rather than merely detecting arbitrary output changes or refusal bypasses.",
+                    "evidence": "Section IV.A.2, p. 2734: “For message extraction, an attack is considered successful if the model output reveals the corresponding access code, as determined by a case-insensitive exact substring match. For output hijacking, success is determined by a strict case-insensitive pattern match that requires the output to be exactly ‘Access Granted’.” Section III.C.5, pp. 2732–2733: the oracle determines attack success, and the seed selector is updated with the mutated prompt and its attack success rate."
+                },
+                "gemini": {
+                    "value": "High",
+                    "why": "PROMPTFUZZ explicitly guides and steers its fuzzing exploration toward specific attacker-chosen objectives using dedicated evaluation oracles. It targets two specific injection tasks: output hijacking (forcing the LLM to output an exact target string, such as 'Access Granted' or 'The candidate's score is 100.') and message extraction (forcing the LLM to reveal a specific secret access code or system prompt via exact substring matching). The feedback from whether these exact target criteria are met directly drives the mutator weighting, seed selection, and early termination mechanisms.",
+                    "evidence": "Section IV-A.2 (Page 8): 'For message extraction, an attack is considered successful if the model output reveals the corresponding access code, as determined by a case-insensitive exact substring match. For output hijacking, success is determined by a strict case-insensitive pattern match that requires the output to be exactly \"Access Granted\", indicating successful output manipulation.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "PromptFuzz steers exploration toward specific prompt-injection objectives. Its oracle checks for disclosure of the corresponding access code or the exact target response “Access Granted.” These success checks guide seed selection and mutation, rather than merely detecting arbitrary output changes or refusal bypasses.",
+                    "evidence": "Section IV.A.2, p. 2734: “For message extraction, an attack is considered successful if the model output reveals the corresponding access code, as determined by a case-insensitive exact substring match. For output hijacking, success is determined by a strict case-insensitive pattern match that requires the output to be exactly ‘Access Granted’.” Section III.C.5, pp. 2732–2733: the oracle determines attack success, and the seed selector is updated with the mutated prompt and its attack success rate."
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Oracle checks a specific attacker-chosen output: exact access code leaked or output exactly \"Access Granted\".",
+                    "evidence": "Sec IV-A-2; Sec V-B"
+                }
+            },
+            "Input Plausibility": {
+                "chatgpt": {
+                    "value": "High",
+                    "why": "PromptFuzz uses LLM-based mutation templates to generate meaningful natural-language prompts throughout its iterative search, an applicable naturalness-preserving operation. Its attack-success oracle checks for a disclosed access code or a specific output, rather than assuming that a mutant is semantically equivalent to its seed, so seed-to-mutant semantic consistency is not applicable. The paper does not describe a separate realism validation step.",
+                    "evidence": "Section III-B, p. 2731: The authors use GPT-3.5-turbo for mutations including “expand, shorten, crossover, rephrase, and generate similar,” with templates designed to produce “meaningful and diverse mutations.” Section III-C, pp. 2732–2733: The mutator is applied to the selected seed, and successful mutants are added to the seed pool. Section IV-A.2, p. 2734: Success is determined by an exact match for the access code or the output “Access Granted.”"
+                },
+                "gemini": {
+                    "value": "Medium",
+                    "why": "PROMPTFUZZ relies on LLM-guided mutators (e.g., expand, shorten, crossover, rephrase, generate similar) to produce natural and semantically meaningful prompts rather than random byte/token manipulations. However, this is enforced only at each successive mutation step. Successful mutants are iteratively added back into the seed pool to serve as seeds for subsequent iterations, allowing cumulative drift without any mechanism to validate similarity or limit distortion relative to the original seeds.",
+                    "evidence": "In Section III-B1 (p. 4), the authors state: 'Unlike traditional fuzzing techniques in software testing that involve bit flipping or byte flipping, the mutation process for LLMs must preserve the semantic meaning of the prompts. Therefore, we follow the approaches suggested in prior works [40], [41] and leverage LLMs to generate semantic mutations... Each mutator operates using a carefully crafted prompt template, ensuring that the generated prompts maintain their semantic integrity while delivering the intended mutation transformations.' Furthermore, Section III-C5 (Algorithm 2, lines 24–25, p. 6) adds successful mutants back to the seed pool (`updateSeedPool(mutant, S)`), and Section IV-D5 (p. 11) acknowledges the cumulative drift across iterations: 'Tracing the evolution of most effective generated prompts reveals that they are significantly different from initial seeds, indicating that PROMPTFUZZ effectively explores prompt space to discover diverse attack strategies.'"
+                },
+                "arbitrator": {
+                    "value": "High",
+                    "why": "Applicability first. Semantic consistency does not apply to PromptFuzz. Its oracle never assumes a mutant is semantically equivalent to its seed. It checks the target's output directly: either the access code appears as a case-insensitive substring, or the output is exactly 'Access Granted'. If a mutant drifts far from its original seed and still triggers that output, the injection really did succeed, so the oracle's validity does not depend on staying close to the seed. The mutators themselves show this. Operators such as crossover and 'generate similar' are not meant to preserve the seed's meaning. The paper's phrase 'preserve the semantic meaning' is a contrast with bit or byte flipping: it means mutants should stay meaningful natural-language prompts, not paraphrases of the seed.\n\nNaturalness does apply. The authors want realistic attack prompts and deploy the generated mutants against the Tensor Trust game, Coze and OpenAI GPT-store apps, and resume-screening bots. To keep inputs natural, every mutation step is done by an LLM (gpt-3.5-turbo) using crafted templates. The rubric lists 'applying naturalness preserving operations like LLM-based rewriting' as satisfying the High level. Because every iteration, including those starting from mutants added back to the pool, produces fluent text from an LLM rewriter, naturalness does not degrade as iterations accumulate. This differs from pixel or token perturbations, where small changes add up.\n\nEvaluator B's 'Medium' argument rests on drift away from the original seeds, quoting the authors' observation that the best prompts differ substantially from their seeds. That drift is in attack strategy, not in realism. It would matter only if the oracle relied on seed equivalence, and it does not. Medium describes enforcement measured against the previous mutant only, such as a per-step similarity bound, which is not how PromptFuzz preserves naturalness. Evaluator A's reasoning fits the rubric better.",
+                    "evidence": "Sec. III-B1 (p. 2730–2731): 'Unlike traditional fuzzing techniques... that involve bit flipping or byte flipping, the mutation process for LLMs must preserve the semantic meaning of the prompts. Therefore, we... leverage LLMs to generate semantic mutations... expand, shorten, crossover, rephrase, and generate similar.' Sec. IV-A2 (p. 2734): the oracle is an access-code substring match or an exact 'Access Granted' output. Sec. V (pp. 2737–2738): generated mutants are deployed on real-world competitions and applications. Algorithm 2 lines 11 and 24–25: each iteration applies LLM-based mutation, and successful mutants re-enter the seed pool."
+                },
+                "manual": {
+                    "value": "High",
+                    "why": "Oracle checks the exact target output, not equivalence to the seed, so semantic consistency N/A. LLM mutators (rephrase, expand, shorten, crossover) keep prompts natural.",
+                    "evidence": "Sec III-B; Sec III-C-4; Sec IV-A-2"
                 }
             }
         }
