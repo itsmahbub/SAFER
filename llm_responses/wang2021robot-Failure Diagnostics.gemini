@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Low",
-  "why": "The paper focuses on generating and selecting failure-inducing test cases (adversarial examples) to improve model robustness via retraining, but does not provide diagnostic analysis of the discovered failures. It reports aggregated metrics (e.g., number of test cases generated, post-retraining accuracy, and empirical robustness across datasets), but does not analyze error patterns, class-level concentrations, input feature correlations, or model-internal signals of the failures to explain or diagnose why the failures occur.",
-  "evidence": "In Section IV-B ('Research Questions', pages 306-309) and Table V (page 10), the evaluation assesses the volume of generated adversarial test cases and resulting empirical robustness after retraining ('# Test case', 'Robustness↑'), without investigating failure patterns or diagnosing the underlying weaknesses exploited in the discovered failure cases."
+  "why": "The paper focuses on generating test cases (adversarial examples) to improve model robustness via retraining, but does not provide diagnostic analysis of the discovered failures. It only reports the count of generated test cases and the resulting robustness/accuracy of the models after retraining, without analyzing patterns (such as class-level error concentration or input feature correlations) or identifying underlying causes of the failures.",
+  "evidence": "In Section IV-B, under RQ3 (page 10), the evaluation compares FOL-Fuzz and ADAPT solely based on the number of generated test cases and the empirical robustness improvement achieved after retraining: 'Tab. V shows the results... within the same time limit, ADAPT generates slightly more adversarial examples, i.e., 10457 compared to 7897 of FOL-Fuzz... We could observe that using FOL-Fuzzed test cases... to retrain the model significantly improves the model's robustness than ADAPT'."
 }
 ```

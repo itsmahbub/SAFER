@@ -1,7 +1,7 @@
 ```json
 {
   "value": "Medium",
-  "why": "The paper provides partial diagnostic insight by characterizing properties of the discovered failures. Specifically, it analyzes the distribution and concentration of erroneous predictions across output classes using class coverage (#C) and scaled entropy (E) of incorrect predicted classes. However, it does not trace these failures back to underlying model vulnerabilities (such as specific training data biases, spurious features, or overfitting) to explain why the failures occurred.",
-  "evidence": "Section VI-B (Page 11), 'Diversity of Erroneous Behaviors': 'Overall, a collection of fault-triggering images are regarded as more diverse if they cover more classes. In case that #covered classes is equal, we further use the scaled entropy, -1/|C| ∑ pc log pc where pc is the ratio of incorrect outputs predicted as class c and |C| is the #classes, to assess the diversity: a higher entropy is better. The results are also presented in Table XI.'"
+  "why": "The paper characterizes the discovered failures by analyzing their distribution across output classes (measuring both the number of covered classes and the class-level error concentration via scaled entropy over predicted error classes), but it does not establish or verify the underlying root cause of these failure patterns.",
+  "evidence": "Page 11, Section VI-B ('Diversity of Erroneous Behaviors'): 'Overall, a collection of fault-triggering images are regarded as more diverse if they cover more classes. In case that #covered classes is equal, we further use the scaled entropy, - 1/|C| \\sum p_c \\log p_c where p_c is the ratio of incorrect outputs predicted as class c and |C| is the #classes, to assess the diversity: a higher entropy is better. The results are also presented in Table XI.'"
 }
 ```
