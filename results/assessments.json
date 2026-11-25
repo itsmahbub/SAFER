@@ -365,7 +365,7 @@
             "Failure Diagnostics": {
                 "manual": {
                     "value": "Medium",
-                    "why": "Provides rationale that semantic coherence of the input causes the failure to bypass perplexity based defense but not how the failures are related to model weakness.",
+                    "why": "Relates jailbreak success to prompt length (Table 15). No link to underlying model weakness",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -674,8 +674,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Correlates coverage with discovered failures",
+                    "value": "Low",
+                    "why": "Reports error counts and seed-based diversity per fuzzer, criterion and quantization ratio. No analysis of the failures themselves.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2392,8 +2392,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
-                    "why": "Explains bias and overfitting of specific classes in regression process. Provides behavior-level explanations (which classes or behaviors regress, per-class fault heatmaps, and faulty-behavior tuples). Interprets regression faults as evidence of bias or overfitting (specific classes suffering more after retraining).",
+                    "value": "Medium",
+                    "why": "Breaks regression faults down by class and misclassification pair, and inspects Grad-CAM heatmaps for four faults. Overfitting is suggested but not tested.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2504,8 +2504,8 @@
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "guides mutations by the likelihood of human speech errors and shows that some generated variants defeat Google Assistant's built-in tolerance for those errors, preventing it from reaching the intended app.",
+                    "value": "Low",
+                    "why": "generated variants cause misinterpretation on commercial voice assistants, but none is shown bypassing a safeguard. the only protection discussed, fuzzy matching, is reported as blocking variants, not as being defeated.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2860,8 +2860,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Correlates neuron features with faults",
+                    "value": "Low",
+                    "why": "Neuron-feature and coverage analyses concern what raises coverage and which technique finds more varied failures. No analysis of the failures themselves.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3129,7 +3129,7 @@
             "Safeguard Bypass": {
                 "manual": {
                     "value": "Medium",
-                    "why": "Applies the discovered failures to a adversarially retrained model but the design does not specifically target bypassing those safeguards.",
+                    "why": "generated inputs still largely succeed when replayed against an adversarially retrained model, but the oracle and mutation feedback come only from the undefended model.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3328,8 +3328,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Shows correlation between coverage criteria and faults",
+                    "value": "Low",
+                    "why": "Discovered failures are reported as counts only (Table 6). The trace-similarity and coverage analyses use adversarial samples from existing attacks.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3642,7 +3642,7 @@
             "Failure Diagnostics": {
                 "manual": {
                     "value": "Medium",
-                    "why": "Relies on coverage-guided mutation and assumes based on prior work, that higher coverage correlates with fault discovery",
+                    "why": "Reports error counts per environmental type and severity bound, with far more errors at night than in sunshine. Does not explain why the models fail under those conditions.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3798,8 +3798,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
-                    "why": "links the occurrence and detectability of errors to the statistical closeness (measured via MMD) between the distribution of generated test inputs and the distribution of another class at the logits layer. They attribute it to distribution shift vulnerability and provide mitigation.",
+                    "value": "Medium",
+                    "why": "Shows error rate rises and detectability falls as the test suite's logits distribution nears the target class (Fig. 5). Distribution shift is the design premise and is not verified as the cause of the discovered failures.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -4067,7 +4067,7 @@
             "Safeguard Bypass": {
                 "manual": {
                     "value": "High",
-                    "why": "searches for adversarial examples with uncommon confidence and uncertainty patterns and demonstrates bypass.",
+                    "why": "searches for adversarial examples with uncommon confidence (argues that these are more likely to bypass defenses) and uncertainty patterns and demonstrates bypass adversarial defenses",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -4848,8 +4848,8 @@
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
-                    "value": "High",
-                    "why": "uses feedback from an adversarially trained model to guide mutations and retains inputs that change the model's prediction.",
+                    "value": "Low",
+                    "why": "uses feedback from an adversarially trained model to guide mutations, but never shows a generated input bypassing it.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -5005,7 +5005,7 @@
             "Safeguard Bypass": {
                 "manual": {
                     "value": "Low",
-                    "why": "Targets standard image classifiers (VGG-16, VGG-19, ResNet, etc.) and discovers  mispredictions caused by adversarial perturbations.",
+                    "why": "targets undefended classifiers. ELSR- and CutMix-trained models appear only as data augmentation baselines for retraining accuracy, not as safeguards against the pixel-level perturbations it generates.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -6043,9 +6043,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Low",
-                    "why": "Calls the archive a 'diagnostic tool' but that is motivation. Category x attack-style heatmaps shown but no analysis of where failures concentrate or why; analyses are about method effectiveness.",
-                    "evidence": "Sec 1/3; Fig 1, App E.6 Fig 13; Sec 4.1 Table 2"
+                    "value": "Medium",
+                    "why": "Reports failure severity per risk category and attack style (Fig. 1, Fig. 13). No link to underlying model weakness.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6199,9 +6199,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Clusters collision trajectories into 54 high-risk categories and characterizes feature-linked failures (low/prone pedestrians, red objects, night). Link to model weakness is only a hedged sim-to-real remark; most root causes are system-level (planning, lidar).",
-                    "evidence": "Sec 3.8, Fig. 5; Sec 4.2.5 Cases 1-5, Fig. 14-15"
+                    "value": "High",
+                    "why": "Replays system-level failures and traces them through logs to the responsible DNN and its trigger (lidar detection under reflection noise, missed traffic lights, red objects)",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "High",
@@ -6527,8 +6527,8 @@
                 },
                 "manual": {
                     "value": "Medium",
-                    "why": "Shows crash cases sit as low-density outliers away from non-crash clusters at checkPoint (HDBSCAN + t-SNE). Characterizes failures but no link to model weakness.",
-                    "evidence": "Sec VI-A, Fig 6"
+                    "why": "Compares crash and non-crash state sequences and finds crashes in low-density outlying regions (Fig. 6). Does not explain why the model fails on those sequences",
+                    "evidence": ""
                 }
             },
             "Attack Transferability": {
