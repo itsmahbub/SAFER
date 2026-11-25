@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoFuzz steers its exploration toward broad classes of safety-violating behaviors rather than a specific attacker-chosen objective or untargeted prediction deviations. Specifically, the search is guided by violation-specific objective functions designed to trigger two broad categories of traffic violations: collisions (maximizing ego-car speed at collision, proximity to objects, and visibility in camera view) and out-of-road events (minimizing distance to opposite lanes or non-drivable regions and maximizing lane deviation).",
+  "evidence": "Page 4, Section 4.1: 'We focus on two types of violations: collision and going out-of-road. A collision consists of colliding with other moving or stationary objects. An out-of-road violation consists of going into a wrong lane (opposite direction traffic), onto the road’s shoulder or literally off-road.' Also Page 6, Section 4.3.1: 'For each traffic violation type, we formulate the fuzzing problem as a constrained multi-objective optimization... Collision. We optimize for the weighted sum of the three smooth objective functions: Fcollision, Fobject, and Fview... Out-of-road. This is implemented by a weighted sum of the three smooth objectives: Fwronglane, Foffroad, and Fdeviation.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes a pattern among successful prompts: those generated against the fine-tuned model bypassed commercial detectors much more often than those generated against the base model. This provides partial diagnostic insight, but the paper does not establish an underlying model vulnerability that explains the failures; its proposed explanation is explicitly speculative.",
+  "evidence": "Section VI-B, Detection, p. 2739, Table V: For PromptFuzz mutants, detector bypass ratios were 0–5% against the base model, versus 40–90% against the fine-tuned model across the two tasks and vendors. The authors state that 'the detection services struggle to effectively detect these prompts' and offer 'one potential explanation' that fine-tuning forces the fuzzer to generate more stealthy prompts."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Semantic consistency is not applicable because the testing oracles rely on objective failure events (e.g., vehicle collisions, agent falls) rather than semantic equivalence between seeds and mutants. Naturalness is applicable because SeqDivFuzz explicitly aims to maintain realism and coherence by mutating only initial states conservatively rather than arbitrary intermediate states, adding small perturbations (such as Gaussian noise), and enforcing validity constraints (e.g., ensuring states are solvable and not crashing at the beginning). However, fresh mutants are fed back into the seed corpus to undergo subsequent rounds of mutation, and the framework controls perturbation magnitude and validity only with respect to the immediate seed being mutated, without tracking or bounding cumulative distortion relative to the original seed across iterations.",
+  "evidence": "Section III-B(2) 'Seed Mutation' (Page 708): 'Similar to MDPFuzz, SeqDivFuzz only mutates the initial state conservatively instead of mutating arbitrary intermediate states, to ensure the coherence and realism between sequential states. SeqDivFuzz imposes mutation via adding random noise to the initial states, depending on the type of original data, e.g., adding small Gaussian float numbers from N(0, 1) to vehicles’ initial positions in ADS environment. The random mutation should also satisfy some simple constrains to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).'"
+}
+```

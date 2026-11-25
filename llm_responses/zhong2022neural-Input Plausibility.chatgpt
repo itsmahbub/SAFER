@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoFuzz detects collisions and off-road violations directly, rather than assuming that mutants have the same expected output as their seeds, so seed-to-mutant semantic equivalence is not applicable. Naturalness is addressed throughout fuzzing by constraining every generated scene to a fixed logical scenario and the simulator's API grammar. These global constraints continue to apply across generations rather than relying only on similarity to the preceding mutant. The paper nevertheless notes that realism is limited by the simulator implementations.",
+  "evidence": "Section 4.2, p. 1864: “The API grammar constraints are followed while incorporating feedback to create new mutants, so all the mutants are also semantically valid.” Section 6, p. 1867: “These designs enable every generated specific scenario to satisfy the logical scenario ‘A leading vehicle decelerating/stopped’.” Section 9, p. 1872: “to make the simulated crashes close to the real world, we construct logical scenarios based on the most frequent pre-crash functional scenarios from an NHTSA report”; “Our evaluation results are limited by the simulator implementations.”"
+}
+```

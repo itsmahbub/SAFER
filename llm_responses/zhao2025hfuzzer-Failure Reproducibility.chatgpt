@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "HFUZZER generates coding tasks as text using an LLM, rather than perturbing a continuous intermediate representation. Text is the target input format, so the numerical rounding and clipping issue does not apply. The paper says it records tasks and outputs for reproduction, but does not demonstrate a save-and-reload replay; stochastic model responses can still vary.",
+  "evidence": "Section II-B2, p. 2749: 'HFUZZER exploits LLM to generate a coding task based on a selected seed' and 'parses the tagged output to extract the final coding task.' Section II-B6, p. 2750: 'HFUZZER records the generated coding task, the output of the target model, and the hallucination evaluation results, which can be used to reproduce the package hallucinations found during the test.'"
+}
+```

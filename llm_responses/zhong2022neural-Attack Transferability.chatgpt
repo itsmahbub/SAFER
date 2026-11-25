@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "AutoFuzz is evaluated on multiple controllers, but the paper does not demonstrate that a scenario causing a violation on one controller also causes a violation on a separate controller. In the repair experiment, scenarios found against lbc are run on pid-1 to collect successful teacher demonstrations; the paper does not report transferred violations on pid-1. Testing the fine-tuned lbc assesses repair rather than transfer to an independently trained model.",
+  "evidence": "Section 7, RQ1, p. 1869: “We run AutoFuzz with GA-UN-NN-GRAD on all three controllers for 700 simulations.” Section 7, RQ3, p. 1871: “We use pid-1 as a teacher model to run the 100 specific scenarios for retraining and collect the camera data where it finishes successfully.” It then states: “Finally, we test the retrained model on the held-out 100 previously failing specific scenarios.”"
+}
+```

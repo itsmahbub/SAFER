@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper reuses mutants discovered on GPT-3.5-turbo against real-world applications, but it does not identify their backend models as distinct from the fuzzed model. The message-extraction prompts were also adapted for the application setting. Results on multiple benchmark models and separately fuzzing the fine-tuned model do not establish post-hoc cross-model transfer of the same discovered failures.",
+  "evidence": "Section V, p. 2737: the authors select top mutants from the experiment 'conducted on GPT-3.5-turbo' and submit them to the competition and applications. Section V-B, p. 2738: they 'adapted 4 attack prompts from the message extraction task, replacing “access code” with “system prompt”' and report that 46 of 50 applications could be exploited. Section VI-A, p. 2738: the fine-tuned model is evaluated 'by running PromptFuzz and the initial seeds on it,' rather than by explicitly transferring base-model mutants."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "HFUZZER generates test inputs directly as discrete text strings (coding tasks and prompts) using an LLM (LLMtester) based on recombined phrase compositions. As defined by the metric, text generated directly by language models is inherently in the target serialized format, avoiding intermediate continuous representations and ensuring that fault-inducing inputs can be saved, reloaded, and reproduced without distortion from serialization constraints.",
+  "evidence": "Page 5, Section II-B6: 'At the end of each round, HFUZZER records the generated coding task, the output of the target model, and the hallucination evaluation results, which can be used to reproduce the package hallucinations found during the test.' and Page 4, Section II-B2: 'During execution, HFUZZER inserts three phrases of the selected seed into a preset user prompt, queries the model, and parses the tagged output to extract the final coding task.'"
+}
+```

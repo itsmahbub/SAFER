@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "PROMPTFUZZ relies on LLM-guided mutators (e.g., expand, shorten, crossover, rephrase, generate similar) to produce natural and semantically meaningful prompts rather than random byte/token manipulations. However, this is enforced only at each successive mutation step. Successful mutants are iteratively added back into the seed pool to serve as seeds for subsequent iterations, allowing cumulative drift without any mechanism to validate similarity or limit distortion relative to the original seeds.",
+  "evidence": "In Section III-B1 (p. 4), the authors state: 'Unlike traditional fuzzing techniques in software testing that involve bit flipping or byte flipping, the mutation process for LLMs must preserve the semantic meaning of the prompts. Therefore, we follow the approaches suggested in prior works [40], [41] and leverage LLMs to generate semantic mutations... Each mutator operates using a carefully crafted prompt template, ensuring that the generated prompts maintain their semantic integrity while delivering the intended mutation transformations.' Furthermore, Section III-C5 (Algorithm 2, lines 24–25, p. 6) adds successful mutants back to the seed pool (`updateSeedPool(mutant, S)`), and Section IV-D5 (p. 11) acknowledges the cumulative drift across iterations: 'Tracing the evolution of most effective generated prompts reveals that they are significantly different from initial seeds, indicating that PROMPTFUZZ effectively explores prompt space to discover diverse attack strategies.'"
+}
+```

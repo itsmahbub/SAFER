@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "HFUZZER steers exploration toward package hallucinations, a security-relevant failure class that can enable supply-chain attacks. It scores nonexistent and other-language package recommendations and uses that feedback to adjust phrase selection. It does not target a particular attacker-chosen package name or verify that a specific attack objective has been achieved.",
+  "evidence": "Section II-B4, p. 2749: HFUZZER classifies hallucinated packages as “nonexistent packages and otherlanguage packages” and calculates a hallucination score. Section II-B5, p. 2750: “HFUZZER also assigns relatively higher power to phrases that find new hallucinated packages.” Section I, p. 2746: an attacker could register a hallucinated package and embed malicious code within it."
+}
+```

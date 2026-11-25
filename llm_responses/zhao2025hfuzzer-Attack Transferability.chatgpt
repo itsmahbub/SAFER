@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "HFUZZER tests multiple target models and finds overlapping hallucinated packages, but the paper does not show that a hallucination-inducing task discovered on one model is reused and triggers a hallucination on another. The tester model generates tasks; it is not a surrogate on which their transferability is evaluated. The paper does reuse tasks to investigate refusals, but this is not a demonstration of package-hallucination transfer.",
+  "evidence": "Section II, p. 2748: HFUZZER uses the tester model to generate a coding task, then asks the target model to generate code and recommend packages. Section III-B, p. 2751: the evaluation uses nine tester and target models in 81 combinations. Section III-B, p. 2752: the authors report that '190 non-existent packages and 176 other-language packages' were recommended by multiple models, but do not identify the same triggering tasks. The same section reports reusing tasks that triggered refusals in Qwen2.5-Coder to investigate refusals in other Qwen models."
+}
+```

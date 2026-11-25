@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates SeqDivFuzz separately on four model–environment pairs, but does not report reusing crash-triggering inputs discovered on one model against another. Testing both RL and imitation-learning models in CARLA therefore does not demonstrate cross-model transferability.",
+  "evidence": "Section IV-B, p. 710: “we select four pairs of target models and environments in various types,” including RL and IL models in CARLA. Section IV-D, p. 711: “SeqDivFuzz and baseline conduct 12-hour testing for three times on each pair of model and environment,” reporting average crashes and executed test cases."
+}
+```

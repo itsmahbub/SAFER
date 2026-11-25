@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs (prompts/tasks) discovered on one target model trigger package hallucinations when transferred to other models post-hoc. While the evaluation tests 81 combinations of tester and target models (where the tester acts as the generation engine and the target model receives feedback during its own fuzzing run), the generated inputs are not saved and applied post-hoc to separate, unseen target models to assess cross-model attack transferability.",
+  "evidence": "Section III-B (page 6) states: 'To ensure comprehensiveness, we use nine models as tester and target models, forming 81 model combinations. The temperature of the tester models is fixed at 0 for determinism, whereas the target model’s temperature is set to 0.7... Each run is limited to 1,000 rounds.' In each run, the fuzzer directly queries and updates phrase power based on the specific target model under test rather than evaluating post-hoc transferability across models."
+}
+```

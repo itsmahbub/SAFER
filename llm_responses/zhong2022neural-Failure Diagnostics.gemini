@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "AutoFuzz operates in a black-box testing setting and evaluates controllers based on the number of unique traffic violations found without conducting diagnostic analysis on model internals or systematically characterizing failure patterns (e.g., class concentrations or feature correlations). While the authors describe the behavioral outcome of a couple of individual example scenarios in Section 7 (such as whether a collision occurred due to late detection or poor speed planning in two Apollo instances), they explicitly acknowledge in Section 9 that diagnosing internal system faults or locating root causes goes beyond the black-box framework and is left for future work.",
+  "evidence": "Section 9 ('Discussion & Threats to Validity - Unique Violations', page 1872): 'A more desirable definition might be based on the internal system fault causing the violation... However, this is not feasible in our black-box testing setting where we assume no knowledge of the system under test. Besides, general methods to locate the root cause for a violation is itself an open question... It might be worth looking into the behavior of the controller’s internal states, which goes beyond the ability of a black-box testing framework. Because of these challenges, we leave an in-depth study of this topic for future work.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoFuzz-generated collision scenarios remained effective against an LBC controller fine-tuned to reduce traffic violations. The held-out results therefore demonstrate failures despite a safety-oriented mitigation. However, AutoFuzz generated these scenarios against the original controller; its search was not specifically designed to bypass the fine-tuning.",
+  "evidence": "Section 7, RQ3, p. 1871: The authors split detected collision scenarios into retraining and testing sets, used successful teacher demonstrations to fine-tune LBC, and then tested it on 100 held-out failing scenarios per logical scenario. Table 5 reports 82/100, 76/100, 100/100, and 75/100 violations fixed, leaving failures in three scenarios. Section 4.3.1, p. 1865: 'The ultimate goal of the fuzzing algorithm is to maximize diverse traffic violations found.'"
+}
+```

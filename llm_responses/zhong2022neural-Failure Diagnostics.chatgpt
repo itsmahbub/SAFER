@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper analyzes discovered failures rather than merely counting them. It compares a collision with nearby non-failing scenarios and identifies how leading-vehicle speed and pedestrian occlusion affect the outcome. It also distinguishes late pedestrian detection from improper speed planning in two Apollo failures. These analyses characterize failure conditions and controller behavior, but do not trace them to underlying model vulnerabilities such as training-data bias or non-robust learned features.",
+  "evidence": "Section 7, RQ1, p. 1869, Fig. 6: 'A small mutation of the leading vehicle’s speed from 3m/s to 4m/s or 2m/s leads to completely different outcomes.' At 3m/s, the ego car has less time to detect a pedestrian obstructed by the leading vehicle and collides. Section 7, RQ4, pp. 1871–1872: 'In the pedestrian collision case, the ego car’s detection of the pedestrian is too late'; in the truck case, 'the ego car detects the truck stably but does not plan its speed properly.' Section 9, p. 1872, states that general methods to locate a violation's root cause remain an open question."
+}
+```

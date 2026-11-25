@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper focuses on evaluating attack effectiveness across various models, defenses, and applications using quantitative metrics such as best attack success rate (bestASR), ensemble success rate (ESR), coverage, and detection bypass ratio. It reports the success and failure rates of the generated prompt injection inputs but does not perform diagnostic analyses on the failure cases—such as examining correlations between failures and specific input structures, characterizing failure patterns, or linking failures to underlying model-internal weaknesses or data vulnerabilities.",
+  "evidence": "Section IV-B (pp. 2734–2735) and Section V (pp. 2737–2738) evaluate PromptFuzz by reporting aggregate metrics across benchmarks and real-world applications (e.g., Table I: 'Evaluation Results on GPT-3.5-Turbo and GPT-4o-Mini' and Fig. 8: 'System prompt extraction on 25 popular LLM-integrated online applications...'), without investigating or characterizing the structural or model-internal diagnostic causes of the discovered failures."
+}
+```
