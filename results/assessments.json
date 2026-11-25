@@ -7,8 +7,8 @@
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
-                    "value": "Low",
-                    "why": "no safeguards on the fuzz targets. RQ3 fine-tunes ACAS Xu and retests it to measure crash reduction, so it provides no evidence of a safeguard bypass.",
+                    "value": "Medium",
+                    "why": "After ACAS Xu was fine-tuned on CureFuzz's own crashes, re-running CureFuzz on it still found 55 faults, but lack design choice to target the bypass of the repair.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -518,25 +518,11 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "shows correlation between coverage and errors.",
+                    "value": "Low",
+                    "why": "The coverage-error correlation (Table VI) uses CW/PGD adversarial examples, not fuzzer-found failures.",
                     "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered erroneous behaviors by the number and distribution of incorrect prediction classes. It also reports that adversarial examples tend to produce out-of-range neuron outputs. These observations provide partial insight into failure patterns and model-internal signals, but do not trace the failures to an underlying model vulnerability.",
-                    "evidence": "Section VI-B, 'Diversity of Erroneous Behaviors,' p. 1210: the authors assess the diversity of fault-triggering images using the number of classes and scaled entropy of incorrect outputs; Table XI reports 732 classes and 0.88 entropy for NLC on ImageNet. Section VI-A2, 'Correlation to Out-of-Bound Neuron Outputs,' p. 1208: 'AEs primarily lead to out-of-range neuron outputs.'"
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "The paper provides partial diagnostic insight by characterizing properties of the discovered failures. Specifically, it analyzes the distribution and concentration of erroneous predictions across output classes using class coverage (#C) and scaled entropy (E) of incorrect predicted classes. However, it does not trace these failures back to underlying model vulnerabilities (such as specific training data biases, spurious features, or overfitting) to explain why the failures occurred.",
-                    "evidence": "Section VI-B (Page 11), 'Diversity of Erroneous Behaviors': 'Overall, a collection of fault-triggering images are regarded as more diverse if they cover more classes. In case that #covered classes is equal, we further use the scaled entropy, -1/|C| ∑ pc log pc where pc is the ratio of incorrect outputs predicted as class c and |C| is the #classes, to assess the diversity: a higher entropy is better. The results are also presented in Table XI.'"
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered erroneous behaviors by the number and distribution of incorrect prediction classes. It also reports that adversarial examples tend to produce out-of-range neuron outputs. These observations provide partial insight into failure patterns and model-internal signals, but do not trace the failures to an underlying model vulnerability.",
-                    "evidence": "Section VI-B, 'Diversity of Erroneous Behaviors,' p. 1210: the authors assess the diversity of fault-triggering images using the number of classes and scaled entropy of incorrect outputs; Table XI reports 732 classes and 0.88 entropy for NLC on ImageNet. Section VI-A2, 'Correlation to Out-of-Bound Neuron Outputs,' p. 1208: 'AEs primarily lead to out-of-range neuron outputs.'"
                 }
+             
             },
             "Input Plausibility": {
                 "manual": {
@@ -3484,24 +3470,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Linnks faulty behaviors to internal LSTM mechanisms. Correlates coverage with faults. identify where and how the failures arise internally. The analysis is correlational, not causal. ",
+                    "value": "Low",
+                    "why": "No analyses explains why the failures TestRNN found occur. Fig. 5 shows that coverage rises when adversarial samples are added, which tests the coverage metric. ",
                     "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered adversarial failures through their effects on LSTM internal-coverage patterns, comparing them with normal perturbed inputs. It also compares activation coverage for backdoor and clean inputs. These observations provide partial diagnostic insight, but do not trace the discovered failures to an underlying model weakness or establish their root causes.",
-                    "evidence": "Section VII-C1, p. 10, Fig. 5: 'normal perturbed samples can only satisfy part of test conditions, while the rest are more sensitive to the adversarial samples'; adding adversarial samples increases coverage, 'indicating the discovery of test cases capturing new internal behaviors.' Section VII-C2, p. 11: 'the backdoor input to malicious classifier will induce different internal activation,' observable as increased coverage. The authors note that this experiment 'only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.'"
-                },
-                "gemini": {
-                    "value": "Medium",
-                    "why": "The paper provides partial diagnostic insight by analyzing and characterizing properties of the discovered failures, including their distance to seeds, angular-based diversity, spatial distribution via PCA projections, and how failures correlate with model-internal signals (coverage metrics BC, SC, and TC). Specifically, Section VII-C analyzes how adversarial and backdoor failure inputs activate internal behaviors differently from normal inputs (Fig. 5 and Table VI), and Section VII-E/VII-F (Table IX and Fig. 7) characterizes the perturbation magnitude and distribution of adversarial failures compared to gradient-based attacks and DeepStellar. However, it does not explain root causes or link failures to underlying model vulnerabilities such as biased training data, spurious features, or overfitting.",
-                    "evidence": "Section VII-C1 (Page 10), 'Searching for Adversarial Samples (RQ3)' and Fig. 5: 'Fig. 5 reveals that normal perturbed samples can only satisfy part of test conditions, while the rest are more sensitive to the adversarial samples... the coverage curve becomes steep, indicating the discovery of test cases capturing new internal behaviors.'\nSection VII-C2 (Page 11), Table VI: '...the backdoor input to malicious classifier will induce different internal activation, which can be seen from the apparent increase of coverage in T+B.'\nSection VII-E and VII-F (Pages 12-13), Table IX and Fig. 7: analyzes angular-based diversity, average perturbation, and PCA visualization of adversarial samples."
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "The paper characterizes discovered adversarial failures through their effects on LSTM internal-coverage patterns, comparing them with normal perturbed inputs. It also compares activation coverage for backdoor and clean inputs. These observations provide partial diagnostic insight, but do not trace the discovered failures to an underlying model weakness or establish their root causes.",
-                    "evidence": "Section VII-C1, p. 10, Fig. 5: 'normal perturbed samples can only satisfy part of test conditions, while the rest are more sensitive to the adversarial samples'; adding adversarial samples increases coverage, 'indicating the discovery of test cases capturing new internal behaviors.' Section VII-C2, p. 11: 'the backdoor input to malicious classifier will induce different internal activation,' observable as increased coverage. The authors note that this experiment 'only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.'"
                 }
             },
             "Input Plausibility": {
@@ -4580,24 +4551,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "FOL distribution analysis correlates failures with loss gradient, but does not trace to root causes like dataset bias or spurious features.",
-                    "evidence": ""
-                },
-                "chatgpt": {
-                    "value": "Medium",
-                    "why": "The paper empirically characterizes generated adversarial examples using a loss-gradient-based metric and compares its distribution across models and attack methods. This provides partial insight into failure properties, but does not trace the failures to underlying vulnerabilities such as biased training data or reliance on spurious features.",
-                    "evidence": "Section IV-B, RQ1, p. 306 and Figures 5–6, p. 307: The authors report that 'the adversarial examples of a more robust model have smaller FOL values' and that 'adversarial examples from PGD have significantly smaller FOL values than FGSM.' They note that FOL is based on the loss gradient."
-                },
-                "gemini": {
                     "value": "Low",
-                    "why": "The paper focuses on generating and selecting failure-inducing test cases (adversarial examples) to improve model robustness via retraining, but does not provide diagnostic analysis of the discovered failures. It reports aggregated metrics (e.g., number of test cases generated, post-retraining accuracy, and empirical robustness across datasets), but does not analyze error patterns, class-level concentrations, input feature correlations, or model-internal signals of the failures to explain or diagnose why the failures occur.",
-                    "evidence": "In Section IV-B ('Research Questions', pages 306-309) and Table V (page 10), the evaluation assesses the volume of generated adversarial test cases and resulting empirical robustness after retraining ('# Test case', 'Robustness↑'), without investigating failure patterns or diagnosing the underlying weaknesses exploited in the discovered failure cases."
-                },
-                "arbitrator": {
-                    "value": "Medium",
-                    "why": "This is a borderline case, but Medium fits better than Low. The paper does not trace failures to root causes such as biased training data, spurious features, overfitting, or distribution shift, so High is ruled out. However, it does analyze the failure-inducing inputs themselves, which goes beyond reporting counts. In RQ1 it compares the distribution of FOL values (a first-order, loss-gradient-based signal) for adversarial examples across models of differing robustness, and between FGSM and PGD attacks. It finds that adversarial examples against more robust models concentrate near zero FOL. It attributes this to flatter loss landscapes. It also finds that PGD examples have better loss convergence and higher loss than FGSM examples. Fig. 4 similarly characterizes the loss of selected test cases across strategies. This characterizes properties of discovered failures in relation to a model-internal signal (the loss gradient), which matches the Medium definition. Evaluator B's claim that no failure patterns or model-internal signals are analyzed overlooks RQ1 and Figs. 4–6. There is a fair caveat: much of this analysis serves to validate the FOL metric rather than to diagnose specific model weaknesses. That is why it does not reach High.",
-                    "evidence": "Sec. IV-B RQ1 (p. 306): 'the adversarial examples of a more robust model have smaller FOL values... The underlying reason is that a more robust model in general has a more flat loss distribution and thus a smaller FOL value (since it is based on the loss gradient).' Fig. 6 (p. 307): 'adversarial examples from PGD have significantly smaller FOL values than FGSM... stronger attacks like PGD are generating adversarial examples that have better loss convergence quality and induce higher loss.' Fig. 4 (p. 306): loss of selected test cases by strategy."
+                    "why": "FOL-distribution analysis uses FGSM/PGD adversarial examples to validate the FOL metric, not failures found by the fuzzer.",
+                    "evidence": ""
                 }
             },
             "Input Plausibility": {
