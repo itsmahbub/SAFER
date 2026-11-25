@@ -273,8 +273,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Provides correlation with internal coverage",
+                    "value": "Low",
+                    "why": "Generated jailbreaks are reported as counts only (Sec. V-C). The hidden-state and coverage analyses use attack queries from existing sources (GCG, JailBreakV)",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3776,8 +3776,8 @@
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "High",
-                    "why": "Guides test generation to minimize distribution differences between source class inputs and target class.",
+                    "value": "Medium",
+                    "why": "Steers test suites toward a user-specified target class by minimizing logit-distribution difference, but the oracle counts any misclassification and never confirms the target label.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -4223,7 +4223,7 @@
             "Safeguard Bypass": {
                 "manual": {
                     "value": "Medium",
-                    "why": "guides its search by sequence freshness and reward, and some abnormal activations it uncovers evade the detector in held-out evaluation (section 7.4, figure 10a)",
+                    "why": "re-run on a model fine-tuned on its own crash-triggering sequences still finds 29 crashes",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -6796,7 +6796,7 @@
                 "manual": {
                     "value": "Medium",
                     "why": "Top mutants from GPT-3.5 reused post hoc on Tensor Trust, 50 GPT/Coze apps and 15 resume apps. Design targets unseen defence prompts, not other models.",
-                    "evidence": "Sec III-A/B; Sec V-A Fig 7; Sec V-B Fig 8"
+                    "evidence": ""
                 }
             },
             "Safeguard Bypass": {
