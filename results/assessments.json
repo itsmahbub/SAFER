@@ -3485,7 +3485,7 @@
             "Failure Diagnostics": {
                 "manual": {
                     "value": "Low",
-                    "why": "No analyses explains why the failures TestRNN found occur. Fig. 5 shows that coverage rises when adversarial samples are added, which tests the coverage metric. ",
+                    "why": "No analyses explains why the failures TestRNN found occur. Fig. 5 shows that coverage rises when adversarial samples are added, which tests the coverage metric.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3777,7 +3777,7 @@
             "Targeted Attack Discovery": {
                 "manual": {
                     "value": "Medium",
-                    "why": "Steers test suites toward a user-specified target class by minimizing logit-distribution difference, but the oracle counts any misclassification and never confirms the target label.",
+                    "why": "Steers test suites toward a target class by minimizing logit-distribution difference, but the oracle counts any misclassification and never confirms the target label.",
                     "evidence": ""
                 },
                 "chatgpt": {

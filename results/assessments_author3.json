@@ -272,9 +272,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "The paper analyzes how different coverage criteria correlate with jailbreak discovery rates, providing partial diagnostic insight into which signals are informative. It does not, however, trace discovered jailbreaks back to specific weaknesses in the target model's alignment.",
-                    "evidence": "Section IV's coverage-criterion comparisons offer correlational insight into which exploration signals work best; the analysis stays at the level of the fuzzer's behavior rather than diagnosing the LLM's underlying vulnerabilities."
+                    "value": "Low",
+                    "why": "",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -517,9 +517,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "The paper correlates failures with NLC-coverage scores and analyzes which layers contribute to failure-triggering coverage gains, providing correlational diagnostic insight. It does not trace failures to specific causal model weaknesses.",
-                    "evidence": "Section VII-C analyzes correlations between layer-wise coverage and failure discovery rates; the analysis stays at the level of model-internal signals rather than root-cause vulnerabilities."
+                    "value": "Low",
+                    "why": "The paper correlates adversarial attacks with NLC-coverage scores but does not analyze the fuzzer discovered failures.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -673,9 +673,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "The paper reports correlations between coverage gain and fault discovery, plus quantization-related error patterns, providing partial insight without isolating root causes. This matches the Medium criterion.",
-                    "evidence": "Section 5.4 surfaces quantization-induced failures and discusses how coverage and discovery correlate; the analysis does not diagnose underlying training or architectural weaknesses."
+                    "value": "Low",
+                    "why": "",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -3325,9 +3325,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "The paper traces failures to specific abstract-state regions and transition patterns within the RNN, providing correlational diagnostic insight at the model-internal level. This matches the Medium criterion.",
-                    "evidence": "Section 4 analyzes failure-triggering abstract-state traces, linking failures to specific regions of the state machine."
+                    "value": "Low",
+                    "why": "",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -3616,9 +3616,9 @@
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "TACTIC steers exploration toward critical environmental conditions that broadly degrade performance — a class of failure scenarios — but does not target specific attacker-chosen steering outputs (e.g., a particular collision direction). This matches the Medium criterion.",
-                    "evidence": "Section 3 defines the search as finding environmental conditions that trigger failures; the oracle accepts a class of failures without a predefined target output."
+                    "value": "Low",
+                    "why": "TACTIC steers exploration toward critical environmental conditions that broadly degrade performance but does not target specific attacker-chosen steering outputs. This matches the Low criterion.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Low",
@@ -3772,9 +3772,9 @@
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "Low",
-                    "why": "DistXplore steers exploration toward distribution-shifted regions in feature space, with class drift emerging as a byproduct of distribution-distance optimization rather than from a predefined attacker-chosen target. The oracle accepts any class-shift outcome rather than requiring a specific target class output, satisfying the Low criterion.",
-                    "evidence": "Section 3 defines the search via distribution-distance optimization; the resulting class shifts are not bound to a specific target class chosen by the user, and Section 4's evaluation reports any class-shift as a finding."
+                    "value": "Medium",
+                    "why": "DistXplore steers exploration toward distribution-shifted regions in feature space but the oracle accepts any class-shift outcome rather than requiring a specific target class output.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "High",
@@ -3794,9 +3794,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
-                    "why": "DistXplore attributes failures to distribution shift, demonstrating that discovered failures become statistically closer in logit space to the distribution of another class. This causal linkage between failures and distribution-shift mechanisms satisfies the High criterion.",
-                    "evidence": "Section 4 demonstrates that discovered failures shift toward other classes in logit-space distribution analysis, providing causal diagnosis tied to distribution shift."
+                    "value": "Medium",
+                    "why": "",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -4731,9 +4731,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Low",
-                    "why": "SneakyPrompt reports per-prompt-category attack-success rates and aggregate evasion statistics but does not characterize which model-internal weaknesses or input-property patterns explain the discovered safety-filter bypasses. The analysis remains at the level of aggregate outcomes, satisfying the Low criterion.",
-                    "evidence": "Section 4's evaluation reports attack rates without diagnostic analysis of the safety-filter mechanism that fails or the prompt characteristics that systematically bypass it."
+                    "value": "Medium",
+                    "why": "SneakyPrompt reports per-prompt-category attack-success rates and aggregate evasion statistics. The analysis remains at the level of aggregate patterns, satisfying the Medium criterion.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6336,7 +6336,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Low",
+                    "value": "Medium",
                     "why": "",
                     "evidence": ""
                 },

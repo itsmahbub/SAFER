@@ -1,0 +1,128 @@
+\begin{table*}[h]
+\begin{threeparttable}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+% \renewcommand{\arraystretch}{1.1}
+\caption{Individual expert assessments and consolidated final assessments for each paper across all six metrics. Gray cells indicate a disagreement with the final assessment. (\textbf{E1}--\textbf{E3}=Experts, \textbf{F}=Final)}
+\label{tab:experts_vs_final_assessment}
+\begin{tabular}{|l|
+  c|c|c|c|
+  c|c|c|c|
+  c|c|c|c|
+  c|c|c|c|
+  c|c|c|c|
+  c|c|c|c|
+}
+\hline
+
+\hline
+
+\multicolumn{1}{|c|}{\multirow{2}{*}{\textbf{Paper}}}
+& \multicolumn{4}{c|}{\textbf{SB}}
+& \multicolumn{4}{c|}{\textbf{TA}}
+& \multicolumn{4}{c|}{\textbf{IP}}
+& \multicolumn{4}{c|}{\textbf{FR}}
+& \multicolumn{4}{c|}{\textbf{FD}}
+& \multicolumn{4}{c|}{\textbf{AT}}
+\\
+\cline{2-25}
+& E1 & E2 & E3 & F
+& E1 & E2 & E3 & F
+& E1 & E2 & E3 & F
+& E1 & E2 & E3 & F
+& E1 & E2 & E3 & F
+& E1 & E2 & E3 & F
+\\
+\hline
+PromptFuzz \cite{shao2026promptfuzz} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \cellcolor{gray!20}\medium & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \medium & \medium & \medium & \medium \\
+\hline
+JailFuzzer \cite{dong2025fuzz} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+TurboFuzzLLM \cite{goel2025turbofuzzllm} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+PAPILLON \cite{gong2025papillon} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \cellcolor{gray!20}\medium & \low & \cellcolor{gray!20}\medium & \low & \medium & \medium & \medium & \medium \\
+\hline
+HFuzzer \cite{zhao2025hfuzzer} & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+ORFuzz \cite{zhang2025orfuzz} & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium \\
+\hline
+TAP \cite{mehrotra2024tree} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \medium & \medium & \medium & \medium \\
+\hline
+Rainbow Teaming \cite{samvelyan2024rainbow} & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium \\
+\hline
+SneakyPrompt \cite{yang2024sneakyprompt} & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+LLM-Fuzzer \cite{yu2024llm} & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \high & \high & \high & \high \\
+\hline
+ScenarioFuzz \cite{wang2024dance} & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low \\
+\hline
+CureFuzz \cite{he2024curiosity} & \medium & \cellcolor{gray!20}\low & \cellcolor{gray!20}\low & \medium & \medium & \medium & \medium & \medium & \high & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+DRFuzz \cite{you2023regression} & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \cellcolor{gray!20}\medium & \low & \cellcolor{gray!20}\high & \medium & \cellcolor{gray!20}\high & \medium & \low & \low & \low & \low \\
+\hline
+SeqDivFuzz \cite{wang2023fuzzing} & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \high & \high & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \high & \medium & \cellcolor{gray!20}\low & \cellcolor{gray!20}\low & \medium & \low & \low & \low & \low \\
+\hline
+ASDF \cite{yuen2023asdf} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+AutoFuzz \cite{zhong2022neural} & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+MDPFuzz \cite{pang2022mdpfuzz} & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+QATest \cite{liu2022qatest} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+semSensFuzz \cite{woodlief2022semantic} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+CAGFuzz \cite{zhang2021cagfuzz} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \low & \low & \low & \low & \low & \cellcolor{gray!20}\medium & \low & \low \\
+\hline
+CrossASR++ \cite{asyrofi2021crossasr++} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+Asyrofi et al. \cite{asyrofi2021can} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+Sensei \cite{gao2020fuzz} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+KuK \cite{zhang2020towards} & \high & \high & \high & \high & \low & \low & \low & \low & \high & \high & \high & \high & \cellcolor{gray!20}\low & \medium & \cellcolor{gray!20}\low & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium \\
+\hline
+CrossASR \cite{asyrofi2020crossasr} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+LipFuzzer \cite{zhang2019life} & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \low & \low & \low & \cellcolor{gray!20}\medium & \low & \high & \high & \high & \high & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+Zhou et al. \cite{zhou2025understanding} & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \cellcolor{gray!20}\high & \medium & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+Yuan et al. \cite{yuan2024forest} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+NLC \cite{yuan2023revisiting} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+DistXplore \cite{wang2023distxplore} & \high & \high & \high & \high & \cellcolor{gray!20}\high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+TESTRNN \cite{huang2021coverage} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \cellcolor{gray!20}\medium & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low \\
+\hline
+TACTIC \cite{li2021testing} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+HDTest \cite{ma2021hdtest} & \medium & \medium & \cellcolor{gray!20}\low & \medium & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+DeepHunter \cite{xie2019deephunter} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+TensorFuzz \cite{odena2019tensorfuzz} & \low & \low & \low & \low & \medium & \cellcolor{gray!20}\low & \cellcolor{gray!20}\low & \medium & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+DeepStellar \cite{du2019deepstellar} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low \\
+\hline
+DeepEvolution \cite{braiek2019deepevolution} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+DeepTest \cite{tian2018deeptest} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \medium & \low & \low & \low & \low \\
+\hline
+TWINFUZZ \cite{dai2026twinfuzz} & \cellcolor{gray!20}\high & \cellcolor{gray!20}\high & \cellcolor{gray!20}\high & \low & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+Zhang and Sui \cite{zhang2026tensor} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+RobOT \cite{wang2021robot} & \low & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \low & \low & \low & \low & \cellcolor{gray!20}\medium & \low & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low \\
+\hline
+ADAPT \cite{lee2020effective} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \low & \low & \cellcolor{gray!20}\medium & \low & \cellcolor{gray!20}\medium & \low & \low & \low & \low & \low \\
+\hline
+DLFuzz \cite{guo2018dlfuzz} & \low & \low & \low & \low & \low & \low & \low & \low & \high & \high & \high & \high & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low & \low \\
+\hline
+DeepXplore \cite{pei2017deepxplore} & \low & \low & \low & \low & \low & \low & \low & \low & \medium & \medium & \medium & \medium & \high & \high & \high & \high & \high & \high & \high & \high & \low & \low & \low & \low \\
+\hline
+\end{tabular}
+\end{threeparttable}
+\end{table*}

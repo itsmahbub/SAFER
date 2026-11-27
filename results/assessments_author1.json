@@ -272,8 +272,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Provides correlation with internal coverage",
+                    "value": "Low",
+                    "why": "Generated jailbreaks are reported as counts only (Sec. V-C). The hidden-state and coverage analyses use attack queries from existing sources (GCG, JailBreakV)",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -517,8 +517,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "shows correlation between coverage and errors.",
+                    "value": "Low",
+                    "why": "The coverage-error correlation (Table VI) uses CW/PGD adversarial examples, not fuzzer-found failures.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -673,8 +673,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Correlates coverage with discovered failures",
+                    "value": "Low",
+                    "why": "Reports error counts and seed-based diversity per fuzzer, criterion and quantization ratio. No analysis of the failures themselves.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2526,7 +2526,7 @@
             "Targeted Attack Discovery": {
                 "manual": {
                     "value": "Low",
-                    "why": "Performs untargeted exploration where the oracle flags any incorrect intent classification, without encoding a predefined attacker goal or failure class. LLMs are crediting the security motivation rather than what the oracle actually checks.",
+                    "why": "Performs untargeted exploration where the oracle flags any incorrect intent classification, without encoding a predefined attacker goal or failure class.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3327,8 +3327,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Shows correlation between coverage criteria and faults",
+                    "value": "Low",
+                    "why": "Discovered failures are reported as counts only (Table 6). The trace-similarity and coverage analyses use adversarial samples from existing attacks.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3483,8 +3483,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Linnks faulty behaviors to internal LSTM mechanisms. Correlates coverage with faults. identify where and how the failures arise internally. The analysis is correlational, not causal. ",
+                    "value": "Low",
+                    "why": "No analyses explains why the failures TestRNN found occur. Fig. 5 shows that coverage rises when adversarial samples are added, which tests the coverage metric.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3797,8 +3797,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
-                    "why": "links the occurrence and detectability of errors to the statistical closeness (measured via MMD) between the distribution of generated test inputs and the distribution of another class at the logits layer. They attribute it to distribution shift vulnerability and provide mitigation.",
+                    "value": "Medium",
+                    "why": "Shows error rate rises and detectability falls as the test suite's logits distribution nears the target class (Fig. 5). Distribution shift is the design premise and is not verified as the cause of the discovered failures.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -6028,9 +6028,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Low",
-                    "why": "Calls the archive a 'diagnostic tool' but that is motivation. Category x attack-style heatmaps shown but no analysis of where failures concentrate or why; analyses are about method effectiveness.",
-                    "evidence": "Sec 1/3; Fig 1, App E.6 Fig 13; Sec 4.1 Table 2"
+                    "value": "Medium",
+                    "why": "Reports failure severity per risk category and attack style (Fig. 1, Fig. 13). No link to underlying model weakness.",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -6184,9 +6184,9 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "Clusters collision trajectories into 54 high-risk categories and characterizes feature-linked failures (low/prone pedestrians, red objects, night). Link to model weakness is only a hedged sim-to-real remark; most root causes are system-level (planning, lidar).",
-                    "evidence": "Sec 3.8, Fig. 5; Sec 4.2.5 Cases 1-5, Fig. 14-15"
+                    "value": "High",
+                    "why": "Replays system-level failures and traces them through logs to the responsible DNN and its trigger (lidar detection under reflection noise, missed traffic lights, red objects)",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "High",

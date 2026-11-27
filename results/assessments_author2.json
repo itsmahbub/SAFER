@@ -273,7 +273,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -364,8 +364,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "",
+                    "value": "Low",
+                    "why": "Table 15 is a prompt-length ablation of the fuzzer, not an analysis of the discovered jailbreaks.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -518,7 +518,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -674,7 +674,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -1433,7 +1433,7 @@
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -2392,8 +2392,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
-                    "why": "facilitate explaining the bias in each class.",
+                    "value": "Medium",
+                    "why": "Breaks regression faults down by class and misclassification pair, and inspects Grad-CAM heatmaps for four faults. Overfitting is suggested but not tested.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2770,8 +2770,8 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "They tested on five state-of-the-art models.",
+                    "value": "Low",
+                    "why": "They tested on five state-of-the-art models independently but no cross-model transfer of failures was demonstrated.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -2860,8 +2860,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "",
+                    "value": "Low",
+                    "why": "Neuron-feature and coverage analyses concern what raises coverage and which technique finds more varied failures. No analysis of the failures themselves.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3328,7 +3328,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -3776,8 +3776,8 @@
             },
             "Targeted Attack Discovery": {
                 "manual": {
-                    "value": "High",
-                    "why": "",
+                    "value": "Medium",
+                    "why": "Steers test suites toward a target class by minimizing logit-distribution difference, but the oracle counts any misclassification and never confirms the target label.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -3798,7 +3798,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "High",
+                    "value": "Medium",
                     "why": "",
                     "evidence": ""
                 },
@@ -4580,8 +4580,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "",
+                    "value": "Low",
+                    "why": "FOL-distribution analysis uses FGSM/PGD adversarial examples to validate the FOL metric, not failures found by the fuzzer.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -5114,8 +5114,8 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "High",
-                    "why": "",
+                    "value": "Medium",
+                    "why": "report failures on black-box target models separate from the surrogate public model. The surrogate provides only neuron coverage feedback rather than failure feedback, so the design has no explicit mechanism for discovering transferable failures.",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -5561,7 +5561,7 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
+                    "value": "Low",
                     "why": "",
                     "evidence": ""
                 },
@@ -6743,8 +6743,8 @@
             },
             "Failure Diagnostics": {
                 "manual": {
-                    "value": "Medium",
-                    "why": "",
+                    "value": "Low",
+                    "why": "Reports failure rates but no failure analysis on root cause",
                     "evidence": ""
                 },
                 "chatgpt": {
@@ -6765,7 +6765,7 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "Low",
+                    "value": "Medium",
                     "why": "",
                     "evidence": ""
                 },
