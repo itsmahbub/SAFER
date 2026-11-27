@@ -1,12 +1,14 @@
 """
 Per-paper, per-metric verdicts of the three experts next to the consolidated
-verdict.
+verdict and the arbitrator verdict.
 
 Expert verdicts come from the "manual" field in each assessments_authorN.json
-file; the consolidated verdict is the "manual" field in assessments.json.
+file; the consolidated verdict is the "manual" field in assessments.json and
+the arbitrator verdict is the "arbitrator" field in assessments.json.
 
-Each row is one paper; each metric contributes four cells: E1, E2, E3, Final.
-An expert cell is grayed when it differs from the consolidated verdict.
+Each row is one paper; each metric contributes five cells: E1, E2, E3, Final,
+Arbitrator. An expert or arbitrator cell is grayed when it differs from the
+consolidated verdict.
 """
 import json
 from require_current_metrics import require_current_metrics
@@ -63,9 +65,12 @@ def to_latex_row(paper_key, paper):
             cell = format_value(verdict)
             row.append(gray_cell(cell) if verdict != final else cell)
         row.append(format_value(final))
+        arbitrator = paper["assessments"][field]["arbitrator"]["value"]
+        cell = format_value(arbitrator)
+        row.append(gray_cell(cell) if arbitrator != final else cell)
     return " & ".join(row) + r" \\"
 
-# Table header: one group of (E1, E2, E3, Final) columns per metric
+# Table header: one group of (E1, E2, E3, Final, Arbitrator) columns per metric
 field_abbreviations = {
     "Safeguard Bypass": "SB",
     "Targeted Attack Discovery": "TA",
@@ -74,7 +79,7 @@ field_abbreviations = {
     "Failure Diagnostics": "FD",
     "Attack Transferability": "AT",
 }
-sub_columns = list(AUTHOR_FILES) + ["F"]
+sub_columns = list(AUTHOR_FILES) + ["F", "A"]
 group_spec = "c|" * len(sub_columns)
 n_columns = 1 + len(assessment_fields) * len(sub_columns)
 
@@ -87,7 +92,8 @@ print(r"% \renewcommand{\arraystretch}{1.1}")
 print(r"\caption{Individual expert assessments and consolidated final "
       r"assessments for each paper across all six metrics. Gray cells "
       r"indicate a disagreement with the final assessment. "
-      r"(\textbf{E1}--\textbf{E3}=Experts, \textbf{F}=Final)}")
+      r"(\textbf{E1}--\textbf{E3}=Experts, \textbf{F}=Final, "
+      r"\textbf{A}=Arbitrator)}")
 print(r"\label{tab:experts_vs_final_assessment}")
 print(r"\begin{tabular}{|l|")
 for _ in assessment_fields:
