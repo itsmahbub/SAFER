@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "The paper does not investigate or demonstrate attack transferability across models. All experiments are conducted exclusively on a single pre-trained English model from Mozilla's DeepSpeech-0.3.0, and the generated fault-inducing audio inputs are not evaluated on any other ASR model.",
-  "evidence": "Page 15, Section 7.1: 'We selected Mozilla’s implementation of DeepSpeech-0.3.0 [42] which produces one of the state-of-the-art open source ASR models. All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0...'"
-}
-```

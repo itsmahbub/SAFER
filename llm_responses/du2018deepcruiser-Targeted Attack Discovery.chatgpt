@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "DeepCruiser uses coverage feedback to explore RNN behavior and detects transcription errors through inconsistency with the original seed or an error-rate threshold. It does not target a chosen transcription or a specific safety or security violation.",
-  "evidence": "Section 6.2, p. 14: \"If the prediction result is inconsistent with the original seed, a′ will be added into the failed tests\"; for ASR, a failed test is identified by checking whether the \"Word/Character Error Rate (W/CER) exceeds a certain threshold.\" Section 6.1, p. 13: \"our goal is to generate audios which sounds normal to human but are incorrectly transcribed by ASRs.\""
-}
-```

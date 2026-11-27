@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "The paper does not demonstrate that failures discovered on one model also trigger failures on a separate model. BET's differential-testing evaluation uses disagreements between an original model and its quantized version during fuzzing; this is not a post-hoc transferability test.",
-  "evidence": "Section 3.3, p. 168: the differential-testing objective 'aims to find disagreements between the target model C with a batch of other models.' Section 4.2, pp. 170–171: the authors construct quantized models and 'try to generate error-inducing inputs that cause disagreements between the original model with its quantized models.'"
-}
-```

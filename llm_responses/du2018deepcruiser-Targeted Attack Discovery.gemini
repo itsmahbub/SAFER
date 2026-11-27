@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "DeepCruiser performs untargeted exploration where the testing goal is to detect arbitrary prediction deviations or inconsistencies. It does not steer test generation toward specific attacker-chosen target transcriptions or predefined security-violating failure classes, but instead flags a test as failed whenever the Word/Character Error Rate (W/CER) exceeds a certain threshold relative to the original seed audio.",
-  "evidence": "Section 6.2, page 14: \"If the prediction result is inconsistent with the original seed, a' will be added into the failed tests. For audio in ASR, we decide a failed test by checking whether the Word/Character Error Rate (W/CER) exceeds a certain threshold.\""
-}
-```

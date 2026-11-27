@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "DeepCruiser uses coverage feedback from the RNN under test, and its evaluation uses one pretrained DeepSpeech model. The paper does not report applying discovered failing inputs to separate models to check whether the failures transfer.",
-  "evidence": "Section 6.2, p. 14: “The inputs of DeepCruiser include initial seeds I and the RNN-based deep learning system R.” Section 7.1, p. 15: “All our experiments were conducted on a pre-trained English model released along with DeepSpeech-0.3.0.”"
-}
-```

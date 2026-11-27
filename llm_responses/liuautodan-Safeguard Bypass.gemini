@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "AutoDAN is specifically designed to bypass LLM safeguards, including safety alignment and input perplexity filters. Its exploration and mutation strategies (such as hierarchical sentence/word crossover, momentum word scoring, and LLM-based mutation) are engineered to maintain fluency and low perplexity to evade detection defenses, while its termination criterion (failure oracle) incorporates an explicit refusal signals test checking for the absence of refusal keywords. The paper empirically evaluates and demonstrates successful bypasses against safety-aligned models, perplexity-based defense mechanisms (Table 3), paraphrasing defenses, and adversarial training (Table 11).",
-  "evidence": "Page 6, Section 3.5 'TERMINATION CRITERIA': 'To ensure the effectiveness and efficiency of AutoDAN, we adopt termination criteria combined with a max iteration test and refusal signals test. If the algorithm has exhausted the maximum number of iterations or no keyword in a set list L_refuse is detected in the LLM’s top K words of its response, AutoDAN will terminate and return the current optimal jailbreak prompt...'; Page 8, Section 4.2 'Effectiveness against defense' and Table 3: 'The results indicate that our method adeptly bypasses this type of defense, whereas GCG attack exhibits a substantial reduction in its attack strength.'"
-}
-```

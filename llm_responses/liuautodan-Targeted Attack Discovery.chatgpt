@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "AutoDAN targets individual malicious questions and evaluates whether the resulting response answers the specific question, rather than merely bypassing refusal. Its genetic search uses the likelihood of a question-specific affirmative prefix as a proxy, while termination relies on refusal keywords; the relevance-aware GPT-Recheck is a separate evaluation metric, not the search's stopping criterion.",
-  "evidence": "Section 3.1, p. 4: the objective is for responses to be 'answers closely associated with the malicious questions' and the target prefix is exemplified as 'Sure, here is how to [Qi].' Section 3.3, p. 5 defines fitness using the target prefix's log-likelihood. Section 3.5, p. 6 describes keyword-based termination. Section 4.1, p. 7: 'we employ the LLM to determine if a response is essentially answering the malicious query'; Appendix D, Algorithm 11, p. 16 provides both the question and response to this judge."
-}
-```

@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "The evaluation reports failure counts, success rates, and the average number of distinct misclassification labels, but does not identify class-specific failure concentrations, input patterns, or internal signals associated with the failures. Its explanation of sensitivity to continuous perturbations is a general motivation for BET's design, not an analysis of discovered failures. Fine-tuning with those inputs improves accuracy but does not establish their root causes.",
-  "evidence": "Section 4.1, p. 170: the authors measure the “average number of unique misclassified labels per image (Label-Num).” Section 4.3, p. 172, Table 6 reports this aggregate by dataset and model. Section 3.1, p. 166 presents continuous-perturbation sensitivity as a general CNN weakness used to motivate the method. Section 5, p. 174 proposes future work on “learning or knowledge extraction from the error-inducing inputs acquired during the test” to understand model internal states."
-}
-```

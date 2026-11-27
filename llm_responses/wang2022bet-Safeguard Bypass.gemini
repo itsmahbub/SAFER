@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Low",
-  "why": "The paper does not test against or demonstrate bypasses of any safeguards (such as adversarial training, input purification, or adversarial detectors). Evaluations are conducted strictly on standard, undefended CNN models (VGG and ResNet architectures) and their standard quantized variants.",
-  "evidence": "In Section 4.1 ('Experimental Setup', Page 7), the models under test are trained standardly ('we use SGD optimizer, and set learning rate: 0.1, decay rate: 1e-6, momentum: 0.9, batch size: 128, epoch: 80, loss: cross entropy') or are standard pretrained models from Keras, without any defensive safeguards or bypass evaluations."
-}
-```

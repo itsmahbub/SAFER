@@ -4176,7 +4176,7 @@
             },
             "Attack Transferability": {
                 "manual": {
-                    "value": "Low",
+                    "value": "Medium",
                     "why": "Tests whether the same inputs still cause failures on the defended model (RQ4) but lacks explicit mechansim to discover transferable attacks",
                     "evidence": ""
                 },
@@ -6246,7 +6246,7 @@
     "Zhong et al. - 2023 - Neural Network Guided Evolutionary Fuzzing for Finding Traffic Violations of Autonomous Vehicles": {
         "key": "zhong2022neural",
         "name": "AutoFuzz",
-        "year": "2023",
+        "year": "2022",
         "citation_count": "156",
         "conf/journal": "TSE",
         "type": "journal",

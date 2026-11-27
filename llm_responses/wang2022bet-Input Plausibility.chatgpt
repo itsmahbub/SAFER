@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "BET controls each pixel's perturbation relative to the original input, rather than only to the previous mutant, preventing cumulative per-pixel drift. Its experiments use an L-infinity bound of 13/255. This provides an original-seed-based plausibility constraint for single-model testing, which uses the original label, as well as differential testing. The paper does not report independent validation of semantic preservation or visual naturalness.",
-  "evidence": "Section 3.5, p. 170: Given an original input E_o and a current best test case E_b, BET changes each selected byte to either E_o[i] + epsilon or E_o[i] - epsilon. Section 4.1, p. 170: 'We use the widely used L∞ metric ... to restrict perturbations' and choose 'L∞ = 13/255 on all datasets.' Section 2.2, p. 166: In single-model testing, an error is identified when 'C(x_err) ≠ l,' where l is the original input's label."
-}
-```

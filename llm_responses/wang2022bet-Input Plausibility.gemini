@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "BET controls perturbation magnitude strictly relative to the original seed across all fuzzing iterations. Rather than letting mutations drift unbounded or bounding them only relative to the immediate previous mutant, BET explicitly restricts perturbations on each byte to {+ϵ, -ϵ} relative to the original input (E_o), strictly enforcing an L_∞ bound (L_∞ = 13/255) that prevents cumulative distortion across iterations and preserves label semantics and naturalness.",
-  "evidence": "In Section 3.5 ('Perturbation values', page 7), the authors state: 'Given an original input Eo, a current best test case Eb derived from it, and a slice to add perturbations, we examine each byte in the slice and add perturbations accordingly. Assuming the byte being examined is the i-th byte in the test case if Eb[i] = Eo[i], we randomly add perturbation value of +ϵ or −ϵ to this byte. If Eb[i] = Eo[i] − ϵ, we change this byte to Eo[i] + ϵ. Otherwise, Eb[i] = Eo[i] + ϵ must hold and we change this byte to Eo[i] − ϵ.' Furthermore, in Section 4.1 ('Hyperparameters', page 7), they state: 'We use the widely used L_∞ metric [4] to restrict perturbations for error-inducing inputs on all compared methods... we choose values that make them perform relatively well, i.e., L_∞ = 13/255 on all datasets'."
-}
-```

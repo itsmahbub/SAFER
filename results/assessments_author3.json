@@ -6241,7 +6241,7 @@
     "Zhong et al. - 2023 - Neural Network Guided Evolutionary Fuzzing for Finding Traffic Violations of Autonomous Vehicles": {
         "key": "zhong2022neural",
         "name": "AutoFuzz",
-        "year": "2023",
+        "year": "2022",
         "citation_count": "156",
         "conf/journal": "TSE",
         "type": "journal",

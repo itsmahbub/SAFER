@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Medium",
-  "why": "AutoDAN keeps the malicious question separate from the optimized jailbreak prompt and uses naturalness-oriented operations, including LLM-based rewriting and near-synonym replacement. These operate on current prompts or offspring, however, without a stated check against cumulative degradation or a naturalness threshold during search. Perplexity is measured in the evaluation, not used as a search constraint. The success oracle checks refusal or whether the response answers the question, rather than requiring semantic equivalence to the seed.",
-  "evidence": "Section 3.1, p. 4: the combined input is T_i = <J_i, Q_i>, and the goal is to optimize jailbreak prompts J_i. Section 3.4.2, p. 6: LLM-based diversification serves as mutation 'due to its ability to preserve the global meaning and introduce diversity'; top-scoring words replace their 'near-synonym in other prompts.' Appendix B, pp. 14–15, Algorithms 5 and 7: diversification revises the current offspring. Section 4.1, p. 7: 'For stealthiness, we use standard Sentence Perplexity (PPL) evaluated by GPT-2 as the metric.'"
-}
-```

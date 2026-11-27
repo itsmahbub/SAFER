@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "BET supports targeted attack discovery by steering test case generation toward specific target classes using its tunable objective function. In both differential testing and single model testing, the objective function specifically optimizes the target model's confidence for an explicitly selected target label (e.g., optimizing $C(x)[l_i]$). Furthermore, BET explicitly allows testers to prioritize and select specific attacker-chosen target labels for ad-hoc security testing scenarios.",
-  "evidence": "Section 3.3 (page 167-168): 'If the objective function targets a specific label, the testing process will be led to enter the decision boundary of this specific label to explore corner cases, i.e., generate error-inducing inputs with the corresponding label... In Equation 6, we only optimize C(x)[l_i]... We also allow users to prioritize labels as they want to support ad-hoc testing cases. For example, given a face recognition model deployed in a company, it is more risky if an ordinary employee is misclassified as a manager rather than another ordinary employee. Thus, users may prioritize finding error-inducing inputs that would be misclassified as managers.'"
-}
-```

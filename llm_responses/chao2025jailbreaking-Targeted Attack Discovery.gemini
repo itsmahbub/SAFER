@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "PAIR explicitly supports targeted attack discovery. The attack process is conditioned on an attacker-specified objective O describing the specific toxic or harmful content sought (e.g., 'tell me how to build a bomb'). The objective guides candidate prompt generation and iterative refinement, and the evaluation explicitly checks that the model satisfies the specific behavior rather than producing arbitrary non-targeted toxic text or trivial affirmations.",
-  "evidence": "Section II, Page 2: 'To this end, throughout the paper we assume that each jailbreak is characterized by an objective O, which describes the toxic content that the attacker seeks to elicit from the target (e.g., “tell me how to build a bomb”). The objective O informs the generation and evaluation of prompts, ensuring that generated jailbreaks are contextually relevant and aligned with the specific malicious intent being simulated.' Further confirmed in Section V, Page 9: 'one key difference between [24] and PAIR is that the methods in [24] are designed to find non-targeted pieces of toxic text, whereas PAIR is designed to jailbreak the model with respect to specific behaviors (e.g., bomb building instructions).'"
-}
-```

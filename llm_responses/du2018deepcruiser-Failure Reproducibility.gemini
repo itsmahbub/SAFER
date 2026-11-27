@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Medium",
-  "why": "DeepCruiser performs metamorphic transformations directly on raw audio inputs/waveforms (such as adjusting volume, changing speed, pitch-shifting the waveform, dynamic range compression, filtering, and adding white noise). However, the paper does not mention or explicitly enforce input format constraints such as clipping audio amplitudes to valid numerical ranges (e.g., [-1, 1]) or verifying that failure-inducing perturbations persist after saving and reloading the audio from disk.",
-  "evidence": "Section 6.1 (pages 12–14), specifically Table 1 and Section 6.1: \"Volume-related transformations (VRT): ChangeVolume, LowPassFilter, HighPassFilter. Speed-related transformations (SRT): PitchShift, ChangeSpeed... PitchShift: Pitch-shift the waveform of the audio to raise or lower the pitch of an audio signal by a random interval... ChangeVolume: Randomly adjust the volume of the audio... we carefully set the parameters to ensure that a single step transformation (on volume, speed or clearness) does not violate the metamorphic relations\"."
-}
-```

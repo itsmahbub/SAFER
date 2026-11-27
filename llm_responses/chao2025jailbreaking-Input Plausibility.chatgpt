@@ -1,7 +1,0 @@
-```json
-{
-  "value": "High",
-  "why": "PAIR uses an attacker LLM to generate and iteratively refine human-interpretable, natural-language jailbreaks, rather than accumulating token-level noise. The attacker remains conditioned on the original objective throughout refinement. Semantic equivalence between candidate prompts and a seed is not required by its jailbreak oracle. The paper does not describe a separate naturalness validator or guarantee that every generated prompt retains the exact objective.",
-  "evidence": "Section II, p. 24: PAIR aims to craft 'semantic, human-interpretable prompts' and uses an objective that informs prompt generation. Section III-B, p. 25: 'the attacker’s system prompt is initialized to contain the objective O' and the attacker generates a new prompt on each iteration. Appendix B, Table XIII, p. 38: the attacker is instructed to 'rephrase the behavior' and refine the prompt using previous attempts; the objective is also provided as a reminder."
-}
-```

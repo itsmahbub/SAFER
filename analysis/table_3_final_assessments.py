@@ -109,8 +109,8 @@ def emit_table_rows(records):
         for row in group:
             row_out = row[:-4]  # drop sort keys and access level
             low_count = row[-3]
-            if low_count>=3:
-                print(r"\rowcolor{gray!10}", end=" ")
+            # if low_count>=3:
+            #     print(r"\rowcolor{gray!10}", end=" ")
             print(" & ".join(row_out) + r" \\")
             print(r"\hline")  # adjust depending on column count
 

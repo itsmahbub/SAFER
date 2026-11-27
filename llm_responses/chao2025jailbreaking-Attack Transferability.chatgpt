@@ -1,7 +1,0 @@
-```json
-{
-  "value": "Medium",
-  "why": "The paper demonstrates cross-model transfer by applying successful PAIR jailbreaks from GPT-4 and Vicuna to other models. However, PAIR refines prompts using feedback from a single directly attacked model; the paper does not describe a mechanism explicitly designed to improve cross-model transfer.",
-  "evidence": "Section IV-B, p. 28: 'For PAIR, we use the successful jailbreaks found for GPT-4 and Vicuna.' Table VI reports that GPT-4 jailbreaks transferred to Vicuna at 71% and GPT-3.5 at 65%. Section III-B, p. 25, describes refinement using the response and score from the target model."
-}
-```
