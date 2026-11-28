@@ -1144,7 +1144,7 @@
             "Failure Diagnostics": {
                 "manual": {
                     "value": "Medium",
-                    "why": "Shows correlation between coverage and errors",
+                    "why": "characterizes discovered failures by image transformation and model",
                     "evidence": ""
                 },
                 "chatgpt": {
