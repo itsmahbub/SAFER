@@ -47,10 +47,10 @@ Run each script from the repository root. The table scripts print LaTeX rows.
 
 ## Running the LLM Pipeline
 
-The paper PDFs are not distributed. Place each in `papers/`, named as its key in `results/assessments.json` plus `.pdf`, and set `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `ANTHROPIC_API_KEY`.
+The paper PDFs are not distributed. Place each in `papers/`, named exactly as its top-level entry in `results/assessments.json` plus `.pdf` (e.g., `He et al. - 2024 - Curiosity-Driven Testing for Sequential Decision-Making Process.pdf`); other PDFs are skipped. Set `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `ANTHROPIC_API_KEY`.
 
 ```bash
 python llm_assessment_pipeline.py --override
 ```
 
-`--override` re-assesses papers that already have an LLM assessment; the pipeline reads cached outputs from `llm_responses/` unless `--no-cache` is given. Expert (`manual`) records are kept.
+`--override` re-assesses papers that already have an LLM assessment. By default the pipeline reads the cached outputs in `llm_responses/`, which reproduce the LLM records in `results/assessments.json` without any API calls; the three variables must still be set, but any value works. Add `--no-cache` to query the models again. Expert (`manual`) records are kept.
