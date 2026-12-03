@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "KuK-generated inputs are evaluated post-hoc on models retrained using defensive distillation and label smoothing. The paper explicitly describes this as a transfer-attack setting and reports results for uncommon adversarial examples. KuK's fitness functions, however, target uncertainty patterns rather than explicitly optimizing cross-model transferability.",
+  "evidence": "Section 4, p. 745: KuK takes 'a model M, the dropout enabled model Md and a target type c' and uses fitness functions based on PCS and VRO. Section 5.2, p. 748: 'a new model is retrained with these defense techniques, while the attacks are generated regarding to the original one, making it a more challenging transfer attack scenario.' For LeNet-5, the paper reports that defense success rates were '90.8% and 79.9% if we only use the uncommon AEs' for defensive distillation and label smoothing, respectively."
+}
+```

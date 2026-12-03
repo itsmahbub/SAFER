@@ -1,0 +1,592 @@
+Title,Year,Venue,Citations
+A Combinatorial Approach to Testing Deep Neural Network-based Autonomous Driving Systems,2021,ICSTW,47
+A Coverage-Guided Fuzzing Framework based on Genetic Algorithm for Neural Networks,2021,2021 8th International Conference on Dependable Systems and Their Applications (DSA),8
+A deep convolution generative adversarial networks based fuzzing framework for industry control protocols,2020,Journal of Intelligent Manufacturing,52
+A Differential Fuzzing-Based Evaluation of Functional Equivalence in LLM-Generated Code Refactorings,2026,Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering,4
+A Diffusion-Based Neuron Coverage Feedback Fuzz Testing Method,2025,Communications in computer and information science,0
+A DNN Fuzz Testing Method Based on Gradient-Weighted Class Activation Map,2024,2024 31st Asia-Pacific Software Engineering Conference (APSEC),1
+A First Look at the Effect of Deep Learning in Coverage-guided Fuzzing,2021,2021 36th IEEE/ACM International Conference on Automated Software Engineering (ASE),2
+A Fuzzing Method for Security Testing of Sensors,2023,IEEE Sensors Journal,3
+A fuzzing test sample generation method based on GRU-A,2023,2023 5th International Academic Exchange Conference on Science and Technology Innovation (IAECST),0
+A Generative and Mutational Approach for Synthesizing Bug-Exposing Test Cases to Guide Compiler Fuzzing,2023,Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering,28
+A Large Language Model–Driven Fuzzing Method for Cryptographic Libraries via Semantic and Evolutionary Mutation,2026,"2026 5th International Symposium on Robotics, Artificial Intelligence and Information Engineering (RAIIE)",0
+A Method for Field Based Grey Box Fuzzing with Variational Autoencoder,2018,Information Security and Cryptology,0
+A multi-agent and explainable semantic-guided smart contract fuzzing with LLMs,2026,Journal of Systems and Software,0
+A Multi-Agent Fuzzing Framework for Deep Learning Library,2025,"2025 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",0
+A Novel Fuzzing Testing Method for Intelligent Driving Based on Scene Semantic-Guided Metamorphic Testing,2026,SSRN Electronic Journal,0
+A Novel Seed Scheduling Method based on Neural Network Loss Evaluation in Coverage-Guided Greybox Fuzzing,2025,"2025 25th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",0
+A Targeted Fuzzing Technique Based on Neural Networks and Particle Swarm Optimization,2020,Advances in intelligent systems and computing,0
+ABFS Natural Robustness Testing for LLM-based NLP Software,2025,arXiv,6
+Ache-Fuzz: Constraint-aware fuzzing for vulnerability discovery in distributed deep learning frameworks,2026,Journal of Systems and Software,1
+AdapFuzz: Adaptive Seed Generation for Fuzzers,2026,Applied Sciences,0
+AdapFuzzer: an adaptive fuzzing framework for DNNs with diversity-aware seed selection and GAN-based mutation,2026,Universiti Putra Malaysia Institutional Repository (Universiti Putra Malaysia),0
+Adaptive Fuzzing Framework for Embedded Systems Vulnerability Detection Using Reinforcement and Deep Learning,2025,2025 IEEE Conference on Dependable and Secure Computing (DSC),1
+Adaptive Key Neuron-Guided Fuzz Testing for Human Security in Deep Learning System,2025,"World Congress on Medical Physics and Biomedical Engineering, September 7 - 12, 2009, Munich, Germany",0
+Adaptive Security for Complex Software Systems: Runtime Decision Making in Fuzzing and LLM Agents,2026,,0
+Adaptive Testing for LLM-Based Applications A Diversity-Based Approach,2025,"IEEE International Conference on Software Testing Verification and Validation Workshop, ICSTW",14
+ADFEmu: Enhancing Firmware Fuzzing with Direct Memory Access (DMA) Input Emulation Using Concolic Execution and Large Language Models (LLMs),2025,"Computers, Materials &amp; Continua",3
+ADPFUZZ: A coverage-guided fuzzing framework for DNN based on adaptive learning of seed mutation strategies,2025,SSRN Electronic Journal,0
+Advancing software fuzzing techniques through the exploration of cryptographic concepts and machine learning,2025,UWE Research Repository (UWE Bristol),0
+Adversarial generation method for smart contract fuzz testing seeds guided by chain-based LLM,2024,Automated Software Engineering,24
+AFLDL: state-aware greybox protocol fuzzing based on deep learning,2026,Cybersecurity,0
+AgentFuzz: Trace-Level Fuzzing for Prompt Spillover in LLM Multi-Agent Systems,2026,2026 25th International Conference on Machine Learning and Applications (ICMLA),0
+Agentic orchestration for hybrid fuzzing,2026,Spiral (Imperial College London),0
+AI-Assisted CAN Trace Analysis for State Identification to Improve Structure-Aware Fuzz Testing of Automotive ECUs,2026,Automation,0
+AI-Driven Dynamic Fuzz Testing for IoT Security: Detection and Mitigation of DDoS Attacks Using Graph Neural Networks,2026,Cognitive science and technology,0
+AI-Enhanced SQL Injection Detection Framework: A Novel Approach Combines LLMs with Traditional Fuzzing to Improve Web Application Vulnerability Detection,2025,Journal of Science and Technology on Information security,2
+"AI-Mediated Search Security Standard AIM-SS-01: Typed-Channel Separation, Instruction-Surface Fuzzing, Maturity Model, CI/CD Gating, and Threat Model for LLM-Mediated Search Infrastructure",2026,Zenodo (CERN European Organization for Nuclear Research),0
+AIJon: Automated Generation of Annotations for Fuzzing,2026,arXiv,0
+All You Need Is A Fuzzing Brain: An LLM-Powered System for Automated Vulnerability Detection and Patching,2025,arXiv,20
+AMNeuzz: A Strongly Directed Fuzz Testing Method Based on Attention Mechanism,2024,Proceedings of the 2024 10th International Conference on Computing and Data Engineering,3
+AmpFuzz: Collaborative Smart Contract Fuzzing via LLM-Enhanced Seeding and Amplify-and-Deepen Mutation,2026,2026 29th International Conference on Computer Supported Cooperative Work in Design (CSCWD),0
+An Analysis of Network Protocol Vulnerability Mining Using Fuzz Testing Combined with Deep Learning Models,2024,Journal of Electrical Systems,1
+An Automated Recursive Token-Level Security Fuzzing Test for Large Language Models,2024,Authorea,50
+An Effective SLM-Assisted Model for Fuzz Penetration Testing of Web Application,2026,2026 11th International Conference on Applying New Technology in Green Buildings (ATiGB),0
+An Empirical Study of Counterexample-Guided Fuzzing for Neural Networks Verification,2020,2020 7th International Conference on Dependable Systems and Their Applications (DSA),3
+An Industrial Network Protocol Fuzzing Framework Based on Deep Adversarial Networks,2023,2023 4th International Conference on Computer Engineering and Application (ICCEA),5
+An Iterative CoT-RAG Framework for Automated Fuzz Target Generation in Autonomous Driving Software,2026,2026 International Conference on Advanced Robotics and Intelligent Systems (ARIS),0
+An LLM-Assisted Fuzz Testing Framework for Unmanned System Software,2025,2025 International Conference on Cyber Resilience and Endogenous Safety &amp;amp; Security (CRESS),0
+An LLM-Assisted Fuzzing Framework for Vehicle ECU Vulnerability Discovery,2026,,0
+An LLM-Driven Fuzzing Framework for Detecting Logic Instruction Bugs in PLCs,2026,Proceedings 2026 Network and Distributed System Security Symposium,2
+An LLM-Guided Fuzzing of Proprietary Industrial Communication Protocols with Context Knowledge,2026,IEEE INFOCOM 2026 - IEEE Conference on Computer Communications,1
+An MLLM-Assisted Web Crawler Approach for Web Application Fuzzing,2025,Applied Sciences,15
+An Uncovered Neurons Information-Based Fuzzing Method for DNN,2024,2024 27th International Conference on Computer Supported Cooperative Work in Design (CSCWD),0
+AOFuzz: Sanitizer-Guided Fuzzing via Adaptive Option Reconfiguration,2026,SSRN Electronic Journal,0
+APIRL: Deep Reinforcement Learning for REST API Fuzzing,2025,Proceedings of the AAAI Conference on Artificial Intelligence,26
+Arash : Token-Efficient LLM-Assisted Crash Root Cause Analysis in Fuzz Driver Generation,2026,ACM Transactions on Software Engineering and Methodology,3
+AS-Fuzzer: An Optimized ADS Fuzzing Method via Scenario Segmentation and Parallel Evolution,2024,2024 31st Asia-Pacific Software Engineering Conference (APSEC),2
+ASDF A Differential Testing Framework for Automatic Speech Recognition Systems,2023,ICST,12
+Aster: Encoding Data Augmentation Relations into Seed Test Suites for Robustness Assessment and Fuzzing of Data-Augmented Deep Learning Models,2023,"2023 IEEE 23rd International Conference on Software Quality, Reliability, and Security (QRS)",0
+Attention Distance: A Novel Metric for Directed Fuzzing with Large Language Models,2026,Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering,2
+Audee automated testing for deep learning frameworks,2020,ASE,184
+Augmenting Greybox Fuzzing with Generative AI,2023,arXiv,76
+AutoBoo: Automating Fuzzing with LLM-Generated Templates,2025,2025 5th International Conference on Electronic Information Engineering and Computer Science (EIECS),0
+Automated conformance testing for JavaScript engines via deep compiler fuzzing,2021,Proceedings of the 42nd ACM SIGPLAN International Conference on Programming Language Design and Implementation,105
+Automated Generation and Compilation of Fuzz Driver Based on Large Language Models,2024,Proceedings of the 2024 9th International Conference on Cyber Security and Information Engineering,5
+Automated Model-Based Fuzzing for 5G O-RAN,2025,Proceedings of the 31st Annual International Conference on Mobile Computing and Networking,9
+"Automatic, Expressive, and Scalable Fuzzing with Stitching",2026,Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security,2
+Automating fuzz driver generation for deep learning libraries with large language models,2026,Cybersecurity,2
+Autonomous Driving System Configuration Defect Detection Method Based on Fuzzing,2025,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",1
+AutoSafeCoder: A Multi-Agent Framework for Securing LLM Code Generation through Static Analysis and Fuzz Testing,2024,arXiv,110
+AV-FUZZER: Finding Safety Violations in Autonomous Driving Systems,2020,2020 IEEE 31st International Symposium on Software Reliability Engineering (ISSRE),293
+Backdoor Suppression in Neural Networks using Input Fuzzing and Majority Voting,2020,IEEE Design &amp; Test,43
+Balancing Validity and Vulnerability: Knowledge-Driven Seed Generation via LLMs for Deep Learning Library Fuzzing,2025,Applied Sciences,2
+BASFuzz: Toward Robustness Evaluation of LLM-based NLP Software via Automated Fuzz Testing,2026,ACM Transactions on Software Engineering and Methodology,2
+BCI-Fuzz: Bug-triggering code innovated to fuzz deep learning libraries,2026,Journal of Systems and Software,0
+Behavioral fingerprinting of neural networks via topology-guided fuzzing,2026,Assurance and Security for AI-enabled Systems 2026,0
+Benchmarking Deep Learning Fuzzers,2023,arXiv,2
+BET black-box efficient testing for convolutional neural networks,2022,ISSTA,43
+Better Pay Attention Whilst Fuzzing,2023,IEEE Transactions on Software Engineering,8
+Beyond Random Inputs: A Novel ML-Based Hardware Fuzzing,2024,"2024 Design, Automation &amp;amp; Test in Europe Conference &amp;amp; Exhibition (DATE)",44
+Beyond Reproduction: Uncovering Latent Performance Regressions with LLM-Guided Fuzzing (Work In Progress Paper),2026,Companion of the 17th ACM/SPEC International Conference on Performance Engineering,0
+Bias Testing and Mitigation in LLM-based Code Generation,2025,ACM Transactions on Software Engineering and Methodology,214
+BlindSpotFuzz: testing autonomous driving systems through blind-spot-guided fuzzing,2026,Automated Software Engineering,2
+Boosting operational DNN testing efficiency through conditioning,2019,ESEC/FSE,145
+Bootstrapping Fuzzers for Compilers of Low-Resource Language Dialects Using Language Models,2025,arXiv,1
+Breaking the Illusion of Review Reliability under Static Evaluation: SCOPE Fuzzing for LLM-based Scientific Reviewers,2026,arXiv,0
+Bud hunting with directed fuzz testing and source code vulnerability detection with advanced graph neural networks,2024,"Software Testing, Verification and Reliability",2
+CAGFuzz: Coverage-Guided Adversarial Generative Fuzzing Testing for Image-Based Deep Learning Systems,2021,IEEE Transactions on Software Engineering,56
+Can Differential Testing Improve Automatic Speech Recognition Systems,2021,ICSME,20
+CapCo: Automating Carla-Apollo Co-Simulation and Scenario Fuzzing,2026,Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering,0
+CatchBackdoor: Backdoor Detection via Critical Trojan Neural Path Fuzzing,2024,Lecture notes in computer science,5
+Cats are not fish deep learning testing calls for out-of-distribution awareness,2020,ASE,118
+Causal Graph Fuzzing for Fair ML Sofware Development,2024,Proceedings of the 2024 IEEE/ACM 46th International Conference on Software Engineering: Companion Proceedings,11
+CCTEST Testing and Repairing Code Completion Systems,2023,ICSE,117
+Certifying Language Model Robustness with Fuzzed Randomized Smoothing: An Efficient Defense Against Backdoor Attacks,2025,International Conference on Learning Representations 2025,8
+ChainDelta: Automatic Patch-Based Exploit Generation for Ethereum with Fuzzing Agents,2026,Proceedings of the ACM on Software Engineering,3
+ChainFuzzer: Greybox Fuzzing for Workflow-Level Multi-Tool Vulnerabilities in LLM Agents,2026,arXiv,13
+Chat4seed: Semantic-Awareness Highly Structured Seed Generation for Fuzzing,2025,"2025 25th International Conference on Software Quality, Reliability and Security (QRS)",1
+ChatHTTPFuzz: large language model-assisted IoT HTTP fuzzing,2025,International Journal of Machine Learning and Cybernetics,30
+CHEMFUZZ: Large Language Models-Assisted Fuzzing for Quantum Chemistry Software Bug Detection,2023,"2023 IEEE 23rd International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",11
+CKGFuzzer: LLM-Based Fuzz Driver Generation Enhanced By Code Knowledge Graph,2025,2025 IEEE/ACM 47th International Conference on Software Engineering: Companion Proceedings (ICSE-Companion),69
+Closing the Loop: Program-Interoperable Large Language Models Fuzzing for JavaScript Engines,2026,Computer,0
+Clozemaster: Fuzzing Rust Compiler by Harnessing Llms for Infilling Masked Real Programs,2025,2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE),26
+Clutch Control: An Attention-based Combinatorial Bandit for Efficient Mutation in JavaScript Engine Fuzzing,2025,arXiv,0
+CoCoFuzzing: Testing Neural Code Models With Coverage-Guided Fuzzing,2022,IEEE Transactions on Reliability,28
+Comparing Open-Source UDS Implementations Through Fuzz Testing,2024,SAE Technical Paper Series,5
+Compiler fuzzing through deep learning,2018,Proceedings of the 27th ACM SIGSOFT International Symposium on Software Testing and Analysis,184
+Comprehensive Web Fuzzer with AI Mitigation and Custom Payload,2025,2025 7th International Conference on Inventive Material Science and Applications (ICIMA),1
+Content Fuzzing for Escaping Information Cocoons on Digital Social Media,2026,Findings of the Association for Computational Linguistics: ACL 2026,1
+Context-Aware Fuzzing for Robustness Enhancement of Deep Learning Models,2024,ACM Transactions on Software Engineering and Methodology,4
+Continuous Discovery of Vulnerabilities in LLM Serving Systems with Fuzzing,2026,arXiv,5
+Correction: Deep-Fuzz: A synergistic integration of deep learning and fuzzy water flows for fine-grained nuclei segmentation in digital pathology,2023,PLOS ONE,0
+COSTELLO Contrastive Testing for Embedding-Based Large Language Model as a Service Embeddings,2024,Proceedings of the ACM on Software Engineering,5
+Coverage-based Scene Fuzzing for Virtual Autonomous Driving Testing,2021,arXiv,44
+Coverage-Guided Fuzzing for Feedforward Neural Networks,2019,2019 34th IEEE/ACM International Conference on Automated Software Engineering (ASE),21
+Coverage-Guided Learning-Assisted Grammar-Based Fuzzing,2019,"2019 IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)",10
+Coverage-Guided Multi-Agent Harness Generation for Java Library Fuzzing,2026,Proceedings of the 19th ACM/IEEE International Workshop on Search-Based and Fuzz Testing,0
+Coverage-guided tensor compiler fuzzing with joint IR-pass mutation,2022,Proceedings of the ACM on Programming Languages,80
+Coverage-Guided Testing for Recurrent Neural Networks,2021,IEEE Trans. Reliab.,75
+Crafting unusual programs for fuzzing deep learning libraries,2023,Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign),1
+CriticalFuzz: A critical neuron coverage-guided fuzz testing framework for deep neural networks,2024,Information and Software Technology,15
+CrossASR Efficient Differential Testing of Automatic Speech Recognition via Text-To-Speech,2020,ICSME,36
+CrossASR++ a modular differential testing framework for automatic speech recognition,2021,ESEC/FSE,30
+CrossGuard : Runtime‐Adaptive LLM Fuzzing for Cross‐Contract Vulnerabilities Detection,2025,Concurrency and Computation: Practice and Experience,11
+CtrlFuzz: A controllable diffusion-based fuzz testing for deep neural networks via coverage-aware manifold guidance,2025,Information and Software Technology,1
+CtxFuzz: Context-Aware Directed Fuzzing via Runtime Fuzzer-Agent Cooperation,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+Cuda-Gen： An API-knowledge-graph coverage-driven fuzzing framework for CUDA libraries,2026,DOAJ (DOAJ: Directory of Open Access Journals),0
+CuFuzz: An API-Knowledge-Graph Coverage-Driven Fuzzing Framework for CUDA Libraries,2026,Proceedings of the ACM on Software Engineering,0
+Curiosity-Driven Testing for Sequential Decision-Making Process,2024,ICSE,29
+CV2XFuzzer: C-V2X Parsing Vulnerability Discovery System Based on Fuzzing,2024,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",1
+"D3Fuzz: Dynamic, directed and decaying LLM-driven fuzzing for deep learning libraries",2026,Information and Software Technology,0
+Dance of the ADS: Orchestrating Failures through Historically-Informed Scenario Fuzzing,2024,Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis,25
+DANCe: Dynamic Adaptive Neuron Coverage for Fuzzing Deep Neural Networks,2022,2022 International Joint Conference on Neural Networks (IJCNN),4
+Deep Learning for Coverage-Guided Fuzzing: How Far are We?,2022,IEEE Transactions on Dependable and Secure Computing,11
+Deep Learning Framework Fuzzing Based on Model Mutation,2021,2021 IEEE Sixth International Conference on Data Science in Cyberspace (DSC),8
+Deep Learning Fuzz Testing Methods for Unstructured Case,2022,"2022 IEEE 22nd International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",1
+Deep Learning-Based Hybrid Fuzz Testing,2021,International Journal of Software and Informatics,7
+Deep-Fuzz: A synergistic integration of deep learning and fuzzy water flows for fine-grained nuclei segmentation in digital pathology,2023,PLOS ONE,14
+Deep2Fuzz: Coverage-Guided Reinforcement Fuzzing towards Deep Neural Networks,2025,2025 International Conference on Networking and Network Applications (NaNA),1
+DeepChatAFL: Research on Protocol Fuzz Testing Method Assisted by Large Models,2026,"2026 2nd International Conference on Communication, Remote Sensing and Information Technology (CRSIT)",0
+DeepController: Feedback-Directed Fuzzing for Deep Learning Systems,2022,International Conferences on Software Engineering and Knowledge Engineering,4
+DeepCov: Coverage Guided Deep Learning Framework Fuzzing,2022,2022 7th IEEE International Conference on Data Science in Cyberspace (DSC),7
+DeepCruiser Automated Guided Testing for Stateful Deep Learning Systems,2018,arXiv,55
+DeepDiffer: Find Deep Learning Compiler Bugs via Priority-guided Differential Fuzzing,2023,"2023 IEEE 23rd International Conference on Software Quality, Reliability, and Security (QRS)",12
+DeepEvolution A Search-Based Testing Approach for Deep Neural Networks,2019,ICSME,65
+DeepGauge multi-granularity testing criteria for deep learning systems,2018,ASE,1011
+DeepGo: Predictive Directed Greybox Fuzzing,2024,Proceedings 2024 Network and Distributed System Security Symposium,22
+DeepHunter: a coverage-guided fuzz testing framework for deep neural networks,2019,Proceedings of the 28th ACM SIGSOFT International Symposium on Software Testing and Analysis,626
+DeepMutation++ A Mutation Testing Framework for Deep Learning Systems,2019,ASE,197
+DeepSearch: Simple and Effective Blackbox Fuzzing of Deep Neural Networks,2019,,4
+DeepSensitive: A Fuzzing Test for Deep Neural Networks with Sensitive Neurons,2024,ICAI,0
+DeepSmith: Compiler Fuzzing through Deep Learning,2018,,3
+deepSURF: Detecting Memory Safety Vulnerabilities in Rust Through Fuzzing LLM-Augmented Harnesses,2026,2026 IEEE Symposium on Security and Privacy (SP),11
+DeepTest automated testing of deep-neural-network-driven autonomous cars,2018,ICSE,2075
+DeepXplore Automated Whitebox Testing of Deep Learning Systems,2017,SOSP,2136
+DEFT: A Novel Deep Framework for Fuzz Testing Performance Evaluation in NextG Vulnerability Detection,2023,IEEE Access,16
+DeFuzz: Deep Learning Guided Directed Fuzzing,2020,arXiv,23
+Demo: Dynamic Defense Deployment with LLM-assissted Client-side Fuzzing in Web Applications,2025,2025 Silicon Valley Cybersecurity Conference (SVCC),1
+DerandomPre: An LLM-based Stability Enhancement Method for Network Protocol Fuzzing,2025,"2025 IEEE 24th International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",0
+DFuzz: Differential Fuzzing for Silent Errors in LLM Operator Optimizations,2026,Proceedings of the 17th International Conference on Internetware,0
+DFuzzer: Diversity-Driven Seed Queue Construction of Fuzzing for Deep Learning Models,2023,IEEE Transactions on Reliability,6
+DGFuzz: Region-Level Defect Feedback for Directed Fuzz Testing of Deep Neural Networks,2026,IEEE Access,0
+DialTest‐EA: An Enhanced Fuzzing Approach With Energy Adjustment for Dialogue Systems via Metamorphic Testing,2024,"Software Testing, Verification and Reliability",2
+Differential Fuzzing Go Compilers using LLMs: A Methodological Proposal,2025,Anais da IX Escola Regional de Engenharia de Software (ERES 2025),0
+DIFUZZI: A Differential Fuzzing Tool for Code Functional Similarity Assessment,2026,arXiv,0
+Discovering PLC Web Application Vulnerabilities Impacting Physical Control Using LLM-Based Fuzzing,2025,Lecture notes in computer science,3
+Distribution-Aware Testing of Neural Networks Using Generative Models,2021,ICSE,88
+DistXplore Distribution-Guided Testing for Evaluating and Enhancing Deep Learning Systems,2023,ESEC/FSE,28
+DLFuzz: differential fuzzing testing of deep learning systems,2018,Proceedings of the 2018 26th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering,437
+DLRegion: Coverage-guided fuzz testing of deep neural networks with region-based neuron selection strategies,2023,Information and Software Technology,24
+DocTer: documentation-guided fuzzing for testing deep learning API functions,2022,Proceedings of the 31st ACM SIGSOFT International Symposium on Software Testing and Analysis,140
+Does the Verdict Function Matter? How Evaluation Rewards Causally Steer Automated LLM Fuzzing and Distort Discovered Vulnerabilities,2026,SSRN Electronic Journal,0
+DriveFuzz: Discovering Autonomous Driving Bugs through Driving Quality-Guided Fuzzing,2022,Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security,139
+DSmith: Compiler Fuzzing through Generative Deep Learning Model with Attention,2020,2020 International Joint Conference on Neural Networks (IJCNN),24
+Duo: Differential Fuzzing for Deep Learning Operators,2021,IEEE Transactions on Reliability,47
+Dynamic fuzz testing of UAV configuration parameters based on dual guidance of fitness and coverage,2024,Connection Science,2
+ECG: Augmenting Embedded Operating System Fuzzing via LLM-Based Corpus Generation,2024,IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems,20
+EchoFuzz: Empowering Smart Contract Fuzzing with Large Language Models,2026,Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering,2
+Effective Python-frontend fuzzing for deep learning libraries with runtime coverage feedback,2026,Information and Software Technology,0
+Effective Voice Fuzzing Method for Finding Vulnerabilities in AI Speech Recognition Devices,2020,2020 IEEE International Conference on Intelligence and Security Informatics (ISI),6
+Effective white-box testing of deep neural networks with adaptive neuron-selection strategy,2020,ISSTA,100
+ELFuzz: Efficient Input Generation via LLM-driven Synthesis Over Fuzzer Space,2025,arXiv,18
+EMBERS: Empirically Motivated Robustness Testing of Deep Research Systems via Defect-Guided Fuzzing,2026,arXiv,0
+Empirical evaluation of simulation-based fuzz testing for autonomous driving systems,2025,Empirical Software Engineering,1
+Enhancing Black-box Compiler Option Fuzzing with LLM through Command Feedback,2024,2024 IEEE 35th International Symposium on Software Reliability Engineering (ISSRE),9
+Enhancing Configuration Security in Unmanned Systems via Static Analysis and Fuzz Testing,2026,Lecture notes in computer science,0
+Enhancing Test Case Generation for Fuzzing Deep Learning Libraries Using Few-Shot Learning,2025,2025 IEEE 10th International Conference on Data Science in Cyberspace (DSC),0
+Enhancing virtual device fuzzing: integrating large language models into the Truman framework for dynamic dependency extraction,2026,DR-NTU (Nanyang Technological University),0
+ER-Fuzz：Conditional Code Removed Fuzzing,2019,KSII Transactions on Internet and Information Systems,2
+Ethical Fuzzing for Large Language Models: A Reproducible Framework for FAT Property Testing,2026,10.5753/sbes.2026,0
+Evaluating and improving neural program-smoothing-based fuzzing,2022,Proceedings of the 44th International Conference on Software Engineering,39
+Evaluating API-Level Deep Learning Fuzzers: A Comprehensive Benchmarking Study,2026,ACM Transactions on Software Engineering and Methodology,6
+Evaluating Fuzz Testing for Reinforcement Learning Agents,2026,arXiv,1
+Evaluating Large Language Models for Enhanced Fuzzing: An Analysis Framework for LLM-Driven Seed Generation,2024,IEEE Access,23
+Evaluating the Effectiveness of Coverage-Guided Fuzzing for Testing Deep Learning Library APIs,2025,arXiv,2
+EvoLFuzzer: LLM-guided white-box fuzzing optimized by evolutionary algorithm,2026,Applied Soft Computing,0
+Ex 2 : Monte Carlo Tree Search‐based test inputs prioritization for fuzzing deep neural networks,2022,International Journal of Intelligent Systems,6
+ExcavatorFuzz: LLM-Guided Path-Difficulty-Driven Directed Greybox Fuzzing,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+Explorando o Uso de LLMs para Fuzzing de Código Lua: Metodologia e Primeiras Etapas,2025,Anais da IX Escola Regional de Engenharia de Software (ERES 2025),0
+ExplorIt : Simulation-based Fuzzing for Autonomous Driving Systems via Multi-Agent Interaction Modeling,2026,ACM Transactions on Software Engineering and Methodology,1
+Facilitating Fuzzing-Based Simulation Testing of Autonomous Driving System Through Inter-Vehicle Interaction Modeling,2026,IEEE Transactions on Computers,0
+FalseCrashReducer: Mitigating False Positive Crashes in OSS-Fuzz-Gen Using Agentic AI,2025,arXiv,5
+FDFuzz: Applying Feature Detection to Fuzz Deep Learning Systems,2019,International Journal of Performability Engineering,1
+FirmAgent: Leveraging Fuzzing to Assist LLM Agents with IoT Firmware Vulnerability Discovery,2026,Proceedings 2026 Network and Distributed System Security Symposium,16
+Fixing Security Vulnerabilities with Agentic AI in OSS-Fuzz,2026,Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice,11
+Fixing Security Vulnerabilities with AI in OSS-Fuzz,2024,arXiv,23
+FLARE: Agentic Coverage-Guided Fuzzing for LLM-Based Multi-Agent Systems,2026,arXiv,1
+FLAREFUZZ: Fuzzing Javascript Engines via Deep Learning,2023,2023 20th International Computer Conference on Wavelet Active Media Technology and Information Processing (ICCWAMTIP),0
+Following Dragons: Code Review-Guided Fuzzing,2026,arXiv,0
+Format-aware learn&fuzz: deep test data generation for efficient fuzzing,2020,Neural Computing and Applications,30
+Free lunch for testing: fuzzing deep-learning libraries from open source,2022,Proceedings of the 44th International Conference on Software Engineering,181
+From Documentation to Zero-day Vulnerabilities: LLM-Driven Fuzzing of JavaScript Engines in PDF Readers,2026,Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security,0
+From history to FUTURE and back again: bidirectional fuzzing for deep learning libraries,2026,Empirical Software Engineering,0
+From Ideal to Real: Integrating Language Models into Smart Home for Human-Centric IoT Safety and Security Fuzzing,2026,arXiv,0
+FTDG: Fuzzing-Based Test Data Generation for Deep Neural Networks,2026,Lecture notes in computer science,0
+FuMi: A Runtime Fuzz-based Machine Learning Precision Measurement and Testing Framework,2026,ACM Transactions on Software Engineering and Methodology,0
+Function Clustering-Based Fuzzing Termination: Toward Smarter Early Stopping,2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),0
+FunFuzz: An LLM-Powered Evolutionary Fuzzing Framework,2026,arXiv,1
+FusionSeed: Seed Generation for Protocol Fuzzing via Knowledge Fusion and PCSG-Guided LLM,2026,2026 29th International Conference on Computer Supported Cooperative Work in Design (CSCWD),0
+Fuzz testing based data augmentation to improve robustness of deep neural networks,2020,Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering,206
+Fuzz Testing for Polymorphic Network Firmware: A Collaborative Optimization Framework of LLMs and Neural Networks,2025,,1
+Fuzz Testing Method Based on Deep Learning,2024,"2024 6th International Conference on Internet of Things, Automation and Artificial Intelligence (IoTAAI)",1
+Fuzz testing method for JavaScript engines based on large language model,2026,DOAJ (DOAJ: Directory of Open Access Journals),0
+Fuzz Testing Molecular Representation Using Deep Variational Anomaly Generation,2025,Journal of Chemical Information and Modeling,1
+Fuzz Testing of Closed-Source Software Using Large Language Models,2025,Automatic Control and Computer Sciences,0
+Fuzz Testing of UAV Configurations Based on Evolutionary Algorithm,2024,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",2
+Fuzz-ClustNet: Coupled fuzzy clustering and deep neural networks for Arrhythmia detection from ECG signals,2023,Computers in Biology and Medicine,143
+Fuzz-Testing Meets LLM-Based Agents: An Automated and Efficient Framework for Jailbreaking Text-to-Image Generation Models,2025,2025 IEEE Symposium on Security and Privacy (SP),38
+Fuzz4All: Universal Fuzzing with Large Language Models,2024,Proceedings of the IEEE/ACM 46th International Conference on Software Engineering,548
+Fuzz4DB: A Practice of LLM-Agent-Guided Fuzzing for Database Feature-Level Delta Testing,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+FuzzAgent: Multi-Agent System for End-to-End Evolutionary Library Fuzzing,2026,arXiv,3
+FuzzAug: Data Augmentation by Coverage-guided Fuzzing for Neural Test Generation,2025,Findings of the Association for Computational Linguistics: EMNLP 2025,12
+FuzzCoder: Byte-level Fuzzing Test via Large Language Model,2024,arXiv,14
+FuzzCoder: Code Large Language Model-Based Fuzz Testing for Industrial IoT Programs,2025,IEEE Internet of Things Journal,26
+Fuzzer Test Log Analysis Using Machine Learning : Framework to analyze logs and provide feedback to guide the fuzzer,2018,KTH Publication Database DiVA (KTH Royal Institute of Technology),1
+FuzzGAN: A Generation-Based Fuzzing Framework for Testing Deep Neural Networks,2022,"2022 IEEE 24th Int Conf on High Performance Computing &amp; Communications; 8th Int Conf on Data Science &amp; Systems; 20th Int Conf on Smart City; 8th Int Conf on Dependability in Sensor, Cloud &amp; Big Data Systems &amp; Application (HPCC/DSS/SmartCity/DependSys)",12
+FuzzGuard: Filtering out Unreachable Inputs in Directed Grey-box Fuzzing through Deep Learning.,2020,USENIX Security Symposium,182
+Fuzzing Automatic Differentiation in Deep-Learning Libraries,2023,2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE),77
+Fuzzing BusyBox: Leveraging LLM and Crash Reuse for Embedded Bug Unearthing,2024,arXiv,52
+Fuzzing DBMS via NNLM,2022,2022 7th IEEE International Conference on Data Science in Cyberspace (DSC),2
+Fuzzing Deep Learning Compilers with HirGen,2023,Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis,59
+Fuzzing Deep Learning Models against Natural Robustness with Filter Coverage,2021,"2021 IEEE 21st International Conference on Software Quality, Reliability and Security (QRS)",6
+Fuzzing deep-learning libraries via automated relational API inference,2022,Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering,132
+Fuzzing for Deep Learning Models,2023,Proceedings of the 2023 6th International Conference on Robot Systems and Applications,0
+Fuzzing FPGA Synthesis and Simulation Tools via LLM-Generated Syntax-Valid HDL Codes,2026,Proceedings of the ACM on Software Engineering,0
+Fuzzing Inference-Time Privacy Risks in Deployed Large Language Models,2025,Zenodo (CERN European Organization for Nuclear Research),0
+Fuzzing IoT Devices via Android App Interfaces with Large Language Model,2024,Lecture notes on data engineering and communications technologies,6
+Fuzzing JavaScript engines with a syntax-aware neural program model,2024,Computers &amp; Security,13
+Fuzzing JavaScript Interpreters with Coverage-Guided Reinforcement Learning for LLM-Based Mutation,2024,Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis,91
+"Fuzzing Large Language Model Agents: A Taxonomy, Engineering Framework, and Evaluation Protocol",2026,Artificial Intelligence Science and Engineering,0
+Fuzzing Large Language Models to Elicit Hidden Behaviours,2026,Lecture notes in computer science,0
+Fuzzing Microservice Resilience under Uncertainty with LLM-Guided Scenario Generation,2026,2026 8th International Conference on Electronic Engineering and Informatics (EEI),8
+Fuzzing MLIR Compilers with Custom Mutation Synthesis,2025,2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE),18
+"Fuzzing OPC UA with AFLNet, ChatAFL and LibAFLstar: A Research Experience Paper",2025,2025 IEEE Conference on Pervasive and Intelligent Computing (PICom),0
+Fuzzing Protocols Applied in Vehicle-to-Everything Communication Based on LLMs,2026,,0
+Fuzzing Robotic Software Using HPC and LLM,2024,Lecture notes in networks and systems,1
+Fuzzing RTOS Firmware with Large Language Model Guidance,2026,"Proceedings of the 2026 5th International Conference on Cyber Security, Artificial Intelligence and Digital Economy",0
+Fuzzing the Boundary between Models and Code in Hybrid AI-Enabled Systems,2026,Proceedings of the ACM on Software Engineering,0
+Fuzzing with Agents? Generators Are All You Need,2026,arXiv,5
+Fuzzing with Sequence Diversity Inference for Sequential Decision-making Model Testing,2023,2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE),17
+FuzzingRL: Reinforcement Fuzz-Testing for Revealing VLM Failures,2026,arXiv,1
+FuzzInsight: Navigating the Efficiency-Effectiveness Trade-off in Coverage-Guided DNN Fuzzing,2026,arXiv,0
+FuzzLLM: A Novel and Universal Fuzzing Framework for Proactively Discovering Jailbreak Vulnerabilities in Large Language Models,2024,"ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",179
+FuzzPilot: Plateau-Triggered Recipe Validation for Structured Text Fuzzing,2026,arXiv,0
+FuzzSense: Towards A Modular Fuzzing Framework for Autonomous Driving Software,2025,arXiv,1
+Fuzzwise: Intelligent Initial Corpus Generation for Fuzzing,2025,arXiv,0
+FuzzySQL: Uncovering Hidden Vulnerabilities in DBMS Special Features with LLM-Driven Fuzzing,2026,arXiv,2
+GAN-based Seed Generation for Efficient Fuzzing,2024,Proceedings of the 21st International Conference on Security and Cryptography,0
+GANFuzz: a GAN-based industrial network protocol fuzzing framework,2018,Proceedings of the 15th ACM International Conference on Computing Frontiers,124
+GeMuFuzz: Integrating Generative and Mutational Fuzzing with Deep Learning,2024,"2024 IEEE 23rd International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",0
+Generating Comprehensive Data with Protocol Fuzzing for Applying Deep Learning to Detect Network Attacks,2020,arXiv,3
+Generating Test Inputs and Interactions with the Fandango Fuzzer: How to Test Complex Systems Automatically and Exhaustively,2026,Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering,0
+Generation-based Differential Fuzzing for Deep Learning Libraries,2023,ACM Transactions on Software Engineering and Methodology,40
+Generative fuzzer-driven vulnerability detection in the Internet of Things networks,2025,Applied Soft Computing,14
+GeniFuzz: Optimisation of Generative Protocol Fuzzing Based on Large Language Models,2026,IET Networks,0
+GI-RTL-Fuzz: Grammar-Informed RTL Generation with LLMs for End-to-End Differential Simulator Fuzzing,2026,arXiv,0
+GIFTbench: Generative image fuzz testing benchmark,2026,Science of Computer Programming,3
+gptPromptFuzz: LLM Prompt Engineering Based Seed Generation for Effective Fuzzing,2025,TENCON 2025 - 2025 IEEE Region 10 Conference (TENCON),2
+GPU-Fuzz: Finding Memory Errors in Deep Learning Frameworks,2026,Proceedings of the 63rd ACM/IEEE Design Automation Conference,2
+GradFuzz: Fuzzing deep neural networks with gradient vector coverage for adversarial examples,2022,Neurocomputing,17
+Graph-Based Fuzz Testing for Deep Learning Inference Engines,2021,2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE),56
+Graph-Driven LLM-Augmented Stateful API Fuzzing for OWASP API Top 10,2026,2026 International Conference on Multimedia Analysis and Pattern Recognition (MAPR),0
+Graphuzz: Data-driven Seed Scheduling for Coverage-guided Greybox Fuzzing,2024,ACM Transactions on Software Engineering and Methodology,10
+GRLfuzz: Gan-Powered Fuzzing Based on Deep Reinforcement Learning,2025,Lecture notes on data engineering and communications technologies,0
+Guiding Deep Learning System Testing Using Surprise Adequacy,2019,ICSE,649
+HANAMI: Hardware-Assisted Fuzzing for Microcontroller Firmware With Neural Network Assistance,2025,IEEE Internet of Things Journal,0
+Harnessing Large Language Models for Seed Generation in Greybox Fuzzing,2026,2026 56th Annual IEEE International Conference on Dependable Systems and Networks - Supplemental Volume (DSN-S),22
+Harnessing LLMs for Document-Guided Fuzzing of OpenCV Library,2025,2025 IEEE International Conference on Software Maintenance and Evolution (ICSME),4
+Harnessing LLMs for Document-Guided Fuzzing of Python Libraries,2026,arXiv,0
+HDTest: Differential Fuzz Testing of Brain-Inspired Hyperdimensional Computing,2021,2021 58th ACM/IEEE Design Automation Conference (DAC),48
+HFuzzer: Testing Large Language Models for Package Hallucinations via Phrase-based Fuzzing,2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),11
+HGFuzzer: Directed Greybox Fuzzing via Large Language Model,2026,ACM Transactions on Software Engineering and Methodology,18
+HieFuzz: A Hierarchical LLM-Assisted Framework for Stateful Protocol Fuzzing,2026,IEEE Internet of Things Journal,0
+History-Driven Fuzzing for Deep Learning Libraries,2024,ACM Transactions on Software Engineering and Methodology,20
+How Effective Are They? Exploring Large Language Model Based Fuzz Driver Generation,2024,Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis,116
+How Effective Is Coverage-Guided Fuzzing to Test Deep Learning Library APIs?,2026,"2026 IEEE International Conference on Software Testing, Verification and Validation (ICST)",1
+How to Train Your Llama – Efficient Grammar-Based Application Fuzzing Using Large Language Models,2025,Lecture notes in computer science,1
+Hybrid Fuzzing in Input Generation Logic,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,1
+Hybrid Fuzzing with LLM-Guided Input Mutation and Semantic Feedback,2025,2025 Cyber Awareness and Research Symposium (CARS),12
+Hybrid Vulnerability Detection: Combining Latent Semantic Analysis with LLM-Assisted Fuzzing via Context Distillation,2026,Proceedings of the 23rd International Conference on Security and Cryptography,0
+HyTFuzz: A Large-Scale Effective Test Cases Generation Method for LLM-Based DBMS Fuzzing,2026,"2026 International Conference on Complex Systems, Intelligent Science and Computing Technology (CSITec)",0
+IcFuzz: Fuzzing Isaac Sim with Semantic Stage Guidance and Multi-level Mutation,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+Importance-driven deep learning system testing,2020,ICSE,159
+Improving Network Security through Fuzzing Attack Detection: Machine Learning on the Kitsune Dataset,2025,Computer Science and Information Technology,3
+In-Browser LLM-Guided Fuzzing for Real-Time Prompt Injection Testing in Agentic AI Browsers,2025,arXiv,7
+IncrFuzz: LLM-Driven Incremental Fuzz Driver Generation for Library APIs,2025,2025 IEEE 10th International Conference on Data Science in Cyberspace (DSC),0
+Industrial Control Protocol Fuzzing using Deep Adversarial Networks,2021,"2021 International Conference on Advances in Computing, Communication, and Control (ICAC3)",4
+Industry Practice of LLM-Assisted Protocol Fuzzing for Commercial Communication Modules,2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),1
+Initial Seeds Generation Based on Communication Logs Using LLM for IoT Device Fuzzing,2025,IEICE Transactions on Information and Systems,2
+Initial Seeds Generation Using LLM for IoT Device Fuzzing,2024,"2024 11th International Conference on Internet of Things: Systems, Management and Security (IOTSMS)",10
+Input Distribution Coverage Measuring Feature Interaction Adequacy in Neural Network Testing,2023,ACM Transactions on Software Engineering and Methodology,35
+Input Prioritization for Testing Neural Networks,2019,IEEE International Conference on Artificial Intelligence Testing (AITest),111
+Intelligent Fuzzing Methods for Vulnerability Assessment in Industrial Internet of Things,2026,"UNSWorks (University of New South Wales, Sydney, Australia)",0
+Intelligent test case generation method for fuzzing IoT protocols based on LLM,2025,Automated Software Engineering,8
+Interleaved Learning and Exploration: A Self-Adaptive Fuzz Testing Framework for MLIR,2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),1
+International Joint Conference on Neural Networks 2004(IJCNN 2004)およびIEEE International Conference on Fuzzy Systems 2004(FUZZ-IEEE 2004)に参加して,2005,システム/制御/情報 : システム制御情報学会誌,0
+Investigating Metamorphic Fuzz Oracle Enhancement via Large Language Models,2026,arXiv,0
+IRPFuzz: Fuzzing Industrial Robot Protocol via LLM-driven Traffic Semantic Analysis,2026,2026 IEEE International Conference on Robotics and Automation (ICRA),0
+ISC4DGF: Enhancing Directed Grey-Box Fuzzing with Initial Seed Corpus Generation Driven by Large Language Models,2025,Journal of Computer Science and Technology,9
+JAILFUZZ: A Zero-Knowledge and State Feedback Based Gray-Box Fuzzing Framework for Large Language Models,2026,"ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",0
+JBFuzz Jailbreaking LLMs Efficiently and Effectively Using Fuzzing,2025,arXiv,9
+Kaizen: Metamorphic Fuzzing and Differential Testing for LLM-Translated HPC Applications,2026,arXiv,0
+KernelGPT: Enhanced Kernel Fuzzing via Large Language Models,2025,"Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",132
+KnitFuzz: LLM-guided Kernel Fuzzing via Context-Sensitive Socket System Calls,2026,Proceedings of the Sixteenth ACM Conference on Data and Application Security and Privacy,1
+KQFuzz: Knowledge-Guided Fuzzing for Quantum Libraries via Large Language Models,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,3
+LAFuzz: Neural Network for Efficient Fuzzing,2020,2020 IEEE 32nd International Conference on Tools with Artificial Intelligence (ICTAI),11
+Large Language Model Assisted Hybrid Fuzzing,2026,IEEE Transactions on Software Engineering,11
+Large Language Model guided Protocol Fuzzing,2024,Proceedings 2024 Network and Distributed System Security Symposium,432
+Large Language Model guided State Selection Approach for Fuzzing Network Protocol,2024,"2024 IEEE International Performance, Computing, and Communications Conference (IPCCC)",6
+Large Language Models are Edge-Case Fuzzers: Testing Deep Learning Libraries via FuzzGPT,2023,arXiv,132
+Large Language Models are Edge-Case Generators: Crafting Unusual Programs for Fuzzing Deep Learning Libraries,2024,Proceedings of the IEEE/ACM 46th International Conference on Software Engineering,203
+Large Language Models Are Zero-Shot Fuzzers: Fuzzing Deep-Learning Libraries via Large Language Models,2023,Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis,600
+Large Language Models for Fuzzing Parsers (Registered Report),2023,Proceedings of the 2nd International Fuzzing Workshop,37
+LawBreaker: An Approach for Specifying Traffic Laws and Fuzzing Autonomous Vehicles,2022,Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering,110
+LCFuzzer： Large language model assisted fuzzing approach forsmart contract vulnerability detection,2025,DOAJ (DOAJ: Directory of Open Access Journals),1
+Learn by Analogy: Distribution-Aware Fuzz Testing for DNNs via Cross-Modal Generation,2026,Lecture notes in computer science,0
+Learn to Accelerate Identifying New Test Cases in Fuzzing,2017,Lecture notes in computer science,7
+Learn&Fuzz: Machine learning for input fuzzing,2017,2017 32nd IEEE/ACM International Conference on Automated Software Engineering (ASE),476
+Learning to Fuzz from Symbolic Execution with Application to Smart Contracts,2019,Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security,352
+Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen,2026,Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering,2
+Leverage Sampling Methods and Deep Neural Networks for Fuzzer CAN Bus Message Detection,2025,IEEE Access,4
+Leveraging activation and optimisation layers as dynamic strategies in the multi-task fuzzing scheme,2025,Computer Standards &amp; Interfaces,2
+LibLMFuzz: LLM-Augmented Fuzz Target Generation for Black-Box Libraries,2025,2025 Cyber Awareness and Research Symposium (CARS),4
+Life after Speech Recognition: Fuzzing Semantic Misinterpretation for Voice Assistant Applications,2019,Proceedings 2019 Network and Distributed System Security Symposium,94
+LiftFuzz: Validating Binary Lifters through Context-aware Fuzzing with GPT,2024,Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security,3
+Lightweight Code Coverage Analysis for Deep Learning Library Fuzzing,2025,2025 IEEE 10th International Conference on Data Science in Cyberspace (DSC),0
+LLAMA: Multi-Feedback Smart Contract Fuzzing Framework With LLM-Guided Seed Generation,2026,IEEE Transactions on Information Forensics and Security,11
+LLAMAFUZZ: Large Language Model Enhanced Greybox Fuzzing,2026,,35
+LLM-Assisted Model-Based Fuzzing of Protocol Implementations,2025,arXiv,12
+LLM-assisted seed generation for coverage-guided fuzzing,2026,Archipel (Université du Québec à Montréal),0
+LLM-Assisted Seed Generation for Coverage-Guided Greybox Fuzzing of Programs with Structured Textual Languages,2026,2026 IEEE International Conference on Source Code Analysis &amp; Manipulation (SCAM),0
+LLM-augmented fuzzing for Linux kernel vulnerability detection,2026,DR-NTU (Nanyang Technological University),0
+LLM-based Fuzzing Method Using UI-based Input Value Generation for IoT Devices,2025,2025 IEEE 14th International Conference on Consumer Electronics - Berlin (ICCE-Berlin),1
+LLM-Based IoT Fuzzing with Format Consistency and Vulnerability-Aware Test Case Generation,2025,"2025 12th International Conference on Internet of Things: Systems, Management and Security (IOTSMS)",1
+LLM-Based Semantic Modeling and Cooperative Evolutionary Fuzzing for Traffic Violation Scenario Generation,2025,2025 32nd Asia-Pacific Software Engineering Conference (APSEC),1
+LLM-Boofuzz: Generation-Based Black-Box Fuzzing for Network Protocols via LLMs,2025,Electronics,7
+"Llm-Fuzz: Adaptive, Structure-Aware Fuzzing of Javascript Engines with Large Language Models",2025,2025 11th International Conference on Computer and Communications (ICCC),0
+Llm-Fuzz:A Large Language Model-Driven Fuzzing Approach for Smart Contracts with Call Sequence Ordering and Precise Mutation Control,2025,SSRN Electronic Journal,3
+LLM-Fuzzer Scaling Assessment of Large Language Model Jailbreaks,2024,USENIX Security,178
+LLM-Guided Differential Fuzzing for Detecting Platform-Specific Bugs in Scientific Applications,2025,2025 Conference on AI x Software Engineering (AIxSE),2
+LLM-Guided Fuzzing for Pathological Input Generation,2026,Lecture notes in computer science,0
+LLM-Guided Initial Seed Selection for Black-Box IoT Fuzzing to Enhance Vulnerability Detection,2025,"2025 Computing, Communications and IoT Applications (ComComAp)",2
+LLM-Guided Mutation Location Selection for Vulnerability-Aware JavaScript Engine Fuzzing,2025,"2025 IEEE 24th International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",1
+LLM-Guided Semantic Fuzzing for Automotive Can Bus Vulnerability Discovery,2026,,0
+LLM-Guided Semantic Mutation for Lua Interpreter Fuzzing: A Coverage-Driven Approach,2026,,0
+LLM-Powered Fuzz Testing of Automotive Diagnostic Protocols,2025,SAE Technical Paper Series,5
+LLM-Powered Silent Bug Fuzzing in Deep Learning Libraries via Versatile and Controlled Bug Transfer,2026,Proceedings of the ACM on Programming Languages,4
+LLM-RLFuzz: An Intelligent Fuzzing Framework for IoT Protocol,2025,Communications in computer and information science,1
+LLM4Fuzz: Guided Fuzzing of Smart Contracts with Large Language Models,2024,arXiv,75
+LLMFuzzTestGen: From Automation to Robustness via Multi-Agent LLM-Driven Fuzzing and Feedback Loops,2025,2025 7th International Conference on Interdisciplinary Computer Science and Engineering (ICICSE),0
+LLMIF: Augmented Large Language Model for Fuzzing IoT Devices,2024,2024 IEEE Symposium on Security and Privacy (SP),107
+LLMs and fuzzing in tandem: a new approach to automatically generating weakest preconditions,2026,International Journal on Software Tools for Technology Transfer,4
+LLMs are All You Need? Improving Fuzz Testing for MOJO with Large Language Models,2025,2025 32nd Asia-Pacific Software Engineering Conference (APSEC),2
+LLMs-FuzzCoin: Competitively Fuzzing LLMs via Efficient Utility-Quantification Smart Contracts in Consumer Electronics,2026,IEEE Transactions on Consumer Electronics,0
+LLMSGen: Generating Diverse Seeds for Multimedia Protocol Fuzzing Leveraging Large Language Models,2026,Electronics,0
+LLMUZZ: LLM-based seed optimization for black-box device fuzzing,2024,"2024 IEEE 23rd International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",8
+LMFuzz: Program repair fuzzing based on large language models,2025,Automated Software Engineering,3
+Low-Cost and Comprehensive Non-textual Input Fuzzing with LLM-Synthesized Input Generators,2025,arXiv,27
+Machine Learning Augmented Fuzzing,2018,2018 IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW),3
+Machine Learning for Black-Box Fuzzing of Network Protocols,2018,Lecture notes in computer science,29
+MAFUZZ: Adaptive Gradient-Guided Fuzz Testing for Satellite Internet Ground Terminals,2025,Electronics,1
+Magneto: A Step-Wise Approach to Exploit Vulnerabilities in Dependent Libraries via LLM-Empowered Directed Fuzzing,2024,Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering,46
+Maintaining magma – A ground-truth fuzzing benchmark,2026,,0
+MALF: A Multi-Agent LLM Framework for Intelligent Fuzzing of Industrial Control Protocols,2025,arXiv,8
+MalFuzz: Coverage-guided fuzzing on deep learning-based malware classification model,2022,PLOS ONE,16
+Many-Objective Search-Based Coverage-Guided Automatic Test Generation for Deep Neural Networks,2024,arXiv,1
+MARL-OT: Multi-Agent Reinforcement Learning Guided Online Fuzzing to Detect Safety Violation in Autonomous Driving Systems,2025,arXiv,4
+MARLFuzz: industrial control protocols fuzzing based on multi-agent reinforcement learning,2025,Computing,11
+MASFuzzer: Fuzz Driver Generation and Adaptive Scheduling via Multidimensional API Sequences,2026,arXiv,1
+May the Feedback Be with You! Unlocking the Power of Feedback-Driven Deep Learning Framework Fuzzing via LLMs,2025,arXiv,5
+MCM-DeepFuzz: fuzzing for DNNs with multiple criteria and mutation,2026,Pattern Analysis and Applications,0
+MDPFuzz testing models solving Markov decision processes,2022,ISSTA,79
+Metamorphic Fuzz Testing of Autonomous Vehicles,2020,,86
+Metamorphic Fuzzing for Multi-Agent Path Finding Algorithms,2026,Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering,0
+Metamorphic object insertion for testing object detection systems,2020,ASE,131
+Methodology for fuzzing Linux kernel system calls using large language models,2024,Proceedings of Tomsk State University of Control Systems and Radioelectronics,0
+MG-Fuzz: Model-Guided Fuzzing for Unsafe Scenario Discovery in Autonomous Driving Systems,2026,Proceedings of the ACM on Software Engineering,0
+MGtest: Python Coverage-Guided Model-Level Fuzzing for DL Frameworks,2026,Lecture notes in computer science,0
+MirrorFuzz: Leveraging LLM and Shared Bugs for Deep Learning Framework APIs Fuzzing,2025,IEEE Transactions on Software Engineering,9
+Mixed and constrained input mutation for effective fuzzing of deep learning systems,2022,Information Sciences,4
+MLIRSmith: Random Program Generation for Fuzzing MLIR Compiler Infrastructure,2023,2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE),46
+MoCo: Fuzzing Deep Learning Libraries via Assembling Code,2024,IEEE Transactions on Software Engineering,4
+Montage: A Neural Network Language Model-Guided JavaScript Engine Fuzzer,2020,arXiv,80
+MSFuzz: Augmenting Protocol Fuzzing with Message Syntax Comprehension via Large Language Models,2024,Electronics,11
+MTFuzz: fuzzing with a multi-task neural network,2020,Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering,93
+Muffin: testing deep learning libraries via neural architecture fuzzing,2022,Proceedings of the 44th International Conference on Software Engineering,117
+Multi-Agent Collaborative Fuzzing with Continuous Reflection for Smart Contracts Vulnerability Detection,2025,arXiv,0
+MultiFuzz: A Dense Retrieval-based Multi-Agent System for Network Protocol Fuzzing,2025,2025 IEEE/ACS 22nd International Conference on Computer Systems and Applications (AICCSA),8
+Mut4All: Fuzzing Compilers via LLM-Synthesized Mutators Learned from Bug Reports,2025,arXiv,12
+Natural Adversaries: Fuzzing Autonomous Vehicles with Realistic Roadside Object Placements,2026,"2026 IEEE International Conference on Software Testing, Verification and Validation (ICST)",1
+Network Protocol Security Evaluation via LLM-Enhanced Fuzzing in Extended ProFuzzBench,2025,Lecture notes in computer science,2
+NeuFuzz: Efficient Fuzzing With Deep Neural Network,2019,IEEE Access,99
+Neural Network Guided Evolutionary Fuzzing for Finding Traffic Violations of Autonomous Vehicles,2022,IEEE Transactions on Software Engineering,156
+Neuron Semantic-Guided Test Generation for Deep Neural Networks Fuzzing,2024,ACM Transactions on Software Engineering and Methodology,10
+NeuronFuzz: Safety Neuron Guided Fuzzing for LLM Safety Evaluation,2026,arXiv,0
+NeuroSCA: Neuro-Symbolic Constraint Abstraction for Smart Contract Hybrid Fuzzing,2026,arXiv,1
+NeuroSecure-RISC: LLM-Guided ISA Co-Design and Reinforcement Learning Fuzzing for Secure and Efficient Spiking Neural Network Acceleration on RISC-V,2025,"2025 International Conference on Data, Energy and Communication Networks (DECoN)",0
+NEUZZ: Efficient Fuzzing with Neural Program Smoothing,2019,2019 IEEE Symposium on Security and Privacy (SP),317
+NNSMT: Deep Neural Networks for SMT Solvers Fuzzing,2022,Proceedings of the 8th International Conference on Computing and Artificial Intelligence,1
+NNTailor: A Neural Network-Driven Fuzzer for DataBase Management Systems,2024,2024 IEEE 36th International Conference on Tools with Artificial Intelligence (ICTAI),0
+No Attack Required: Semantic Fuzzing for Specification Violations in Agent Skills,2026,arXiv,5
+Not all bytes are equal: Neural byte sieve for fuzzing,2017,arXiv,141
+Not All Tokens Are Created Equal: Query-Efficient Jailbreak Fuzzing for LLMs,2026,arXiv,2
+Nüwa: Enhancing MLIR Fuzzing with LLM-Driven Generation and Adaptive Mutation,2025,2025 IEEE International Conference on Software Maintenance and Evolution (ICSME),1
+O-GGOFuzzer: A Program-Aware Hybrid Fuzzer for LLM-Generated Python Code,2026,"2026 9th International Conference on Computer Network, Electronic and Automation (ICCNEA)",0
+OCPPuzz: Specification-Driven Fuzzing of Charging Station Management Systems with Large Language Model,2026,Proceedings of the ACM on Software Engineering,0
+On the naturalness of fuzzer-generated code,2022,Proceedings of the 19th International Conference on Mining Software Repositories,6
+Once4All: Skeleton-Guided SMT Solver Fuzzing with LLM-Synthesized Generators,2026,"Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",4
+Optimizing Seed Inputs in Fuzzing with Machine Learning,2019,2019 IEEE/ACM 41st International Conference on Software Engineering: Companion Proceedings (ICSE-Companion),43
+OptionFuzz: Fuzzing SMT Solvers with Optimized Option Exploration via Large Language Models,2025,2025 IEEE International Conference on Software Maintenance and Evolution (ICSME),2
+OrchJail: Jailbreaking Tool-Calling Text-to-Image Agents by Orchestration-Guided Fuzzing,2026,Proceedings of the 43rd International Conference on Machine Learning,0
+"ORFuzz: Fuzzing the ""Other Side"" of LLM Safety - Testing Over-Refusal",2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),7
+Orion: Fuzzing Workflow Automation,2025,arXiv,1
+OSmartPro: a large language model-assisted option fuzzing approach,2026,Cybersecurity,1
+P rome F uzz : A Knowledge-Driven Approach to Fuzzing Harness Generation with Large Language Models,2025,Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security,26
+PAPILLON: Efficient and Stealthy Fuzz Testing-Powered Jailbreaks for LLMs,2024,USENIX Security,39
+Path Sensitive Seed Optimization for Fuzzing via LLMs,2026,"Computers, Materials &amp; Continua",0
+Pattern-Guided Graph Synthesis for Suppressing Known Defects in DL Compiler Fuzzing,2026,arXiv,0
+PBFuzz: Agentic Directed Fuzzing for PoV Generation,2026,Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security,10
+Perception-Guided Fuzzing for Simulated Scenario-Based Testing of Autonomous Driving Systems,2024,arXiv,7
+Performance Comparison of Prompt Engineering and Fine-Tuning Approaches for Fuzz Driver Generation Using Large Language Models,2025,Lecture notes on data engineering and communications technologies,1
+Performance Comparison of the LLM Models on LLM-Based Seed Generation Method for IoT Device Fuzzing,2025,2025 IEEE International Conference on Consumer Electronics (ICCE),4
+"PILOT: Command-Line Interface Fuzzing Via Path-Guided, Iterative Large Language Model Prompting",2026,2026 IEEE Symposium on Security and Privacy (SP),4
+Poster: Fuzzing for Command Injections in Medical Software with Large Language Models,2024,"2024 IEEE International Conference on Mobility, Operations, Services and Technologies (MOST)",2
+Poster: gptCombFuzz: Combinatorial Oriented LLM Seed Generation for effective Fuzzing,2024,"2024 IEEE Conference on Software Testing, Verification and Validation (ICST)",6
+Power of Fuzzing and Machine Learning in Smart Contract Security Validation,2023,Frontiers in artificial intelligence and applications,7
+Practical Accuracy Estimation for Efficient Deep Neural Network Testing,2020,TOSEM,118
+Prediction of Fuzz Fibers on Fabric Surface by Using Neural Network and Regression Analysis,2007,Fibres and Textiles in Eastern Europe,17
+PROGnosticator: Testing Source-to-Source Code Translators via Construct-Oriented Fuzzing,2026,Proceedings of the ACM on Software Engineering,0
+Program Characteristic Card-Guided Seed Generation for Large Language Model-Assisted Fuzzing,2026,2026 6th International Conference on Computer Science and Blockchain (CCSB),0
+Program Interoperable Large Language Model Software Testing Scheme: A Case Study on JavaScript Engine Fuzzing,2025,IEEE Transactions on Dependable and Secure Computing,6
+Prompt-Driven Fuzzing Debiasing Framework for Robust Visual Question Answering,2026,Multimodal Technologies and Interaction,0
+PromptFuzz: Harnessing Fuzzing Techniques for Robust Testing of Prompt Injection in LLMs,2026,IEEE Transactions on Information Forensics and Security,32
+ProphetFuzz: Fully Automated Prediction and Fuzzing of High-Risk Option Combinations with Only Documentation via Large Language Model,2024,Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security,46
+"ProteusFuzz: From Static Harness Generation to Adaptive, Agent-Guided Library Fuzzing",2026,IEEE Transactions on Dependable and Secure Computing,0
+ProtocolFuzz-Agents: Multi-Agent Semantic Fuzzing and State-Aware Exploitation Discovery for Unknown Network Protocols,2026,"2026 8th International Conference on Information Science, Electrical and Automation Engineering (ISEAE)",0
+PT-Fuzz: A Transformer Based Fuzzing Data Generation Method,2022,"Proceedings of the 2022 11th International Conference on Networks, Communication and Computing",1
+Python Coverage Guided Fuzzing for Deep Learning Framework,2024,2024 International Conference on Electronic Engineering and Information Systems (EEISS),2
+QATest: A Uniform Fuzzing Framework for Question Answering Systems,2022,Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering,36
+Quality-Assured Fuzz Harness Generation via the Four Principles Framework,2026,arXiv,1
+Quantifying the Limitations of Learning-Assisted Grammar-Based Fuzzing,2019,Advances in intelligent systems and computing,1
+R1-Fuzz: Specializing Language Models for Textual Fuzzing via Reinforcement Learning,2025,arXiv,1
+RAG-Based Fuzzing of Cross-Architecture Compilers,2025,arXiv,1
+Rainfuzz: Reinforcement-Learning Driven Heat-Maps for Boosting Coverage-Guided Fuzzing,2023,Proceedings of the 12th International Conference on Pattern Recognition Applications and Methods,16
+RALFuzz: Execution-aware and risk-aware LLM-assisted fuzz harness generation for C library APIs,2026,SoftwareX,0
+RamFuzz: LLM-Guided Greybox Fuzzing for Spatial Memory Corruption via Valid Range Violation,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+Recurrent Neural Networks for Fuzz Testing Web Browsers,2019,Lecture notes in computer science,18
+Red Teaming LLMs via Linguistic-Aware Fuzzing,2026,Proceedings of the ACM on Software Engineering,2
+Regression Fuzzing for Deep Learning Systems,2023,2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE),43
+Reinforcement learning guided fuzz testing for a browser's HTML rendering engine,2023,arXiv,5
+ReinSeed: Reinforcement Fuzz Testing With Multiphase Seed Optimization for Autonomous Driving Systems,2025,IET Software,2
+Research on automated anomaly localization in the power Internet of Things based on fuzzing and semantic analysis,2023,,0
+Research on Deep Learning Operator Testing of Intelligent Software Based on Fuzz Testing Technology,2024,Lecture notes in electrical engineering,0
+Research on Fuzzing of Autonomous Driving Systems,2025,Lecture notes in electrical engineering,0
+Research on Linux Kernel Fuzz Testing Technology Based on Generative Adversarial Networks,2025,KSII Transactions on Internet and Information Systems,0
+Research on the Vulnerability Identification Efficiency of Enhanced Reverse-Analyzed LLM Model in Binary Program Fuzz Testing,2025,Preprints.org,0
+REST API Fuzzing Using API Dependencies and Large Language Models,2026,8th International Conference on Knowledge Innovation and Invention,2
+RESTing-LLAMA: Large Language Model based REST API Fuzzing,2026,Proceedings of the ACM Asia Conference on Computer and Communications Security,2
+RESTLess: Enhancing State-of-the-Art REST API Fuzzing With LLMs in Cloud Service Computing,2024,IEEE Transactions on Services Computing,17
+Revisiting Neural Program Smoothing for Fuzzing,2023,Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering,16
+Revisiting Neuron Coverage for DNN Testing A Layer-Wise and Distribution-Aware Criterion,2023,ICSE,64
+RGChaser: A RL-guided Fuzz and Mutation Testing Framework for Deep Learning Systems,2022,2022 9th International Conference on Dependable Systems and Their Applications (DSA),9
+RiskFuzz: Risk-Guided Fuzzing for Deep Learning Libraries,2026,"ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",0
+RLFuzz: Accelerating Hardware Fuzzing with Deep Reinforcement Learning,2025,2025 IEEE International Symposium on Hardware Oriented Security and Trust (HOST),11
+RLGFuzz: Reinforcement Learning Guided Fuzzing with State-Coverage Mapping Environment,2024,2024 IEEE 32nd International Conference on Network Protocols (ICNP),7
+RLTrace: Synthesizing High-Quality System Call Traces for OS Fuzz Testing,2023,Lecture notes in computer science,2
+RL–LLMfuzzer: reinforcement learning–guided dual–model differential fuzzing for compiler testing,2026,Journal of King Saud University Computer and Information Sciences,0
+RobOT Robustness-Oriented Testing for Deep Learning Systems,2021,ICSE,118
+Robust Fine‐Tuning Based on Fuzz Testing for Chinese BERT‐Based PLMs,2026,"Software Testing, Verification and Reliability",0
+RoFuBERT: Guiding Robust Fine-Tuning using Fuzz Testing for Chinese BERT-based PLMs,2025,"2025 25th International Conference on Software Quality, Reliability and Security (QRS)",1
+RoleFUZZER: User-Behaviour Fuzzing for Role-Specification Adherence in Large Language Models,2026,arXiv,0
+RTSGen: RFC and Traffic-Guided Seed Generation via LLM for Network Protocol Fuzzing,2025,2025 10th International Conference on Cyber Security and Information Engineering (ICCSIE),0
+S cuzer : A Scheduling Optimization Fuzzer for TVM,2025,ACM Transactions on Software Engineering and Methodology,6
+SaFliTe: Fuzzing Autonomous Systems via Large Language Models,2025,Lecture notes in computer science,7
+SAFuzz: Semantic-Guided Adaptive Fuzzing for LLM-Generated Code,2026,arXiv,1
+ScenarioFuzz-LLM: Enhancing Diversity in Autonomous Driving Scenario Fuzzing with LLMs,2025,2025 28th International Conference on Computer Supported Cooperative Work in Design (CSCWD),5
+Scheduzz: Constraint-based Fuzz Driver Generation with Dual Scheduling,2025,arXiv,4
+SDLLMFuzz: Dynamic-static LLM-assisted greybox fuzzing for structured input programs,2026,arXiv,0
+Securing open source 5G software using large language models: AFL++-based fuzzing and vulnerability analysis,2026,DR-NTU (Nanyang Technological University),0
+See the Forest not Trees Unveiling and Escaping the Pitfalls of Error-Triggering Inputs in Neural Network Testing,2024,ISSTA,7
+Seed Selection for Testing Deep Neural Networks,2024,ACM Transactions on Software Engineering and Methodology,27
+SeedAIchemy: LLM-Driven Seed Corpus Generation for Fuzzing,2025,2025 IEEE International Conference on Data Mining Workshops (ICDMW),4
+SeedSmith: LLM-Driven Seed Synthesis for Directed Fuzzing,2026,arXiv,0
+Self-Evolving Multi-Agent Fuzzing for Industrial IoT with Knowledge-Driven Cognitive Reasoning,2026,Sensors,2
+Semantic image fuzzing of AI perception systems,2022,ICSE,26
+Semantic-guided fuzzing for virtual testing of autonomous driving systems,2024,Journal of Systems and Software,20
+SemuFuzz: An efficient fuzzing approach for deep learning libraries based on semantic representation,2026,Journal of Systems and Software,0
+SeqFuzzer: An Industrial Protocol Fuzzing Framework from a Deep Learning Perspective,2019,"2019 12th IEEE Conference on Software Testing, Validation and Verification (ICST)",87
+SGANFuzz: A Deep Learning-Based MQTT Fuzzing Method Using Generative Adversarial Networks,2024,IEEE Access,13
+SimADFuzz: Simulation-Feedback Fuzz Testing for Autonomous Driving Systems,2026,ACM Transactions on Software Engineering and Methodology,14
+SkillFuzz: Fuzzing Skill Composition for Implicit Intents Discovery in Open Skill Marketplaces,2026,arXiv,2
+SkipFuzz: Active Learning-based Input Selection for Fuzzing Deep Learning Libraries,2022,arXiv,13
+SLS-Fuzz: Large Language Model based Self Learned Seeder for efficient Fuzzing,2026,"2026 IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)",0
+Smart Fuzzing of 5G Wireless Software Implementation,2023,arXiv,3
+Smartchat : explorando LLMs para a geração de sementes iniciais no fuzzing de smart contracts com priorização guiada por vulnerabilidades,2025,RIUnB Institutional Repository (University of Brasília),0
+SmartFuzz: Leveraging Large Language Models and Feature Composition to Generate High-Quality Seeds for Database Fuzzing,2026,Proceedings of the ACM on Programming Languages,0
+SnakeCharmer: Automatic Fuzzing Harness Generation for Pure and Hybrid Python Libraries,2026,Proceedings of the ACM on Software Engineering,1
+"Sow Smarter, Not Harder: Evaluating LLM-Generated Seeds for Fuzzing Critical Infrastructure",2026,Lecture notes in computer science,0
+Spatial Semantic Fuzzing for LiDAR-Based Autonomous Driving Perception Systems,2025,IEEE Transactions on Software Engineering,4
+Spec-Driven Multi-Agent Corpus Generation for Over-the-Air Wi-Fi Fuzzing,2026,10.5753/wesaac.2026,0
+Specializing Language Models for Textual Fuzzing via Reinforcement Learning,2026,2026 IEEE Symposium on Security and Privacy (SP),0
+SpiceFuzz: LLM-Based Fuzzing for Spice Circuit Simulator Tools Bug Detection,2026,ACM Transactions on Design Automation of Electronic Systems,1
+SR-MT a metamorphic method to test the robustness of speech recognition software,2022,MET,3
+StaRFuzz: Stability-Aware Fuzzing for Deep Neural Networks via Multi-Granularity Internal Responses,2026,SSRN Electronic Journal,0
+State-Aware Fuzzing of JavaScript Engines with LLM-Guided Instrumentation,2026,Proceedings of the ACM SIGOPS 32nd Symposium on Operating Systems Principles,0
+StatePre: A Large Language Model-Based State-Handling Method for Network Protocol Fuzzing,2025,Electronics,8
+StepStone: LLM-Based GPU Kernel Driver Fuzzing via User-Space Libraries,2026,2026 IEEE Symposium on Security and Privacy (SP),1
+Structural Fuzzing: Adapting Input Mutation Testing for Parameterized Model Validation,2026,Zenodo (CERN European Organization for Nuclear Research),0
+Structural Test Coverage Criteria for Deep Neural Networks,2019,ACM TECS,182
+StruFuzz: Enhancing Stateful Protocol Fuzzing with LLM-Driven Seed Structure Awareness,2026,"ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",0
+Study on Artificial Intelligence-Based Network Protocol Fuzz Testing Technology,2026,International Journal of Computer Science and Information Technology,0
+Suzzer: A Vulnerability-Guided Fuzzer Based on Deep Learning,2020,Lecture notes in computer science,18
+Synthesizing Diversity in Fuzzing: Applying Data Augmentation to Deep Learning for Enhanced Testcase Generation,2024,,1
+SyzHarness: Patch-Based Kernel Bug Reproduction with LLM-Synthesized Fuzzing Harnesses,2026,arXiv,0
+SyzMutateX: Optimizing Syzkaller Fuzzing with LLM-Driven Mutation and Adaptive Energy Allocation,2025,Proceedings of the 2025 International Conference on Digital Management and Information Technology,1
+TAEFuzz : Automatic Fuzzing for Image-based Deep Learning Systems via Transferable Adversarial Examples,2025,ACM Transactions on Software Engineering and Methodology,3
+TaK-Fuzz: Transaction-aware Knowledge Smart Contract Fuzzing with Retrieval-Augmented Generation and Language Models,2025,2025 RIVF International Conference on Computing and Communication Technologies (RIVF),0
+Target-Guided Multi-Agent System for Collaborative Fuzz Driver Generation,2026,2026 29th International Conference on Computer Supported Cooperative Work in Design (CSCWD),0
+TEMPLATEFUZZ: Fine-Grained Chat Template Fuzzing for Jailbreaking and Red Teaming LLMs,2026,arXiv,0
+Temporal Specification Oriented Fuzzing for Trigger-Action-Programming Smart Home Integrations,2026,Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering,0
+Tensor-Based Batch Fuzzing with Adaptive Perturbation Scaling for Deep Neural Networks,2026,Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering,0
+TensorFuzz: Debugging Neural Networks with Coverage-Guided Fuzzing,2018,Proceedings of the 36th International Conference on Machine Learning,501
+Testing Autonomous Driving Systems Through Blind-Spot Guided Fuzzing,2025,2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE),1
+Testing Deep Learning Library APIs via Cross-Framework Differential Fuzzing,2026,arXiv,0
+Testing DNN image classifiers for confusion & bias errors,2020,ICSE,74
+Testing DNN-based Autonomous Driving Systems under Critical Environmental Conditions,2021,ICML,69
+Testing like Mad Libs: Fuzzing SMT Solvers with Historical Unusual Inputs Empowered by LLMs,2026,ACM Transactions on Software Engineering and Methodology,1
+TFVDFuzzer: Transformer-based Fuzzing Framework for Vulnerability Detection in Modbus Protocol,2025,"2025 22nd Annual International Conference on Privacy, Security, and Trust (PST)",0
+The Eyesight Diagnosis Based On Fuzz LogicAnd Artificial Neural Networks,2024,مجلة الباحث الجامعي للعلوم الانسانية,0
+The Mutators Reloaded: Fuzzing Compilers with Large Language Model Generated Mutation Operators,2024,"Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 4",58
+The Seed Optimization Method for Fuzz Testing Based on Neural Network-Guided Genetic Algorithm,2026,Computers,1
+The Seeds of the Future Sprout from History: Fuzzing for Unveiling Vulnerabilities in Prospective Deep-Learning Libraries,2025,2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE),18
+TIAFuzz: Transferable fuzzing via distillation for image-based deep learning systems,2026,Expert Systems with Applications,0
+TM-fuzzer: fuzzing autonomous driving systems through traffic management,2024,Automated Software Engineering,24
+ToFu: Exploiting and Fuzzing the LLM-Orchestrator-Tool Trust Boundary,2026,arXiv,1
+TorchProbe: Fuzzing Dynamic Deep Learning Compilers,2023,Lecture notes in computer science,9
+Toward Bidirectional Integration of Neural Networks and Software Testing: From Enhancing Fuzzing to Validating ROS-based Autonomous Systems,2026,Macquarie University,0
+Towards Adaptive Multi-Object Fuzzing: A Map-Aware Reinforcement Approach for Autonomous Driving Systems,2025,2025 IEEE 31th International Conference on Parallel and Distributed Systems (ICPADS),1
+Towards Intelligent Fuzzing: Leveraging Large Language Models for Improved Software Security,2025,Lecture notes in networks and systems,2
+Towards Large Language Model Guided Kernel Direct Fuzzing,2025,Lecture notes in computer science,4
+Towards Robust LLM-Enabled Fuzzing: Enhancing Test Generation Prompts via Execution Feedback,2026,2026 IEEE International Conference on Cyber Security and Resilience (CSR),0
+TraceAwareness and dual-strategy fuzz testing: Enhancing path coverage and crash localization with stochastic science and large language models,2025,Computers and Electrical Engineering,4
+TranFuzz: An Ensemble Black-Box Attack Framework Based on Domain Adaptation and Fuzzing,2021,Lecture notes in computer science,1
+Tree2tree Structural Language Modeling for Compiler Fuzzing,2020,Lecture notes in computer science,8
+TRIGFUZZ: Triggering Conditions Guided Directed Fuzzing,2026,2026 IEEE Symposium on Security and Privacy (SP),2
+TurboFuzzLLM: Turbocharging Mutation-based Fuzzing for Effectively Jailbreaking Large Language Models in Practice,2025,Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 3: Industry Track),14
+TWINFUZZ: Dual-Model Fuzzing for Robustness Generalization in Deep Learning,2026,Proceedings of the AAAI Conference on Artificial Intelligence,1
+Typed Template Fuzzing,2026,"Companion Proceedings of the 2026 ACM SIGPLAN International Conference on Systems, Programming, Languages, and Applications: Software for Humanity",0
+UAV inspection via infrared-visible image fusion using TDSiLU-WRSCNN with deep feature and boundary fuzzing suppression,2025,Australian Journal of Electrical and Electronics Engineering,0
+Understanding Gaps in LLM Pipelines Towards Scalable Fuzzing Harness Generation: An Empirical Study and Enhancement,2025,arXiv,7
+Understanding Programs by Exploiting (Fuzzing) Test Cases,2023,Findings of the Association for Computational Linguistics: ACL 2023,32
+Unified Hallucination Fuzzing for Multimodal Large Language Models,2026,arXiv,0
+UniFuzz: A Unified Fuzzing Framework for Smart Contract Vulnerability Detection with LLMs and Audit Reports,2025,2025 2nd International Conference On Cryptography And Information Security (VCRIS),1
+Unlocking Low Frequency Syscalls in Kernel Fuzzing with Dependency-Based RAG,2025,Proceedings of the ACM on Software Engineering,16
+Unveiling Hidden DNN Defects with Decision-Based Metamorphic Testing,2022,ASE,36
+V-Fuzz: Vulnerability-Oriented Evolutionary Fuzzing,2019,arXiv,63
+VAFUZZ: Efficient Fuzzing with Automated Vulnerability Assessment,2025,2025 IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA),0
+VARFUZZ: Data-Guided Fuzzing via Large Language Model-Driven Variable Value Inference,2026,"2026 IEEE 8th International Conference on Power, Intelligent Computing and Systems (ICPICS)",0
+VERTFuzz: Version transformer-driven fuzzing for complex file parsers,2025,Computers &amp; Security,0
+VIREO: Human-in-the-Loop DBMS Fuzzing with Visualization and LLM Support,2026,2026 IEEE 42nd International Conference on Data Engineering (ICDE),0
+VLM-Fuzz: Vision language model assisted recursive depth-first search exploration for effective GUI testing of android apps,2026,Empirical Software Engineering,5
+Vulnerability-oriented directed fuzzing for binary programs,2022,Scientific Reports,9
+WebFuzzAuto: An Automated Fuzz Testing Tool Integrating Reinforcement Learning and Large Language Models for Web Security,2024,2024 12th International Conference on Information Systems and Computing Technology (ISCTech),7
+WebFuzzGen: LLM-Enhanced Directed Fuzzing for Stateful Web Applications,2025,2025 5th International Symposium on Artificial Intelligence and Big Data (AIBDF),0
+WFGuard: an Effective Fuzzing-testing-based Traffic Morphing Defense against Website Fingerprinting,2024,IEEE INFOCOM 2024 - IEEE Conference on Computer Communications,12
+When Correct Memory Goes Wrong: Fuzzing Persistent Memory Use in LLM Agents,2026,arXiv,0
+When Fuzzing Meets Understanding: LLM-Driven Semantic Test Generation for RTL Verification,2026,arXiv,0
+WhiteFox: White-Box Compiler Fuzzing Empowered by Large Language Models,2024,Proceedings of the ACM on Programming Languages,183
+Witchcraft Solver: Binary-Only Vulnerability Discovery via Symbolic Execution and Directed Fuzzing,2026,HAL,0
+Work-in-progress: testing autonomous cyber-physical systems using fuzzing features from convolutional neural networks,2017,Embedded Software,4
+XMutant: XAI-based fuzzing for deep learning systems,2026,Empirical Software Engineering,11
+Your Fix Is My Exploit: Enabling Comprehensive DL Library API Fuzzing with Large Language Models,2025,2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE),26

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CrossASR generates speech inputs using text-to-speech engines rather than introducing numerical perturbations into an intermediate audio representation. The metric explicitly classifies TTS-synthesized audio as High. The paper does not specify the audio serialization format or report a save-and-reload reproducibility test.",
+  "evidence": "Section II-A, p. 642: \"The TTS converts the Text into a Speech Audio. The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines.\" Section III-B, p. 644, Table I lists the four TTS engines used: GoogleTTS, Festival, ResponsiveVoice, and Espeak."
+}
+```

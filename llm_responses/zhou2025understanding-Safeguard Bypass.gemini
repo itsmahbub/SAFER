@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper demonstrates successful safeguard bypasses by generating successful jailbreak queries against the safety-aligned LLM Llama-2-7b-chat. However, its generation approach (coverage-guided prompt refinement) does not specifically design the failure oracle, mutation, or exploration strategy to discover safeguard bypasses (e.g., it does not encode safeguard bypass conditions into the oracle or use feedback from safeguards); rather, exploration is guided solely by selecting seeds with the highest neuron coverage increase.",
+  "evidence": "Section V-C (Page 11): 'We use Llama-2-7b-chat as the target model, initializing with five jailbreak queries as seeds. Over five iterations, GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach... our method producing 11, 19, 24, and 32 successful queries in Rounds 2 to 5, respectively'."
+}
+```

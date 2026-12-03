@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepXplore performs untargeted exploration driven by differential testing and neuron coverage. Its primary search objective is to discover prediction inconsistencies (differential behaviors) where one DNN produces a different output from other DNNs for the same input, rather than steering the search toward a specific attacker-chosen target label or predefined failure class.",
+  "evidence": "Section 4.2 (page 7-8), under 'Maximizing differential behaviors': 'The first objective of the optimization problem is to generate test inputs that can induce different behaviors in the tested DNNs, i.e., different DNNs will classify the same input into different classes. Suppose we have n DNNs... Given an arbitrary x as seed that gets classified to the same class by all DNNs, our goal is to modify x such that the modified input x' will be classified differently by at least one of the n DNNs.'"
+}
+```

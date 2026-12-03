@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "RobOT generates test cases by applying gradient-based continuous perturbations (`x' = x' + perb`) to preprocessed/normalized floating-point input vectors within an $\\epsilon$-ball. The fuzzing algorithm (Algorithm 3) and mutation process do not enforce any input format constraints—there is no clipping to valid pixel ranges (such as $[0, 1]$ or $[0, 255]$) and no rounding to discrete integer values. Furthermore, the paper does not discuss or evaluate the reproducibility of failures after saving and reloading the generated inputs in standard serialized formats.",
+  "evidence": "Section II-A (p. 301) notes that the DNN 'maps an input $x \\in X$ (often preprocessed into a vector) into a label in $y \\in Y$'. Section III-E (p. 305) and Algorithm 3 describe the perturbation: 'We then obtain the gradient of the objective (line 10) and calculate the perturbation based on the gradient by multiplying a learning rate and a randomized coefficient (0.5 to 1.5) to avoid duplicate perturbation (line 11). Let $x' = x' + perb$ (line 12).' Only distance within the $\\epsilon$-ball (`dis <= \\epsilon`) is checked, with no clipping, rounding, or serialization constraints enforced."
+}
+```

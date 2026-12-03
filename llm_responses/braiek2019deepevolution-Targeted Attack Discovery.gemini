@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepEvolution performs untargeted exploration guided by neuron coverage (local and global neuronal coverage) to generate test cases. Its objective is to trigger arbitrary erroneous DNN behaviors (misclassifications) or output divergences between original and quantized models, without steering the search toward a specific target output label or a predefined safety/security violation class.",
+  "evidence": "Section III (page 455) states that 'From one generation of candidates to another, DeepEvolution performs follow-up tests with the resulting transformed inputs and stores the failed tests that exhibit erroneous DNNs behavior or induce a divergence between the original DNN and its quantized version' using a coverage-based fitness function 'Fitness = α × NLNC + β × NGNC' (Section IV-B, page 456). Furthermore, Section V-C and V-D evaluate the approach based on finding general 'misclassified synthetic inputs' and 'difference-inducing inputs' without any targeted attack goals."
+}
+```

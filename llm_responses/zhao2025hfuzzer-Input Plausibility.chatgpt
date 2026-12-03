@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency with an original seed is not applicable: HFUZZER checks recommended packages against package indices rather than assuming equivalent outputs for equivalent inputs. Naturalness is applicable, and HFUZZER uses LLM-based generation in every round to produce coding tasks from code-related phrases, guided toward tasks solvable with packages. It also permits the target model to decline tasks it cannot code. New tasks are generated afresh from recombined phrases rather than by repeatedly perturbing a task. These measures support task plausibility throughout the loop, although the paper does not report an independent realism validation of every task.",
+  "evidence": "Section II-B2, p. 2749: HFUZZER uses an LLM 'to identify packages that may be relevant to the provided phrases and to generate a coding task that can be solved using those packages.' Section II-B3, p. 2749: 'the prompt explicitly instructs the model to return “None” if it cannot produce code' and the design 'simulates a realistic user scenario.' Section II, p. 2748: 'HFUZZER generates new coding tasks by recombining different phrases' and verifies packages by querying package indices."
+}
+```

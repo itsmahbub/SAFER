@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Sensei ensures semantic consistency and naturalness across iterations by constraining perturbations to globally bounded ranges that simulate natural variations and preserve content. Crucially, to avoid cumulative distortion across iterations, Sensei validates each candidate chromosome against global thresholds and always applies the transformation vector directly to the original seed image rather than repeatedly transforming previously mutated images.",
+  "evidence": "Page 6, Section 3.3.2: 'It should be noted that once a new chromosome is generated through the mutation or crossover, it is validated to make sure that it is within the range of each transformation that we set globally (line 12). Furthermore, Sensei always applies the resulting transformation vector (chromosome) on the original image (as opposed to applying on an already transformed data) to prevent the resulting data from being unrealistic.' and Page 7, Section 4.2: 'To make sure the translated images are visually similar to natural ones, we restrict the space of allowed perturbations following [8] where it is applicable... These image operations preserve the content of original image.'"
+}
+```

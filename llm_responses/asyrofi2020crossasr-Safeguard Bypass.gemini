@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR evaluates standard automatic speech recognition (ASR) systems (DeepSpeech, DeepSpeech2, wav2letter++, and Wit) for transcription correctness using differential testing. The paper does not consider, target, or evaluate any safeguards (such as adversarial input detectors, adversarial training, or safety alignments), nor does it demonstrate any safeguard bypasses.",
+  "evidence": "Section V-A, Page 650: 'Different from these works, CrossASR performs differential testing by cross-referencing different ASRs as test oracle. Also, CrossASR is concerned in assessing correctness of ASRs instead of their robustness.'"
+}
+```

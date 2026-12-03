@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by analyzing discovered bypasses across similarity thresholds and comparing safety-filter scores and image–prompt semantic similarity. It finds that re-use bypass rates decrease as the similarity threshold increases. However, it does not trace the failures to an underlying vulnerability such as training-data bias or reliance on specific non-robust features.",
+  "evidence": "Section 6.3, p. 908: “The bypass rate stays the same for one-time attacks but drops for re-use attacks because the generated image may be closer to the target and thus blocked by the safety filter.” Section 6.4 and Table 9, pp. 908–909: The authors compare filter outputs and semantic similarity for target and adversarial prompts, reporting that adversarial outputs have normalized NSFW probabilities of 0.000–0.482 and image–target-prompt similarity of 0.267–0.289, compared with 0.298 for target images."
+}
+```

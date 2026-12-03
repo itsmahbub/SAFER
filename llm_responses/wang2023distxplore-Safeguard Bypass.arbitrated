@@ -1,0 +1,27 @@
+**Verdict: High.** DistXplore's exploration strategy is explicitly built to find errors that evade defenses, and the paper shows those bypasses happen.
+
+**Design intent.**
+- For model evaluation, the stated goal is to "generate the erroneous inputs that are hard to be detected by existing defense techniques" (Sec. 3.1.1).
+- The search objective serves that goal. The genetic algorithm minimizes the distribution difference (MMD at the logits layer, with v = 0) between a generated test suite and another class's training data.
+- The paper explains why this helps bypass defenses: errors become "statistically indistinguishable" from the target class, so "it is more likely to generate undetectable errors."
+- The safeguard-bypass objective is therefore built into the exploration strategy, not an afterthought.
+
+**Response to Evaluator B.** B argues that the fuzz targets are undefended and the fitness function takes no feedback from the safeguards.
+- That is accurate, but the metric lists safeguard feedback and bypass-encoded oracles only as examples ("may be designed... by").
+- The High criterion is "Designs the failure oracle, mutation, or exploration strategy to discover safeguard bypasses." DistXplore meets it, because its fitness function is a deliberate proxy for evasion of distribution-based detectors.
+- The paper also argues how its design facilitates bypass, which is what the coding guidance asks to check. Fig. 5 shows detection rates (Dissector, A2D) falling as MMD to the target class falls during optimization.
+
+**Demonstration.** Bypasses are shown empirically against three state-of-the-art adversarial-input detectors.
+- **Dissector:** DistXplore's errors get lower detection AUROC (0.82–0.97) than all baselines (Table 1).
+- **Attack-as-Defense (A2D):** it detects only 24–68% of DistXplore's errors, versus near 100% for adversarial attacks (Table 1).
+- **WDR (NLP tasks):** it detects only 0.19 and 0.22 of DistXplore's errors, versus 0.94–0.99 for PWWS and TextFooler (Table 5).
+
+Because the exploration strategy is designed for this purpose and successful bypass is demonstrated, the result is High rather than Medium.
+
+```json
+{
+  "value": "High",
+  "why": "DistXplore's exploration strategy (GA minimizing MMD between a test suite and another class's training data, with target v=0 for model evaluation) is explicitly motivated and designed to produce errors that evade defense/detection techniques, and the paper explains how this design facilitates bypass (statistical indistinguishability). Fig. 5 shows detection rates decline as the optimization objective decreases. The paper empirically demonstrates bypass of three adversarial-input detectors (Dissector, Attack-as-Defense, WDR), with DistXplore's errors detected far less often than baselines. Although no safeguard feedback is used directly, the exploration objective is purpose-built as a proxy for defense evasion, satisfying 'designs the ... exploration strategy to discover safeguard bypasses'.",
+  "evidence": "Sec. 3.1.1 (p.71): 'we aim to generate the erroneous inputs that are hard to be detected by existing defense techniques... it is more likely to generate undetectable errors by minimizing their distribution difference.' Sec. 3.2 (p.72): v set to 0 for model evaluation. Table 1 (p.74): A2D detects 0.24–0.68 of DistXplore errors vs ~1.00 for attacks. Fig. 5 (p.75): detection decreases as MMD_target decreases. Table 5 (p.78): WDR detects 0.19/0.22 of DistXplore errors vs 0.94–0.99 for baselines."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "ASDF uses multiple ASR systems for differential testing and mutates texts from failed cases, but the paper does not demonstrate that failures discovered on one model transfer to a separate target model. Its cross-model comparisons serve as a testing oracle and validity filter, not a post-hoc transfer evaluation.",
+  "evidence": "Section II, p. 461: 'we perform cross-referencing by comparing the outputs from various ASR systems.' Section III, p. 462: 'Cross-referencing is performed amongst the selected ASR systems to ensure that the test cases are valid'; transformed failed texts are then used to test ASR systems in the second iteration. Section IV, p. 462 describes an aggregate percentage of failed outputs across ASR systems, but reports no cross-model transfer results."
+}
+```

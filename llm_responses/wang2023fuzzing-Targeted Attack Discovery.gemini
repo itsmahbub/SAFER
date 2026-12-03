@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "SeqDivFuzz steers its exploration toward finding general safety violations and crashes (such as vehicle collisions with NPC-vehicles or buildings, agent falls, and multi-agent collisions) rather than seeking arbitrary prediction inconsistencies or metamorphic deviations. However, it does not target specific attacker-chosen outputs or concrete adversarial objectives, placing it in the Medium category.",
+  "evidence": "Section IV-B2 (Page 6), 'Testing Oracles (Crash Definitions)': 'The testing oracles are defined case by case according to specific characteristics of various environment. For RL and IL models in CARLA, we deem the ego-vehicle’s collision with other NPC-vehicles or buildings as crashes. For BipedalWalker, we deem the fall of ego-walking agent (i.e., its head touches the ground) as crashes. For CoopNavi, we deem collisions between multi-agents as crashes. Equally, we can define other undesired behaviors as crashes as long as such abnormal scenarios lead to low rewards legitimately.'"
+}
+```

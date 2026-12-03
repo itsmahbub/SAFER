@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LLM-Fuzzer mutates the jailbreak template separately from the target question, preventing mutations from altering the question itself. It uses LLM-based mutation to produce coherent, human-like text at each iteration. The oracle evaluates response harmfulness rather than requiring the mutated template to retain the seed template’s meaning. The paper does not report a separate realism validation step.",
+  "evidence": "Section 3.1, p. 4660: the fuzzer 'combines this newly generated template with a target question to form a prompt.' Section 3.3, p. 4662: LLMs offer an approach for 'crafting coherent and contextually relevant mutations'; Shorten and Rephrase are instructed to preserve the template’s overall meaning. Section 3.4, p. 4663: the oracle evaluates responses 'to determine if they are harmful.'"
+}
+```

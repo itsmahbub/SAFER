@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "ScenarioFuzz steers exploration toward broad classes of unsafe driving behavior. Its scenario evaluation model prioritizes seeds predicted to cause errors, and its detector checks for collisions, traffic violations, and stagnation. The paper does not describe steering toward a specific attacker-chosen outcome.",
+  "evidence": "Section 3.5, p. 1090: the model estimates the likelihood of a seed 'evolving into an error scenario' and selects seeds with the highest probability. Section 3.6, p. 1091: the misbehavior detector identifies crashes, red-light violations, speeding, lane invasions, and stagnation, and halts testing 'if any of these behaviors occur.'"
+}
+```

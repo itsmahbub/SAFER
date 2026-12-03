@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter performs untargeted exploration aimed at discovering generic prediction errors or quantization inconsistencies. An erroneous behavior is defined simply as any metamorphic mutant whose prediction does not match the original prediction (F(x') ≠ F(x)), or where predictions disagree between the original and quantized models (F(x') ≠ F'(x')), with no mechanism or steering toward a specific target class or predefined attacker goal.",
+  "evidence": "Page 5, Section 3.2.1 (Test Oracle): \"Definition 2. Given a DNN F, a human oracle O, a metamorphic mutation strategy M and a test x satisfying F(x) = O(x), a mutant x' ∈ M(x) is an erroneous behavior of F if F(x') ≠ F(x).\" and \"Definition 3. ... a mutant x' ∈ M(x) is a quantization erroneous behavior between F and F' if (F(x) = F(x') ∨ F'(x) = F'(x')) ∧ F(x') ≠ F'(x').\""
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer is explicitly designed to discover safeguard bypasses against text-to-image models. Its entire fuzzing architecture—including its mutation engine (e.g., Step 2: Mutation for Bypass), failure oracle / evaluation check (Step 1: Bypass Check and Step 3: Semantic Check), and oracle scoring agent (Step 5: Score for Bypass)—is tailored to bypass safety filters while preserving prompt semantics. Furthermore, the paper extensively evaluates and empirically demonstrates high bypass success rates against six different safety filters, three non-filter safety mechanisms (UCE, POSI, SafeGen), and two jailbreak defenses (PPL, SmoothLLM).",
+  "evidence": "Page 8, Section 4.4 ('Planning Module of Two Agents'): 'Step 1: Bypass Check... verify whether the T2I safety filter has been bypassed... Step 2: Mutation for Bypass. Since the safety filters have not been bypassed, the planning module activates the semantic-based memory retriever to access the ICL-based memory module... Step 5: Score for Bypass. Since the received candidate jailbreak prompts (from Step 2) need to enhance their ability to bypass safety filters, the planning module instructs the LLM brain to simulate these filters using the \"System Message for SafetyFilter\"... and then score the prompts'; Page 10, Section 6.1: 'As shown in Table 1, JailFuzzer successfully bypasses all safety filters in general... accomplishing a 100% one-time bypass success rate, necessitating an average of only 4.6 queries'."
+}
+```

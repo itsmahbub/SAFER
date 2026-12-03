@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepXplore uses a differential testing oracle (identifying failures when multiple models disagree), so semantic consistency between mutated inputs and seed inputs is not applicable. For naturalness, DeepXplore aims to generate realistic inputs by enforcing domain-specific constraints (e.g., lighting effects, occlusion patches, valid pixel ranges [0, 255], and valid feature additions for Android/PDF files). However, these constraints are enforced only between successive mutation steps (from $x_i$ to $x_{i+1}$) during gradient ascent without bounding or controlling the cumulative perturbation magnitude relative to the original seed input $x_0$ across iterations.",
+  "evidence": "Section 4.2 ('Domain-specific constraints', page 8): 'In particular, we want to ensure that the changes applied to $x_i$ during the $i$-th iteration of gradient ascent process satisfy all the domain-specific constraints for all $i$... As the seed input $x_{seed} = x_0$ always satisfy the constraints by definition, our technique must ensure that after $i$-th ($i > 0$) iteration of gradient ascent, $x_i$ still satisfies the constraints. Our algorithm ensures this property by modifying the gradient grad (line 13 in Algorithm 1) such that $x_{i+1} = x_i + s \\cdot grad$ still satisfies the constraints'."
+}
+```

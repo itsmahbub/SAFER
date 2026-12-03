@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate or target systems with specific security safeguards (such as adversarial input detectors, adversarial training, or safety-alignment filters) and does not design its fuzzer for or demonstrate safeguard bypass.",
+  "evidence": "Section II-D (Page 5, 'Threat Model') states: 'We assume that an adversary does not need to access any internal implementations/configurations of vApp including ASR, NLU components. We consider the vApp-enabled devices are safe... To the best of our knowledge, no proper monitoring (e.g. runtime verification of third-party back-end processing) is deployed.' Throughout the paper, the fuzzing focuses on standard commercial voice assistant platforms (Amazon Alexa and Google Assistant) without testing or bypassing defensive safeguards."
+}
+```

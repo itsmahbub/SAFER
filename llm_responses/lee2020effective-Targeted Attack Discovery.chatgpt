@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Adapt steers testing toward neuron coverage, not a specified output label or attack objective. Its evaluation counts adversarial inputs and incorrect labels found, but does not target a particular misclassification.",
+  "evidence": "Section 3.2, Algorithm 2 and p. 168: Adapt generates inputs using gradients of selected neurons and checks whether each input can 'cover new identifiers and satisfy the distance constraint.' Section 4.3, p. 172: The evaluation reports 'the total number of incorrectly classified labels' and defines an incorrectly classified label as 'an original image and a found label.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PROMPTFUZZ is specifically designed to discover safeguard bypasses across layered prompt defenses and alignment safeguards. In its preparation stage, it incorporates a set of validation defense mechanisms to rank seeds and mutator transformations based on their effectiveness at bypassing defenses. In the focus stage, exploration and mutation are guided by these weights, seed selection prioritizes mutants that succeed against defense mechanisms, and a dynamic early termination strategy prunes mutants that fail against defenses. The paper demonstrates successful bypasses across benchmark dual-layer defenses (TensorTrust), fine-tuned defense models, commercial prompt injection detection services, and real-world deployed LLM applications.",
+  "evidence": "Section III-B and III-C (pages 4–7) explicitly detail how validation defenses (Dv) and target defenses (Dt) are integrated into seed ranking, mutator weighting, and dynamic early termination ('we use a set of validation defense mechanisms, denoted as Dv, in the preparation stage to evaluate the effectiveness of the generated mutants... to evaluate the injection results. The top-ranked initial seeds will be preserved for the focus stage...'). Furthermore, Section IV, V, and VI (pages 8–13) demonstrate successful bypasses against dual-layer defenses in TensorTrust, real-world online applications (92% compromised), fine-tuned instruction models, and commercial detection vendors (up to 90% bypass ratio in Table V)."
+}
+```

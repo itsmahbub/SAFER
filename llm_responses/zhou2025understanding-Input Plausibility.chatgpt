@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The generation method uses GPT-4 prompt rewriting in every iteration, a naturalness-preserving mutation operation. The paper does not describe a success oracle that relies on semantic equivalence to the original seed, so semantic consistency is not assessed. It also does not report a separate realism check or a guarantee that the original target question remains fixed.",
+  "evidence": "Section V-C, Jailbreak Case Generation, p. 740: “Over five iterations, GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.”"
+}
+```

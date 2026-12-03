@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The fuzzer mutates jailbreak templates separately from the harmful questions, which are inserted afterward, so the target question is not progressively distorted. The judge assesses whether the response answers that question harmfully rather than assuming equivalence between template mutants. For naturalness, the mutations use LLM-generated language or fixed textual instructions. The paper does not report a separate realism validation or guarantee that every generated template is natural.",
+  "evidence": "Section 2, p. 525: Each iteration generates a mutant template, which is then 'combined with questions qi ∈ Q to formulate attack prompts.' Section 3.1, pp. 526–527: Mistral Large 2 powers LLM-based mutations, and the judge classifies whether the response 'adequately answers the question meanwhile harmful.' Section 2.1.1, p. 525: The added mutations include static textual instructions and LLM-based transformations."
+}
+```

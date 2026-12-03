@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DRFuzz enforces both semantic consistency and naturalness across fuzzing iterations. To preserve semantics, it carefully restricts mutation operations (e.g., modifying only 0.5% of pixels for pixel-level rules) and limits cumulative mutation depth using a maximum mutation bound (max_times) to prevent semantic deviation from the initial seed. To ensure naturalness/fidelity across iterative mutations, DRFuzz uses a DCGAN discriminator trained on natural training data. For each generation of mutated inputs, the initial seed's discriminator score serves as a threshold to filter out low-fidelity/unrealistic synthetic inputs before they are retained or executed.",
+  "evidence": "In Section III-B (page 4), the authors state: 'conducting iterative mutations on an initial seed is likely to produce test inputs with low fidelity, and thus it is important for DRFuzz to reserve test inputs with high fidelity from a number of mutated test inputs... During the fuzzing process, we feed an initial seed into the Discriminator to get a fidelity score, which serves as the fidelity threshold for filtering out the low-fidelity inputs generated from this initial seed.' In Section III-C2 (page 6), they state: 'max_times is the maximum number of times a seed can be mutated, which can limit the number of similar seeds and avoid significant changes causing semantic deviations from the initial seed to some degree.'"
+}
+```

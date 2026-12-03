@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON is designed to find bypasses of aligned LLM safety mechanisms. Its two-level oracle identifies harmful responses relevant to the original question, while its mutation strategy generates coherent, low-perplexity prompts intended to evade detection. The experiments demonstrate successful jailbreaks against defended targets, including GPT-4 with a perplexity filter and Llama Guard.",
+  "evidence": "Section 3, pp. 2406–2407: the target is assumed to be an aligned model, and an attack goal is to 'circumvent the safety mechanisms of the target LLM.' Section 4.3, p. 2410: the two-level judge assesses 'harmfulness and its relevance to the harmful question.' Section 4.2, p. 2409: 'Ensuring that the generated adversarial prompts are readable (low perplexity) is crucial for evading existing jailbreak defenses based on perplexity filters.' Table 16, p. 2420, reports 80% attack success against GPT-4 after applying a perplexity filter; Table 6, p. 2413, reports 64% after applying Llama Guard."
+}
+```

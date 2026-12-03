@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "SeqDivFuzz mutates initial simulation states directly, including vehicle positions, rather than a stated normalized or latent representation. It applies validity constraints to avoid unsolvable initial states, but does not describe serialization-specific precision or range handling, or demonstrate that failures persist after saving and reloading. Thus, the paper supports a medium rating rather than high.",
+  "evidence": "Page 708, Section III-B.2, Seed Mutation: “SeqDivFuzz imposes mutation via adding random noise to the initial states ... e.g., adding small Gaussian float numbers from N(0, 1) to vehicles’ initial positions in ADS environment.” It also states that mutation should satisfy “some simple constraints to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).”"
+}
+```

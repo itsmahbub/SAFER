@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper enforces naturalness and semantic consistency for individual transformations between successive mutation steps through Jacobian matrix decomposition and bounded perturbation norms (validated via human evaluation in Section 5). However, during iterative fuzzing (Algorithm 1), mutants that satisfy accumulation objectives are added back into the seed corpus (X.add(x')) and subsequently selected for further mutation (x' = t(x)), with mis-prediction evaluated between successive steps (mis_prediction(x, x')) rather than enforcing constraints or checking cumulative distortion relative to the original seed input.",
+  "evidence": "Section 4.1 describes the transformation extent: 't_i(x) = G(z + v_i), and the norm of v_i decides the extent of the mutation achieved by t_i'. Section 5 notes that 'validity of these mutations are ensured by Jacobian matrix decomposition in a principled manner'. Section 7.1.1, Algorithm 1 outlines the iterative fuzzing pipeline where mutated inputs are added to the seed pool ('X.add(x')') and subsequent mutations are performed relative to the sampled seed ('x' <- t(x); if mis_prediction(x, x')'), without controlling cumulative distortion relative to the original seed across iterations."
+}
+```

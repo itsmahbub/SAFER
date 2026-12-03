@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "ORFuzz uses an LLM to mutate text queries through linguistic changes, producing test inputs in the target text representation rather than perturbing continuous embeddings. Text generation by an LLM meets the metric's High criterion. The paper does not report an explicit save-and-reload reproducibility test.",
+  "evidence": "Section IV-B.1, p. 1874: General mutators 'focus on general sentence modifications' and apply 'common linguistic variations,' including shortening, rephrasing, and translation. Section V-B, p. 1877: 'DeepSeek-R1 serves as the generation and mutation LLM for all methods.'"
+}
+```

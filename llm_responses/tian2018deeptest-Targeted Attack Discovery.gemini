@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepTest performs untargeted exploration. Its guided search algorithm steers test generation solely to maximize neuron coverage rather than driving outputs toward a specific attacker-chosen target or predefined failure class. Erroneous behaviors are identified post hoc using metamorphic relations that detect prediction deviations or inconsistencies where the model's steering angle significantly diverges from expected behavior.",
+  "evidence": "Section 3.3 (Algorithm 1) outlines the search objective based entirely on neuron coverage ('Algorithm 1: Greedy search for combining image tranformations to increase neuron coverage', checking `if covInc(newimage)`). Section 3.4 defines the test oracle through metamorphic relation violations based on deviation: '(\\hat{\\theta}_i - \\theta_{ti})^2 \\le \\lambda MSE_{orig}'. Additionally, Section 7 contrasts DeepTest with targeted attacks: 'By contrast, we systematically test a given DNN by maximizing neuron coverage and find a diverse set of corner-case behaviors.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ utilizes multiple ASR models solely for differential testing (as a cross-referencing differential oracle to identify whether the system under test fails while at least one other succeeds). The paper does not evaluate or demonstrate whether the discovered failed test cases transfer post-hoc to trigger failures in separate, unseen target models.",
+  "evidence": "Section 2.1, page 1576: 'If the SUT fails to recognize the audio file successfully, but at least one of the other ASR systems succeeds, we take this audio file (and the corresponding input text) as a failed test case for the SUT.' and Section 3, RQ1, page 1577: 'Each column represents the number of failed test cases uncovered for the system under test (SUT) when we use one ASR as the SUT and the remaining 3 ASRs for cross-referencing.'"
+}
+```

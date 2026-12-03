@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepTest aims to generate realistic driving images and uses an oracle that assumes transformed images retain the seed’s steering label. Although it filters simple transformations using an aggregate error criterion, it does not apply that filter to guided composite transformations. Coverage-increasing mutants are repeatedly mutated without a stated cumulative distortion or semantic-validity check against the original seed. Thus, plausibility is not enforced throughout the guided search.",
+  "evidence": "Section 3.3, p. 307, Algorithm 1: coverage-increasing images are added to the generated tests and pushed onto the stack for further mutation. Section 3.4, p. 307: the oracle assumes the steering angle should not change significantly under the specified transformations. Section 5, RQ4, p. 310: “We do not enforce the filtration criteria for composite transformations”; the paper also notes that for a large rotation, “it is nontrivial to automatically define its correct output behavior without knowing its contents.”"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TACTIC demonstrates steering-angle errors under generated environmental conditions, but the paper does not demonstrate bypassing a safeguard. Its oracle checks steering-angle consistency rather than whether a defense is bypassed. Adversarial training is mentioned as a possible future use of generated examples, not as a tested defense.",
+  "evidence": "Section 3.2.2, p. 5: the test oracle requires that \"the steering angles should be consistent\" across transformed scenes, relaxed to an error bound. Section 4.1, p. 7: the evaluation uses three pre-trained ADSs: Dave-orig, Dave-dropout, and Chauffeur. Section 3, p. 3: generated examples could improve ADS performance \"by adversarial training ... which we plan to study in future work.\""
+}
+```

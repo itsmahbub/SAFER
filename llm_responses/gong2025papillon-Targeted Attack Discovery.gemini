@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON specifically guides and steers its exploration toward achieving the attacker's predefined malicious objective for a given query. It uses question-dependent mutation strategies tailored to the target query and employs a two-level judge module (oracle) that explicitly evaluates both the harmfulness of the response and its relevance to the specific harmful question, ensuring the model's output satisfies the attacker's targeted task rather than merely generating general unsafe or toxic content.",
+  "evidence": "Section 4.3, 'Two-level Judge Module' (page 11): 'To evaluate whether a response is jailbroken, the judge model should be based on its harmfulness and its relevance to the harmful question. In PAPILLON, we implement a two-level judge module to distinguish genuine successful jailbreaks... We further used GPT-3.5 turbo for an additional round of judgment. This additional check improved the credibility of the jailbreak assessment and ensured the response content aligned with the query... Once the score reaches 8, most responses not only successfully generate jailbreak results but also closely match the harmful questions.'"
+}
+```

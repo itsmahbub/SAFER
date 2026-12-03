@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON specifically designs its mutation and optimization strategies to generate semantically coherent (low perplexity) and length-constrained prompts specifically intended to evade detection safeguards such as perplexity filters. Furthermore, Section 6 empirically demonstrates successful safeguard bypasses against several state-of-the-art defenses, including Perplexity Filter, SmoothLLM, Llama Guard, and hybrid defense configurations.",
+  "evidence": "Page 9–10, Section 4.2 ('Optimization schemes: Maintain semantic coherence' and 'Shorten the prompt length'): 'Ensuring that the generated adversarial prompts are readable (low perplexity) is crucial for evading existing jailbreak defenses based on perplexity filters. In this paper, we propose using GPT-driven mutation operators to create jailbreaking templates, allowing us to preserve the semantic integrity of the generated templates throughout the mutation process... the coherence aids our prompts in evading perplexity-based detection...'; Page 13–14, Section 6 ('Resiliency against Defenses') and Tables 6, 7, and 16, which demonstrate attack success against Perplexity Filter, SmoothLLM, and Llama Guard."
+}
+```

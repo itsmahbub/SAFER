@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Sensei applies geometric and color transformations directly to images, including changes to pixel and RGB values. It limits transformation parameters, but the paper does not state that resulting pixels are clipped and rounded to the target image format or demonstrate that failures persist after saving and reloading. The transformations are generated on the fly for training.",
+  "evidence": "Section 4.2, p. 1152 (PDF p. 7): brightness operations 'uniformly add or subtract a value d for each pixel' and contrast operations 'scale the RGB value of each pixel'. Section 3.3.2, p. 1151 (PDF p. 6): a chromosome is validated to ensure it is 'within the range of each transformation'; this concerns transformation parameters rather than serialized pixel constraints. Section 5.1, p. 1153 (PDF p. 8): the data generator 'augments the original data and then feeds the augmented data to the training process at each step.'"
+}
+```

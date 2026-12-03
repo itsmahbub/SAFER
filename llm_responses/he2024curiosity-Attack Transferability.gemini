@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate attack transferability. The crash-triggering scenarios discovered by CureFuzz are evaluated only on the specific model under test (or used to fine-tune and re-test that same model during repair in RQ3), without testing whether the generated test cases transfer to cause failures on separate, independently trained target models.",
+  "evidence": "Section 5 ('EXPERIMENT RESULTS', pages 8–10) focuses on state coverage, crash counts, and diversity on individual SDMs (RQ1), an ablation of curiosity guidance (RQ2), and repairing the same ACAS Xu DNN model via fine-tuning (RQ3: 'we utilize CureFuzz again to test the newly fine-tuned SDM'). No cross-model transfer experiments are conducted."
+}
+```

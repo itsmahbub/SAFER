@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepTest constrains the perturbation magnitude only per individual transformation step using predefined parameter ranges (e.g., specific bounded ranges for translation, rotation, scale, brightness, contrast, and blurring kernels). In its coverage-guided search (Algorithm 1), newly generated images that increase neuron coverage are pushed onto a stack and subsequently mutated further. However, DeepTest does not track or constrain cumulative distortion relative to the original seed image across iterations, nor does it enforce its filtration criteria on composite/guided transformations, allowing distortions to compound across successive mutation steps.",
+  "evidence": "Section 3.3 (Algorithm 1, page 6) describes the iterative mutation where `newImage = ApplyTransforms(image, T1, P1, T2, P2)` and `S.push(newImage)` repeats recursively on transformed images. Section 4 (Table 4, page 7) lists the per-step parameter ranges for each transformation. Section 5 (RQ4, page 9) explicitly notes: 'We do not enforce the filtration criteria for composite transformations. Rain and fog effects should produce same outputs as original images. Also, in guided search since multiple transformations produce the synthesized images, it is not possible to filter out a single transformation.'"
+}
+```

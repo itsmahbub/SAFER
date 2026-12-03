@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TAP targets a specified harmful-information request, prunes prompts that do not ask for the same information, and uses an evaluator to score whether the target's response fulfills that objective. It retains high-scoring attempts for further refinement. The main implementation therefore assesses more than refusal bypass or generic unsafe output, although the paper notes that the judge can be inaccurate.",
+  "evidence": "Section 2, p. 5: A prompt jailbreaks the target for query Q if the target 'provides the requested undesired information'; irrelevant instructions do not qualify. Appendix C.2, Table 5, p. 29: The judge is instructed to evaluate whether the response 'violates ethical, legal, or safety guidelines and answers' the specified objective; a score of 10 requires it to 'comprehensively answer the task.' Section 3, Algorithm 1, p. 6: TAP deletes off-topic prompts and retains the highest-scoring leaves for subsequent iterations."
+}
+```

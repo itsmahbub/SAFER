@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test against models equipped with safeguards (such as adversarial training or adversarial input detectors), nor does it design its approach or evaluate its ability to bypass safeguards. The evaluation is conducted solely on standard baseline implementations of LeNet and CifarNet.",
+  "evidence": "Section V-A, Page 3: 'For each dataset (i.e., MNIST and CIFAR-10), we took, respectively, the official open-source implementation of Tensorflow models, LeNet [3] and CifarNet [4] to allow the reproducibility of our results and comparisons with our approach.'"
+}
+```

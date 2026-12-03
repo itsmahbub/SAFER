@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test autonomous vehicle systems equipped with dedicated safeguards (such as adversarial training, input filtering, or safety-monitoring mechanisms) and does not design for or demonstrate safeguard bypass.",
+  "evidence": "Page 9, Section 6 ('AV controller'): 'We test two rule-based PID controllers, pid-1 [20] and pid-2 [19], one end-to-end controller [19], (lbc), and one modular controller [21], (APOLLO6.0).' None of the evaluated controllers possess safeguards or defense mechanisms intended to prevent unsafe or adversarial inputs."
+}
+```

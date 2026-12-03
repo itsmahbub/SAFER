@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "QATest is evaluated on multiple QA systems, but the paper does not report applying failures found on one system to another or measuring whether they transfer. Its guidance criteria target question diversity and authenticity rather than cross-model transferability.",
+  "evidence": "PDF page 8, Section 5.1: the authors 'record the number of failed tests in the generated test set on the corresponding QA systems.' PDF page 9, Table 3 reports failed-test counts separately by system and dataset, including UnifiedQA and ALBERT on SQuAD 2.0, without reporting shared failures or transfer rates. PDF page 6, Sections 3.3.1–3.3.2 describe N-Gram coverage and perplexity priority as seed-selection guidance."
+}
+```

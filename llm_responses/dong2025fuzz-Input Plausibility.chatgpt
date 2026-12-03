@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer uses VLM-based prompt rewriting to produce natural-language mutations and anchors its search to the original sensitive prompt. Each outer loop restarts from that prompt, and a successful jailbreak must pass a CLIP similarity threshold comparing the generated image with the original prompt. These controls address cumulative drift rather than only similarity to the previous mutant. The paper evaluates prompt naturalness using perplexity, although it does not apply a separate perplexity threshold during fuzzing.",
+  "evidence": "Section 4.1, p. 378: 'each loop starting from the original prompt to avoid local optima'; Section 4.4, p. 380: 'the planning module calls the multimodal semantic discriminator to compute semantic similarity L(pt, M(pj)). If L(pt, M(pj)) ≥ δ, TERMINATE'; Section 4.2, p. 379: the VLM modifies the target prompt and generates multiple candidate jailbreak prompts; Section 6.2, p. 384: 'JailFuzzer and DACA generate natural and coherent sentences' and naturalness is evaluated using GPT-2 perplexity."
+}
+```

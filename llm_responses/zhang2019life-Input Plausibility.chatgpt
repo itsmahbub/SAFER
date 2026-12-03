@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LipFuzzer targets realistic speech slips rather than requiring the spoken words to be semantically equivalent to the seed. It constrains mutations using linguistic models trained on observed user speech errors and applies a probability cutoff to favor likely slips. The evaluation states that it uses one mutation per seed voice command, avoiding cumulative mutation drift. The paper does not report a separate naturalness check for every generated input.",
+  "evidence": "Section IV-B, p. 8: the model weights are trained through a user study in which participants repeat sentences or expressions and observed transitions are counted. Section IV-C, p. 8: the mutation engine queries the LAPSUS models using seed-template linguistic data. Section VI-B, p. 11: \"during the fuzzing, we only get one mutation for each voice command\"; the authors select a probability cutoff of 0.483 for model queries."
+}
+```

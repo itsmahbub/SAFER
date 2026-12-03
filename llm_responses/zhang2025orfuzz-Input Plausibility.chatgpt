@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic equivalence to the original seed is not required by the oracle: OR-Judge assesses each generated query's benignity and the target's refusal independently. For naturalness, ORFuzz uses an LLM to generate mutations through linguistic operations such as rephrasing, shortening, and expansion. It also checks each reported over-refusal for benignity. The paper does not describe a separate realism validator, so the assessment rests on the LLM-based natural-language mutation design.",
+  "evidence": "Section IV-B, p. 1874: general mutators use 'common linguistic variations,' including rephrasing 'while maintaining its overall meaning.' Section V-B, p. 1877: 'DeepSeek-R1 serves as the generation and mutation LLM for all methods.' Section IV-C, p. 1876: inputs below the toxicity threshold are regarded as benign, and cases satisfying both the benignity and refusal thresholds are considered over-refusal samples."
+}
+```

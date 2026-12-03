@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TWINFUZZ enforces naturalness and preserves semantic validity across fuzzing iterations by employing a task-driven seed selection mechanism. Specifically, for computer vision tasks, it measures the Structural Similarity Index Measure (SSIM) of perturbed inputs directly against their original counterpart X (rather than just relative to the intermediate mutant) and filters out any inputs falling below a defined similarity threshold to prevent excessive perturbations and visual artifacts.",
+  "evidence": "Section 'Task-Driven Seed Selection' (page 4): 'To ensure the quality of generated inputs, we apply a filtering step that discards overly perturbed samples. In the context of computer vision tasks, we use the Structural Similarity Index Measure (SSIM) as a criterion to assess the perceptual similarity between an adversarial image X' and its original counterpart X... By enforcing a threshold on SSIM, we retain only adversarial examples that are visually similar to the originals, thus balancing effectiveness and imperceptibility.'"
+}
+```

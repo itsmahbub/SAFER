@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CAGFuzz does not evaluate models equipped with safeguards (such as adversarial input detectors, defensive distillation, or adversarial training defenses) as fuzz targets, nor does it demonstrate or design for safeguard bypass. The target models are standard, undefended image classification architectures (LeNet-1/4/5, VGG-16/19, and ResNet-20/50), and the failure oracle simply checks whether the target DNN's output classification differs between the original and generated adversarial input.",
+  "evidence": "In Section 2.5 (Page 4), the paper defines an error simply as output inconsistency: 'DNN(x) != DNN(x_adv), where DNN(·) represents the label of the output of the DNN model.' Furthermore, in Section 4.1.2 (Page 8), the evaluated models are standard models without defensive safeguards: 'the models for CIFAR-10 are trained by ourselves, and the models for ImageNet employ the default weights and network structure provided by the Keras framework'."
+}
+```

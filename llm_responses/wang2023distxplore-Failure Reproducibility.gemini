@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DistXplore performs mutations directly on raw input values using image transformation functions (such as translation, rotation, and brightness) borrowed from DeepHunter and DeepTest, constraining the mutations with $L_0$ and $L_\\infty$ bounds. However, the paper does not mention enforcing complete format constraints (such as rounding pixel values to integer precision) or verifying whether failures survive disk serialization and reloading.",
+  "evidence": "Section 3.2 (Distribution-Guided Test Generation), Page 72: 'We select the diverse image transformations (e.g., translation, rotation, brightness) used in DeepTest [54] and DeepHunter [63]. For each selected gene, the mutation randomly selects a transformation function to mutate it. To guarantee the validity of the generated inputs, we adopt the conservative strategy [63] that constrains the transformation with both $L_0$ and $L_\\infty$.'"
+}
+```

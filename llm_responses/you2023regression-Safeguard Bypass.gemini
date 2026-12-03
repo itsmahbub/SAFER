@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper evaluates DRFuzz on models hardened with safeguards, specifically adversarial training using BIM and C&W (ADV:BIM and ADV:CW), and demonstrates successful bypasses by detecting thousands of fault-triggering inputs and regression faults on these defended models. However, DRFuzz was not specifically designed to bypass safeguards; its failure oracle (regression fault detection), mutation selection (MCMC guided by prediction differences and fidelity), and seed maintenance strategies are general-purpose regression testing mechanisms designed to detect behavioral differences between model versions across various evolution scenarios.",
+  "evidence": "Section IV-A2 (Page 7) describes the adversarial training scenario: 'Adversarial Training (denoted as ADV) is proposed to improve the robustness of a model against adversarial attacks... In particular, we adopted two widely-used adversarial input generation methods, i.e., BIM (Basic Iterative Method) [41] and C&W (Carlini & Wagner) [42]'. In Table IV (Page 8), under the 'ADV' scenario, DRFuzz demonstrates successful bypasses by finding 45,620 regression-fault-triggering inputs (#RFI), 13,545 regression faults (#RF), and 252,035 general faults (#GF)."
+}
+```

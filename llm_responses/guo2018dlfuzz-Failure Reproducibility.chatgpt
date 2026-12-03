@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz adds gradient-derived perturbations to model inputs and tests the resulting intermediate values. The paper does not specify whether those values are normalized, but it does not describe clipping or rounding them to the image format's valid range and precision. Its L2-distance threshold limits perturbation size for seed selection, not serialization effects. The paper also does not demonstrate that misclassifications persist after saving and reloading images.",
+  "evidence": "Section 3.2, Algorithm 1, p. 741: \"perturbation = processing(grads)\", \"x′ = xs + perturbation\", and \"c′ = dnn.predict(x′)\". Section 3.2, p. 741: DLFuzz limits the desired L2 distance for seed keeping to \"less than 0.02\" to ensure imperceptibility. Section 4.3, p. 742 reports checking that adversarial images had not changed identity, but does not report a save-and-reload classification test."
+}
+```

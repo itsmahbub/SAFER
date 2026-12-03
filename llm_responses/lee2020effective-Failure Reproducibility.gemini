@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed technique, ADAPT, mutates test cases by applying gradient ascent directly to continuous, floating-point input vectors in a normalized representation (enforcing only an L2-distance constraint between initial and mutated inputs within 0.05 on average). The paper does not enforce any input format constraints—such as clipping mutated values to valid pixel ranges or rounding them to discrete integer values—nor does it assess whether generated inputs or adversarial failures survive serialization to disk.",
+  "evidence": "In Section 2.1 (page 166), the input is defined as a continuous real-valued vector: 'Assume a t1-dimensional input vector I ∈ R^{t1×1} is given.' In Algorithm 1 and Algorithm 2 (pages 167 and 168), mutations are performed via gradient ascent without clipping or rounding: 'I' ← I' + λ · ∂(∑_{n∈N} Neuron(n, I'))/∂I''. The only constraint applied on mutated inputs is an L2-distance threshold: 'Constraint(I, I') is true if L2 distance between I and I' is less than a certain threshold' (Section 3, page 167) and 'All the techniques, including ADAPT, performed testing while maintaining the L2-distance between the initial and mutated inputs within 0.05 on average' (Section 4.1, page 170)."
+}
+```

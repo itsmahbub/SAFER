@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper reports failure counts and individual transcription errors, but does not analyze patterns among genuine ASR failures or link them to model weaknesses. Its more detailed diagnostic analysis concerns false positives caused by the TTS, text preprocessing, or ambiguous audio, rather than underlying causes of genuine ASR failures.",
+  "evidence": "Section IV-A, p. 647, gives individual examples: “DeepSpeech mistakenly transcribed ‘consulted’ to ‘controlled’” and “Wav2letter++ mistakenly transcribed ‘transport’ to ‘trains’.” Section IV-B, p. 648, analyzes 12 false positives from a sample of 395, including cases where “small syntactic difference[s]” and imperfect normalization cause false positives."
+}
+```

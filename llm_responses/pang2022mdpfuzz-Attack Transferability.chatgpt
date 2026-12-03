@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "MDPFuzz fuzzes several models, including two CARLA driving models, but the paper does not report applying failures found on one model to a separate model to measure transferability. The ACAS Xu repair experiment re-runs fuzzing after fine-tuning rather than testing transfer to an independently trained target.",
+  "evidence": "Section 7.1, p. 386: “we launch MDPFuzz to fuzz each MDP model (listed in Table 3) and detect crashes.” Section 7.4, p. 387: after fine-tuning ACAS Xu using crash-triggering sequences, “we re-run fuzz testing with the same settings as in Sec. 7.1 to assess our repairment.”"
+}
+```

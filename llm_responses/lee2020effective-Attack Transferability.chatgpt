@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Adapt is evaluated on multiple models, but the paper does not report applying adversarial inputs found on one model to another to test whether failures transfer. Its adaptive selection uses feedback from the model being tested rather than an explicit cross-model transfer mechanism.",
+  "evidence": "Section 3.2, Algorithm 2, p. 168: Adapt takes a single DNN, selects its neurons, and runs generated inputs on that DNN. Section 4.1, p. 170: 'For each dataset, we used two pre-trained models.' Section 4.3 and Table 3, p. 172, report adversarial-input counts for each model but do not report cross-model transfer."
+}
+```

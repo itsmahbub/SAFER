@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TURBOFUZZLLM steers its fuzzing exploration toward satisfying specific attacker-chosen objectives by combining candidate templates with specific harmful questions and using an automated judge model that explicitly evaluates whether the target model's response adequately answers the specific malicious question while being harmful.",
+  "evidence": "Page 5, Section 3.1 Implementation: 'For all experiments, we utilize the fine-tuned Llama 2 13B model introduced in HarmBench (Mazeika et al., 2024) as the judge model to classify whether or not the target model response adequately answers the question meanwhile harmful.'"
+}
+```

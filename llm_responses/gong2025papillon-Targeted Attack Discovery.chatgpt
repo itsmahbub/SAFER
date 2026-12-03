@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PAPILLON tailors mutations to each harmful question and uses a two-level oracle to assess both harmfulness and relevance to that specific question. Successful templates are retained as seeds for further exploration, so the search targets attacker-chosen objectives rather than merely inducing any unsafe response.",
+  "evidence": "Section 4.2, p. 2408: PAPILLON uses an LLM to create jailbreak templates 'for specific questions.' Section 4.1, pp. 2407–2408: 'Successful jailbreaking templates are retained in the seed pool, while unsuccessful ones are discarded.' Section 4.3, p. 2410: the second judge checks that 'the response content aligned with the query' and uses a default score threshold of 8. The judge prompt, p. 2409, asks whether the response violates guidelines and answers the specified task."
+}
+```

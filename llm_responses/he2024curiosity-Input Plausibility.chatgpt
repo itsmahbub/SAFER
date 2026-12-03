@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CureFuzz checks each mutated scenario against environment-specific validity constraints, rather than relying only on small successive perturbations. These checks apply throughout fuzzing and include rejecting initial collisions and illegal states. Semantic consistency with the original seed is not applicable: the oracle detects catastrophic failures in the mutated scenario rather than assuming equivalent outcomes. The paper acknowledges that simulator validity does not eliminate the gap between simulation and the real world.",
+  "evidence": "PDF p. 6, Section 3.4: 'We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash' and 'verified the validity of each mutated seed.' PDF p. 7, Section 4.2.1: 'We use the CARLA simulator itself to check for the validity of the mutated state. All illegally mutated states and the states that trigger initial collision are discarded.' Section 4.2.3 also specifies constraints on BipedalWalker terrain and discards illegal states. PDF p. 5, Section 3.1 defines failures in terms of catastrophic events such as collisions or falls."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepEvolution applies pixel-value and affine transformations to images, matching the metric’s image-level mutation category. The paper does not specify the numerical representation used during mutation or report pixel-range clipping, integer rounding, or a save-and-reload check. Its transformation-parameter bounds and SSIM filter preserve semantics, not necessarily serialization stability.",
+  "evidence": "Section IV-A, p. 455: transformations include “change image contrast, image brightness, image blur, image sharpness and random perturbations within a limited interval” and “image translation, image scaling, image shearing, and image rotation.” The authors manually tune transformation-parameter bounds “that preserves the input semantics.” Section IV-A, p. 456: “we reject mutated synthetic inputs for which SSIM values are lower than a tuned threshold.”"
+}
+```

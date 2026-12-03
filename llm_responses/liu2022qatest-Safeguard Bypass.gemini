@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper focuses on detecting functional bugs and robustness issues in standard QA systems using metamorphic testing. The tested systems (UnifiedQA, ALBERT, DrQA, and MARL) do not incorporate safeguards such as adversarial input detectors, safety alignment, or adversarial defenses, and the paper does not design for or demonstrate safeguard bypasses.",
+  "evidence": "Section 4.2.2 'QA systems' (page 8) lists the tested systems: 'UnifiedQA... ALBERT... DrQA... MARL', none of which are equipped with safeguards, and no safeguard bypass evaluation is conducted."
+}
+```

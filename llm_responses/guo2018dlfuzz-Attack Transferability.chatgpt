@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz generates failures against a particular model and evaluates it on six models, but the paper does not report testing inputs discovered on one model for failure on another. Retraining three models with adversarial images is not a demonstrated cross-model transfer test.",
+  "evidence": "Section 3.1, p. 740: “the DNN is a particular convolutional neural network (CNN) under test” and an input is treated as adversarial when the original and mutated inputs receive different labels from that CNN. Section 4.2, p. 742: “we incorporated 114 adversarial images into the training set of three CNNs on MNIST and retrained them trying to increase their accuracy.”"
+}
+```

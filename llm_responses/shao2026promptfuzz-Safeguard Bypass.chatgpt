@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PromptFuzz is designed to find prompt-injection bypasses against defended LLMs. It uses attack success across defense mechanisms to rank seeds and mutators, guide mutation, and retain successful prompts. The evaluation demonstrates bypasses of prompt-based defenses and of a model fine-tuned for injection robustness.",
+  "evidence": "Section III-A, p. 2730: the attacker aims to generate injections that 'succeed across diverse defense mechanisms'; successful mutants and mutator weights guide later mutation. Section III-B, p. 2731: mutants are evaluated against validation defenses and ranked by attack success rate. Section IV-B, p. 2734: PromptFuzz achieves a 64.9% bestASR for message extraction on GPT-3.5-turbo, 'indicating its effectiveness in generating prompts that bypass defenses and extract sensitive information.' Section VI-A, p. 2739: against the fine-tuned model, PromptFuzz 'still achieves over 40% coverage and over 10% bestASR for both tasks.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DeepEvolution evolves transformation parameters rather than repeatedly mutating generated images. It checks generated inputs against their original inputs using an SSIM threshold, bounds transformation parameters, and limits affine transformations to reduce unrealistic outputs. These measures address semantic consistency and naturalness across iterations, although SSIM is only a proxy for semantic equivalence.",
+  "evidence": "Section III, p. 455: 'Instead of searching in the space of inputs of a model, DeepEvolution explores the space of transformations.' Section IV-A, pp. 455–456: 'To verify that generated inputs remain semantically equivalent to the original inputs, we compute a Structural Similarity Index (SSIM)' and 'reject mutated synthetic inputs for which SSIM values are lower than a tuned threshold.' Section IV-A, p. 455: applying multiple affine transformations would increase the chances of generating 'meaningless images, i.e., images that don’t occur in real-world situations.' Section VI, p. 458: the authors manually checked a sample of generated images and 'found them to be correct.'"
+}
+```

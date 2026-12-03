@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The proposed approach (semSensFuzz / semImFuzz) enforces semantic consistency by coordinating mutations between the sensor readings and their ground-truth interpretations (e.g., updating the per-pixel semantic annotation whenever an object is added or keeping the interpretation unchanged when recoloring an object). It also actively enforces naturalness ('conformity') through explicit preconditions and conformity checks, including matching scene vanishing points to preserve perspective, verifying that the entity's bounding box is placed feasibly on the road, matching median brightness in HSV color space, and selecting isolated entities from real-world data sets.",
+  "evidence": "In Section 3.1 and 3.2 (pages 4–5), the authors define a semantic mutation as transforming a test case t = (r, interp) into t' = (delta_r(r), delta_interp(interp)), ensuring that 'mutated sensor readings continue to conform to the constraints of the real world' and that mutations are crafted 'for the interpretation and then propagate to the sensor domain'. In Section 4.3.1 (page 7), semImFuzz 'checks if adding that entity to t would result in a conforming test by checking for compatible perspective, semantics, and lighting between the entity and t', verifying vanishing points via Hough lines, checking if 'the lower left corner of the entity's bounding box is on the road', and ensuring the entity's median brightness is within 5 units (~2%) of the target area."
+}
+```

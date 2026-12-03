@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "AutoFuzz explicitly enforces all domain and format constraints during mutation and test generation. In both genetic mutation and gradient-guided perturbation, values are clipped to their allowable minimum and maximum boundary values (`xmin`, `xmax`), discrete variables are explicitly rounded after continuous perturbation, and mutations are checked and projected back to satisfy grammar constraints via linear regression before execution in the simulator.",
+  "evidence": "Page 7, Section 5 (Implementation Details), 'Crossover & Mutation' states: 'Polynomial Mutation is applied to each discrete and continuous variable [52]. For discrete variables, we treat the value as continuous during the mutation and round later. We clip the values at specified boundary values.' Additionally, in Algorithm 1 and Section 5 (Step-III), the algorithm explicitly clips values to allowable domains (Line 10: `x' = clip(x', xmin, xmax)`) and enforces grammar constraints via linear regression projection (Lines 12–14)."
+}
+```

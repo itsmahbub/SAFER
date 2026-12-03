@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper fine-tunes ACAS Xu using labeled crash-triggering scenarios to improve collision avoidance, then finds 55 faults in the repaired model. This demonstrates failures despite a safety-oriented repair. CureFuzz's oracle and exploration strategy target crashes and scenario novelty generally, rather than specifically targeting bypass of the repair.",
+  "evidence": "PDF page 10, Section 5, RQ3: The authors 'repair the DNN-based SDM for ACAS Xu with further fine-tuning' and 'manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions.' They then report: 'For the repaired ACAS Xu, 55 faults and 4 distinct types of crash-triggering scenarios are detected.' PDF page 5, Section 3.2: Seeds are selected based on novelty or higher crash probability."
+}
+```

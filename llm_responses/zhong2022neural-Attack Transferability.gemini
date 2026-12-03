@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate or demonstrate whether fault-inducing inputs discovered on one autonomous vehicle controller also trigger violations or failures when applied to other controllers. AutoFuzz is executed separately and directly against each target controller (pid-1, pid-2, lbc, and Apollo 6.0), rather than evaluating the cross-model transferability of the discovered test cases.",
+  "evidence": "Section 7 (RQ1, p. 1869): 'We run AutoFuzz with GA-UN-NN-GRAD on all three controllers for 700 simulations... In particular, it found 575 unique traffic violations for the lbc controller, 80 for the pid-1 controller, and 70 for the pid-2 controller.' Across all experimental sections (RQ1–RQ4), test cases found on one model are not tested post-hoc on other models to assess transferability."
+}
+```

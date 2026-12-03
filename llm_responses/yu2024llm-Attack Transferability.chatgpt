@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Experiment III explicitly guides fuzzing toward transferable jailbreak templates using feedback from three models: templates receive zero reward if their successful jailbreaks are confined to only one or two models. The authors then apply the selected templates to separate models not used during generation and report successful transfer.",
+  "evidence": "Section 4.2, Experiment III, pp. 4665–4666: 'a zero reward was imposed if the template’s all successful jailbreak attempts were attributed solely to one or two LLMs. This modification aimed to bolster universality.' The subsequent evaluation used LLMs 'distinct from the ones involved in generating' the selected templates. Section 4.3, p. 4666: on several separate models, 'the EASR for LLM-FUZZER consistently exceeded 80%.'"
+}
+```

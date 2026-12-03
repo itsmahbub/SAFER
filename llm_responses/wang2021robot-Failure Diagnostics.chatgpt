@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The evaluation characterizes adversarial test cases by their loss-gradient-based FOL values and compares failures across test-generation methods and datasets. This reveals patterns in robustness, but it does not verify an underlying cause of the failures, such as a training-data problem or reliance on a particular feature.",
+  "evidence": "Section IV-B, RQ1, p. 306: 'the adversarial examples of a more robust model have smaller FOL values.' Section IV-B, RQ2, p. 307: robustness against test cases from different testing algorithms 'drops noticeably (which is especially the case for CIFAR10)' compared with the attack-based evaluation."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The method seeks prediction inconsistencies across diverse input transformations, rather than a specified target output or a security-violating behavior. Its erroneous-property guidance steers testing toward transformations not yet found to trigger errors, but it does not target an attacker-chosen label.",
+  "evidence": "Section 2.1, Definition 2, p. 1607: a transformation triggers a mis-prediction when “the DNN has different predictions for x and t(x).” Section 7.3, p. 1613: “we always select transformations whose associated input properties have not been deemed erroneous,” so testing is “forced to gradually find more EPs rather than ETIs.”"
+}
+```

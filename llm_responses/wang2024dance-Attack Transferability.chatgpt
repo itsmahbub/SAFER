@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper tests ScenarioFuzz on multiple ADS systems but does not report replaying a fault-inducing scenario discovered on one system against another to check whether the failure transfers. The scenario evaluation model's generalization across data from different systems is not a demonstration of failure transfer.",
+  "evidence": "Section 4.2.4, p. 1094: “we conducted tests on six ADS systems” and “Each system underwent five testing iterations.” Section 4.2.2, pp. 1092–1093, evaluates the scenario evaluation model's “accuracy and generalization of seed filtering capabilities across different testing systems” using held-out data. Section 3.8, p. 1091, describes replaying test sequences to trace bugs, but does not describe replay on other systems."
+}
+```

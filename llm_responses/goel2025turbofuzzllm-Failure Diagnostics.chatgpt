@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper reports jailbreak success rates, template generalizability, and attack-component ablations, but does not analyze patterns in the discovered failures or model internals to explain them. It also tests adversarial fine-tuning as a defense, without tracing failures to an underlying model weakness. The mutation ablations measure the fuzzing method’s performance rather than diagnose the discovered failures.",
+  "evidence": "Section 3.3, p. 528: “refusal suppression and transfer mutation significantly impact the attack performance”; the top template achieved “69–91% ASR” on unseen questions. Section 3.4, p. 529: successful attack prompts were paired with safe responses for fine-tuning, after which attacking the model became “much more difficult.”"
+}
+```

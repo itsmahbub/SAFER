@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "HDTest performs mutations directly on raw input values (image pixels) through strategies such as adding Gaussian noise, random noise, and shifting pixel locations. However, the paper does not specify or enforce format constraints such as rounding pixel values to integer precision or clipping them to the valid range [0, 255] after adding noise, nor does it evaluate whether failures persist after disk serialization and reloading.",
+  "evidence": "Section IV (p. 4) and Table I describe the mutations applied directly to the image pixels: 'The first two strategies, gauss and rand add Gaussian and random noise onto the image... shift does not modify the pixels’ values of the image, but just rearranges the pixel locations.' The paper only enforces an $L_2$ perturbation distance threshold ('we set a threshold for the distance metric during fuzzing (e.g., $L_2 < 1$)') without mentioning integer rounding or valid pixel range clipping constraints."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate systems equipped with specific safety defenses or safeguards (such as adversarial training, input detectors, or safety filters), nor does it design the fuzzer to bypass safeguards or demonstrate any safeguard bypasses.",
+  "evidence": "Section 4.1 'ADS Types Studied' (page 7) details the evaluated systems: 'Our study encompasses a range of ADS types: Autoware, LAV, Transfuser, and NEAT. Additionally, we evaluate a distinct ADS kind, termed Autopilots... Basic agent and Behavior agent'. None of these targets include defensive safeguards against adversarial attacks or unsafe inputs."
+}
+```

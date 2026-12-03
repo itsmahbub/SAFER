@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TensorFuzz guides mutations using activation coverage and reports inputs satisfying user-defined properties. Its demonstrated objectives include numerical errors and disagreements between model versions, rather than attacker-chosen outputs or broader security-violating behavior. Although arbitrary objectives are supported, the paper does not demonstrate a targeted attack objective.",
+  "evidence": "Section 5, p. 5: 'we allow for arbitrary user-defined goals' and the objective function 'flags inputs that caused the objective to be satisfied.' Section 4, p. 5: 'the mutated input will be added to the corpus if it exercises new coverage.' Section 6, p. 7: 'We focus on finding inputs that result in not-a-number (NaN) values' and the fuzzer generated 'disagreements' between original and quantized models."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate attack transferability across models. The coverage-guided testing experiments generate and evaluate adversarial samples separately on individual models (MNIST-LSTM and MNIST-GRU) without testing whether failures discovered on one model carry over to another.",
+  "evidence": "Section 6.5 (Page 485), in 'RQ4. Coverage-guided Testing', the authors evaluate test generation independently for MNIST-LSTM and MNIST-GRU, reporting coverage and unique crashes per model in Table 6 without evaluating cross-model transfer: 'Table 6 summarizes the obtained coverage results for different coverage criteria and the unique adversarial samples detected with the testing tools.'"
+}
+```

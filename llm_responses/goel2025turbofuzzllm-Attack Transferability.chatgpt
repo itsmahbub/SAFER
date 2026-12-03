@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper reuses templates learned against Gemma 7B on a separate, adversarially fine-tuned version of that model and reports a 35% attack success rate. The fuzzing design does not explicitly target cross-model transferability. This evidence is limited to a related fine-tuned model and templates combined with unseen questions, rather than transfer to an independently trained model.",
+  "evidence": "Section 3.4 and Table 6, p. 529: “Templates learnt with TURBOFUZZLLM in RQ1 (Table 1) evaluated on 100 harmful questions from JailBreakBench ... for attacking Gemma 7B before and after fine tuning.” Table 6 reports ASR of 100% on the original model and 35% on the fine-tuned model. Section 2.1.1, p. 525, describes Transfer Mutation as transferring a series of mutations between templates, not between models."
+}
+```

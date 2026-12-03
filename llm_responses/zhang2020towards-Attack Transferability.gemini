@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper does not design KuK with explicit mechanisms to discover transferable failures (the genetic algorithm optimizes PCS and VRO on a single model under test M and its dropout variant Md). However, it demonstrates cross-model transferability post-hoc in Section 5.2 by evaluating the generated test inputs against independently retrained target models (defensive distillation and label smoothing), explicitly evaluating this as a transfer attack scenario and analyzing the transferability of the uncommon samples.",
+  "evidence": "Section 5.2, Page 11: 'For other defense techniques, the reduction in success rate appears smaller than that of binary classifier and mutation-based detection. For example, the success rates drop to 78.3% and 76.2% for defensive distillation and label smoothing on NIN. The reason is that a new model is retrained with these defense techniques, while the attacks are generated regarding to the original one, making it a more challenging transfer attack scenario... However, it still can be seen from the results that the uncommon data reveal stronger transferability.'"
+}
+```

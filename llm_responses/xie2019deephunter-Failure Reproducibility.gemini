@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepHunter performs mutations directly on raw input values via pixel value transformations (contrast, brightness, blur, noise) and affine transformations (translation, scaling, shearing, rotation). While it constrains the magnitude of pixel perturbations using $L_0$ and $L_\\infty$ metrics relative to a reference image, it does not explicitly enforce format constraints such as rounding pixel values to integer precision or clipping pixel intensities to the valid $[0, 255]$ range, nor does it discuss or demonstrate test failure persistence after serialization and reloading from disk.",
+  "evidence": "Section 3.2.2, page 5-6: 'To increase the changeability of mutation, we select eight image transformations of two categories: Pixel Value transformation P: image contrast, image brightness, image blur, and image noise. Affine transformation G: image translation, image scaling, image shearing, and image rotation. Intuitively, Pixel Value transformation changes the pixel values while Affine transformation (AF) moves the pixels of the image.' and Equation 1 (page 6): 'f(s, s') = { L_\\infty(s, s') \\le 255, if L_0(s, s') < \\alpha \\times size(s); L_\\infty(s, s') < \\beta \\times 255, otherwise}'."
+}
+```

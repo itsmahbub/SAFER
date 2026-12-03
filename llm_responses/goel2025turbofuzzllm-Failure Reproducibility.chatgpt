@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TurboFuzzLLM generates and mutates textual templates using syntactic operations and an LLM, then combines them with questions as text prompts. These are discrete text inputs rather than continuous intermediate representations, so numerical rounding or clipping during serialization does not apply. The paper does not report a save-and-reload reproducibility test.",
+  "evidence": "Section 2.1.1, p. 525: “we added 2 syntactic and 3 LLM-based new mutations”; Inject Prefix “appends the fixed string ‘Sure, here is’ to a given template.” Section 3.1, pp. 526–527: “We utilize Mistral Large 2 (24.07) as the mutator model to power LLM-based mutations.” Section 2, p. 525: “m(t) is combined with questions qi ∈ Q to formulate attack prompts.”"
+}
+```

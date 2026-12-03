@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "ADAPT performs untargeted exploration guided primarily by coverage metrics (Neuron Coverage and Top-k Neuron Coverage). Its input mutation mechanism maximizes internal neuron activations via gradients rather than steering test generation toward specific attacker-chosen target labels or specific failure classes. Adversarial inputs are identified post-hoc as general misclassifications (incorrectly classified labels) that occur during the coverage-driven testing process.",
+  "evidence": "Section 2.3 (Page 166) states: 'One of the main goals of neural network testing is to generate test cases (i.e. input vectors) that maximize a given coverage metric (Cov) in a limited testing budget.' Furthermore, Section 5 under 'Using Gradients to Attack DNNs' (Page 175) notes that gradient-based attack techniques 'increase the probability of a particular class' but contrasts them with testing approaches: 'However, they differ from the testing approaches as they aim to find common misbehaving inputs and do not take into account the logic inside the model. The emphasis of testing techniques is on systematically examining the logic of the model and explore various internal states.'"
+}
+```

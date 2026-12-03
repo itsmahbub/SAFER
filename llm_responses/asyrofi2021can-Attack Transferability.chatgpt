@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not demonstrate that failures discovered on one model transfer to a separate target model. It uses multiple ASR systems as a differential oracle and evaluates each target separately. Its comparison of static and evolved CrossASR++ measures improved failure discovery, not cross-model transfer of discovered failures.",
+  "evidence": "Section II-A, p. 675: “The generated audio file is then fed to all ASR systems inside CrossASR++ ... The tool cross-references the outputs of these ASR systems.” Section III-C, RQ2, p. 677: “We record the number of failed test cases found by the static and the evolved CrossASR++ in 4 ASR systems when each of them is used as the SUT.”"
+}
+```

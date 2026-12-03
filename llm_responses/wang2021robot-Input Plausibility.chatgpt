@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "FOL-Fuzz treats a changed prediction as an adversarial example and constrains each accepted mutant to an ε-neighborhood of its current seed. However, accepted mutants can themselves become seeds, and the distance check is then relative to that new seed, not the original input. Perturbations can therefore accumulate across iterations; the paper does not describe an additional semantic or realism validation to prevent drift.",
+  "evidence": "Section III-E, Algorithm 3, p. 305: the algorithm obtains x = s_list.pop(), calculates dis = Dist(x', x), and adds x' to s_list when dis ≤ ε and an FOL condition is met. It adds x' to fuzz_result when its predicted label differs from f(x). Section III-C, p. 304, states that the loss of a generated test case uses the seed's ground-truth label."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate whether error-triggering inputs (ETIs) generated on one DNN transfer to trigger mis-predictions on other separate target models. Testing and fine-tuning are conducted individually on each evaluated model.",
+  "evidence": "Section 7.1.1 (Setup) states: 'For each tested DNN, we first prepare N different transformations that can trigger mis-predictions and record the #ETIs.' Testing and repairing experiments in Sections 7 and 8 are conducted and evaluated separately on each individual model without evaluating cross-model transferability of the discovered inputs."
+}
+```

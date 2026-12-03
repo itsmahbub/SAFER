@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The evaluated fuzzer searches for classification-robustness violations: any prediction different from the reference label counts. Its gradient mutation maximizes classification loss, and feedback rewards coverage gains or property violations. Although the framework supports general linear output inequalities, the paper does not explicitly describe targeting an attacker-chosen label or other specific attack objective.",
+  "evidence": "Section 4.4, p. 1327: “in our experiments the evaluated property is top-1 (classification) robustness, flagging v_b = 1 when arg max_c ŷ_b,c ≠ y^(b).” Section 4.3, p. 1326: “L is the adversarial objective (cross-entropy when a label y^(b) is available, output variance otherwise).” Section 4.4, p. 1327: “Per-sample energies ... weight violations ... higher than coverage gains.”"
+}
+```

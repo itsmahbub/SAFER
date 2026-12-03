@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepXplore steers its search toward prediction differences between models and higher neuron coverage, not a predefined attacker-chosen output or security-violation class. Although it reports malware samples classified as benign, these are examples of errors found rather than an explicitly targeted search objective.",
+  "evidence": "Section 4.2, p. 7, states that the goal is to modify a seed so that it 'will be classified differently by at least one of the n DNNs.' Algorithm 1 adds a test when the models predict differently. Section 7, p. 11, Table 3 reports sample malware inputs that classifiers 'incorrectly mark as benign.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "MDPFuzz steers exploration toward safety-violating states, such as collisions and falls, using lower cumulative rewards and state-sequence novelty as feedback. Its oracles detect these broad failure classes rather than a specific attacker-chosen action or output.",
+  "evidence": "Section 5.3, p. 384: \"A low cumulative reward suggests a high risk of catastrophic failures. MDPFuzz prioritizes mutated initial states that can reduce the cumulative rewards.\" Section 6, Testing Oracles, p. 385: \"For RL and IL models in CARLA, we examine whether the model-controlled vehicle collides with other vehicles or buildings\"; for BipedalWalker, the oracle checks whether the walking agent falls."
+}
+```

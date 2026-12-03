@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper demonstrates that mutations can still trigger mis-predictions after error-triggering-input-based fine-tuning, a repair procedure derived from adversarial/robust training. However, its exploration strategy selects previously unexplored erroneous properties rather than specifically targeting or using feedback from the fine-tuning safeguard. The post-repair results are measured using random mutations, not a safeguard-bypass-specific fuzzing strategy.",
+  "evidence": "Section 2.3, p. 1607: “The basis of fine-tuning is adapted from the adversarial/robust training.” Section 7.3, p. 1613: “we always select transformations whose associated input properties have not been deemed erroneous.” Sections 8.2.1 and 8.3, p. 1614: RASR is “the success rate of generating ETIs with random mutations”; after standard fine-tuning, the maximal RASR increases in 7 of 8 cases and reaches 100% for Inception and EfficientNet."
+}
+```

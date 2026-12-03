@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper empirically characterizes jailbreak cases using model-internal signals: GCG attack queries separate from rejected queries in later hidden-state clusters, and attack-containing test suites show different neuron coverage from normal suites. This provides partial diagnostic insight, but the paper does not establish an underlying cause of the failures. Its coverage-guided generation experiment reports successful-case counts without separately diagnosing those generated cases.",
+  "evidence": "Section III-A, pp. 732–733: GCG attack queries were compared using hidden states; 'rejected and attack queries are clustered together, but they gradually separate as the model processes through more blocks.' Section IV-B, p. 736: 'we observe significant coverage differences between normal (SN) and abnormal outputs (SNJ) in well-aligned models.' Section V-C, p. 740 reports successful jailbreak counts for coverage-guided generation."
+}
+```

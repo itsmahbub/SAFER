@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes discovered Coop Navi failures by plotting agent positions and comparing their distribution across testing methods. This provides partial insight into the input-space properties of crash-triggering scenarios, but it does not link those failures to an underlying model vulnerability. The ACAS Xu repair experiment also uses manually inspected failures, without reporting their root causes.",
+  "evidence": "Section 5, RQ1, PDF pages 8–9 and Figure 2: “G-Model tends to find the crashes that the agents are positioned around the boundary of the valid input. In contrast, CureFuzz covers more spread positions.” Section 5, RQ3, PDF page 10: the authors “manually inspect these crash-triggering scenarios to identify the optimal actions to avoid collisions” before fine-tuning ACAS Xu."
+}
+```

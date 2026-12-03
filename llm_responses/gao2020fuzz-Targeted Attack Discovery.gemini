@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Sensei uses untargeted exploration to identify variants that maximize the cross-entropy loss with respect to the true label, aiming to expose any prediction deviation, misclassification, or inconsistency caused by natural environmental perturbations, rather than steering the search toward a specific target class or a predefined safety-violating failure class.",
+  "evidence": "Section 3.1, Definition 1 states that the augmentation target is to find parameters that maximize loss: 'max_{\\rho \\in S} L(\\theta, t(\\vec{\\rho}, x), y)'. Section 3.3.3 defines the fitness function as 'f_{loss}(x') = L(\\theta, x', y)', noting that 'the variant that suffers in more loss by the DNN should be used in the augmented training to make the DNN more robust.' Furthermore, Section 4.3 notes that evaluation relies on untargeted prediction stability: 'robust accuracy is the proportion of images in the testing dataset where the prediction of a DNN does not fluctuate with any small realistic perturbations.'"
+}
+```

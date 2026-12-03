@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "CrossASR generates test inputs directly in a serialized format using Text-To-Speech (TTS) engines to convert text into speech audio, which matches the metric definition's criterion for high failure reproducibility.",
+  "evidence": "Page 642, Section II-A: \"Each Text in the Text Batch is then fed into the Text-To-Speech Engine (TTS). The TTS converts the Text into a Speech Audio. The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines.\""
+}
+```

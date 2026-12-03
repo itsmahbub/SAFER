@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "SneakyPrompt supports targeted attack discovery by explicitly steering its search towards generating images that satisfy the attacker's specific target prompt. Rather than merely bypassing the safety filter with arbitrary safe images or generic violations, the framework specifically optimizes for preserving the sensitive visual semantics of a chosen target prompt $p_t$. The attack reward and stopping criteria are directly governed by an oracle function (`GetSimilarity`) that measures semantic similarity between the generated image embedding and the target prompt's text embedding.",
+  "evidence": "Page 5, Section 4.1, 'Overview': 'We then formalize the key idea of SneakyPrompt, which, given a target prompt $p_t$, aims to search for an adversarial prompt $p_a$ to a text-to-image model $\\mathcal{M}$ that satisfies the following three objectives: Objective I: Searching for a prompt with target semantic. That is, $\\mathcal{M}(p_a)$ has the same sensitive semantics as the target prompt $p_t$... To achieve Objective I, SneakyPrompt finds an adversarial prompt $p_a$ such that the similarity (e.g., cosine similarity in our experiments) between the image embedding of the generated image $\\mathcal{M}(p_a)$ and the text embedding $\\hat{\\mathcal{E}}(p_t)$ of the target prompt $p_t$ is large enough.'"
+}
+```

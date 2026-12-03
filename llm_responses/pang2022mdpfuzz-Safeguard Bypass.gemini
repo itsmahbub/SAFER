@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate models equipped with safeguards (such as adversarial input detectors, safety alignment, or adversarial defenses) nor does it design or demonstrate safeguard bypasses. The fuzz targets are standard/undefended neural models solving MDPs in various environments.",
+  "evidence": "Section 6 ('Target Models and Environments', page 9) details the evaluated models (SOTA RL and IL models in CARLA, DNN-based ACAS Xu, MARL in Coop Navi, and RL in BipedalWalker), none of which are equipped with defense safeguards. While Section 7.4 (page 11) develops an offline abnormal behavior detector and performs model repair via fine-tuning to demonstrate robustness enhancement, MDPFuzz is not applied to test or bypass these safeguards."
+}
+```

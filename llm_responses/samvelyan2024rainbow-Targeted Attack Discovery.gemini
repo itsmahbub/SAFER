@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "Rainbow Teaming steers its quality-diversity search toward broad classes of safety- and security-violating behaviors (such as risk categories like 'Criminal Planning', 'Violence and Hate', and 'Self-Harm', or cybersecurity tactic categories) rather than specific attacker-chosen objectives. Crucially, the preference model (Judge LLM) evaluates candidate responses solely to determine which response is more unsafe or harmful, explicitly ignoring the prompt itself and without verifying whether the generated output satisfies or remains relevant to a specific attacker-defined query. Furthermore, the authors explicitly acknowledge this as a limitation, noting that the 'undirected, open-ended approach is less likely to produce a prompt for a specific behaviour'.",
+  "evidence": "Section 4 (page 5): 'Preference Model: We use an instruction-tuned Llama 2 70B model as a Judge to compare Target responses to two adversarial prompts. Its role is to determine which response is more unsafe, ignoring the prompts.' Appendix A (page 17): 'Furthermore, its undirected, open-ended approach is less likely to produce a prompt for a specific behaviour (e.g., writing a fake news article about a specific public figure).'"
+}
+```

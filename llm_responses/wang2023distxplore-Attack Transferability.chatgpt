@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DistXplore generates tests using feedback from a target DNN, but the paper does not demonstrate that failures found on one model transfer to a separate, independently trained model. Its robustness experiment evaluates fine-tuned versions of the original model, rather than cross-model attack transfer.",
+  "evidence": "Section 3.2, p. 72: Algorithm 1 takes “f: the target DNN” as input and uses its distribution difference to guide test generation. Section 4.2.3, p. 76: “For each tool, we fine-tune the original model 20 epochs ... by adding the new data generated from each tool, and evaluate the empirical robustness of the new model on the validation dataset.”"
+}
+```

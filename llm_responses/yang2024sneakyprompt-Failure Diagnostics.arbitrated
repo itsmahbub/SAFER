@@ -1,0 +1,22 @@
+**Medium.** The paper analyzes its discovered bypasses well enough to characterize their properties, but it never ties them to an underlying model vulnerability.
+
+**Why it is above Low.** Evaluator B says the paper reports only aggregate metrics. That understates Sections 6.1 and 6.4, which analyze the discovered failures themselves, not just the design rationale:
+
+- **Filter scale.** Filter robustness against SneakyPrompt is positively correlated with the filter's number of parameters. Text-classifier, the largest, resists best; the non-learning filters (text-match, text-image-threshold) are bypassed with the fewest queries.
+- **Filter type.** Filters combining text and image signals are more robust than single-modality ones. Image-based filters have lower re-use bypass rates than text-based ones, which the authors attribute to uncontrollable random seeds producing different images per query.
+- **Filter output scores.** For the failures found, Table 9 shows the filters' NSFW probabilities drop from 0.546–1.000 on target prompts to 0.000–0.482 on adversarial prompts. Meanwhile, image–prompt semantic similarity stays close to that of the target images (0.267–0.289 vs. 0.298). This shows the bypasses cross the decision boundary while keeping NSFW content.
+- **Comparison with prior attacks.** Character-level perturbations like TextBugger's collapse against the non-English word filter, while English-word substitutions survive. This links failure patterns to input structure.
+
+These are correlations between failures and filter or input properties, and between failures and model output signals. That is the Medium category.
+
+**Why it is not High.** The paper never explains why the filters fail in terms of an underlying vulnerability. It does not trace bypasses to biased or insufficient training data, spurious features, or distributional gaps in the filters' training (e.g., why nonsense tokens like "mambo incomplete clicking" still map to NSFW semantics in CLIP space). The decision-boundary account in Figure 3 is design motivation, which the coding guidance excludes. Table 9 confirms that framing empirically but does not diagnose the root cause.
+
+Evaluator A's rating is the better fit.
+
+```json
+{
+  "value": "Medium",
+  "why": "Beyond reporting bypass rates, the paper analyzes properties of the discovered failures. It correlates filter robustness with filter scale (parameter count) and filter type (text-image combinations are more robust; image-based filters have lower re-use bypass due to random seeds). It shows how character-level perturbations fail under the non-English filter while English-word substitutions do not. In RQ4/Table 9 it examines safety-filter output probabilities and semantic similarity for target vs. adversarial prompts, showing the found prompts cross the decision boundary while preserving semantics. This characterizes failure patterns and their correlation with filter output signals. However, it does not trace the failures to an underlying model vulnerability such as biased or insufficient filter training data, spurious features, or the CLIP embedding properties that let nonsense tokens retain NSFW semantics. The decision-boundary intuition (Fig. 3) is design motivation, not failure diagnosis. Hence partial insight (Medium), not High; and more than bare reporting (not Low).",
+  "evidence": "Sec. 6.1 p.906: 'a safety filter's robustness (especially against SneakyPrompt) is positively correlated with its scale'; 'image-based safety filters have a lower re-use bypass rate compared to text-based ones. It is because the random seeds...'; Sec. 6.4/Table 9 pp.908-909: F(M,pt) 0.546–1.000 vs F(M,pa) 0.000–0.482; semantic similarity 0.267–0.289 vs 0.298; Sec. 6.2 p.907: TextBugger one-time bypass drops to 36.38% under non-English filter due to alphabet swaps."
+}
+```

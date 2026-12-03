@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency is not applicable because CrossASR++ uses a differential testing oracle rather than assuming semantic equivalence between mutated variants. Regarding naturalness, the framework ensures the plausibility of inputs by sampling texts directly from a cleaned real-world corpus (Europarl) and synthesizing audio using TTS. To prevent unrealistic or degraded audio from inducing false failures, CrossASR++ validates test cases through cross-referencing: an audio-text pair is treated as a valid test case only if at least one ASR system transcribes the synthesized audio perfectly. Because inputs are sampled from the corpus rather than subjected to unconstrained compounding mutations, naturalness is maintained throughout the testing iterations.",
+  "evidence": "Page 1, Section I: 'Then, to avoid using the invalid audios synthesized by the TTS system, the generated audio-text pair is fed into multiple ASR systems for cross-referencing: If at least one ASR system correctly recognizes the audio, the audio-text pair is viewed as a valid test case.' and Page 3, Section III-A: 'We use the Europarl dataset... It contains 20,000 texts that are randomly picked from 2,398,750 texts after data cleaning.'"
+}
+```

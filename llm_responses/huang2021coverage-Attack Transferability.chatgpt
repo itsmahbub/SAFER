@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not demonstrate that failures discovered by fuzzing one model also occur on another. It compares the robustness of multiple models using their respective test suites, but does not report cross-model reuse of discovered adversarial samples or a transfer rate.",
+  "evidence": "Section VI, Algorithm 1, p. 6, specifies a single input model: 'φ: RNN to be tested'. Section VII-C1, p. 10, compares models by their own test suites: 'For a set of trained models, we pursue the model, the test suite of which contains less amount of adversarial samples and unique adversarial samples.'"
+}
+```

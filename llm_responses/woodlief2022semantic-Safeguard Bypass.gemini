@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test against systems equipped with safeguards (such as adversarial defenses, adversarial training, or input detectors), nor does it design for or demonstrate safeguard bypasses. The evaluated systems are standard semantic segmentation models from the Cityscapes leaderboard.",
+  "evidence": "Page 9, Section 6.1 'SUTs': 'To assess semImFuzz, we evaluate it on five highly competitive perception systems submitted to the Cityscapes benchmark for the \"Pixel-Level Semantic Labeling Task\" [7]. These SUTs were the five highest performing SUTs for which code and pre-trained models were publicly available.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TESTRNN explicitly enforces both semantic consistency and naturalness across fuzzing iterations. To prevent cumulative distortion across iterative mutations, TESTRNN maintains an `orig` mapping that traces each mutated test case back to its initial seed origin, constraining the oracle radius relative to that original seed (`||orig(x) - x'||_2 <= roracle`). Furthermore, the framework applies domain-specific, semantics-preserving mutation operators designed to maintain validity and naturalness: for text, it uses EDA operators (synonym replacement, insertion, swap, deletion) where text meanings are preserved; for chemical data, it uses RDKit to enumerate SMILES strings that represent the identical molecular structure; and for continuous inputs, perturbations are strictly bounded by norm-balls centered around original seeds.",
+  "evidence": "Section VI (page 6) states: \"It keeps the traceability of test cases via a mapping orig that maps each test case generated back to its seed origin,\" and Algorithm 1 (page 6, Line 9) checks: \"if ||orig(x) - x'||_2 <= roracle and phi(x) != phi(x') then\". Section VII-A3 and VII-A4 (page 9) explain that for text, EDA ensures \"the text meanings are reserved in all mutations\" and for SMILES strings, mutations \"change the SMILES string without affecting the molecular structure it represents\"."
+}
+```

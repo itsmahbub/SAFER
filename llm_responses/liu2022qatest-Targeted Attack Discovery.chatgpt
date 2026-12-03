@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "QATest searches for inconsistencies between answers to semantically equivalent questions. Its seed guidance promotes question diversity and authenticity, rather than a specified attacker-chosen output or a safety- or security-violation class.",
+  "evidence": "PDF page 5, Section 3.2.1, Definition 3.1: “A mutant q′ ∈ T(q) is regarded as a bug case of M if M(q′) ≠ M(q).” PDF page 6, Section 3.3: N-Gram guidance selects questions that increase the richness of the seed set, while perplexity priority is used to ensure generated questions have “good authenticity and rationality.”"
+}
+```

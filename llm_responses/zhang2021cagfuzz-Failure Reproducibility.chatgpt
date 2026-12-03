@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CAGFuzz synthesizes adversarial images using a CycleGAN-based generator. Its cycle-consistency and deep-feature similarity constraints control similarity, not serialized pixel range or integer precision. The paper does not specify clipping, rounding, or direct generation in a serialized image format, nor does it demonstrate that failures persist after saving and reloading. Thus, reproducibility after serialization is not established.",
+  "evidence": "Section 3.2.2, p. 4636: “We combine the two generators with the opposite functions into our AEG” and “We choose the reconstructed examples as the adversarial examples.” Section 3.1, p. 4634: “If the cosine similarity between the two deep features is more than 0.9, we assume that the adversarial example is consistent with the original example in deep features and can be saved.” Algorithm 1, p. 4635, feeds AEG-generated data to the DNN and adds qualifying examples to the processing pool without specifying serialization or reloading."
+}
+```

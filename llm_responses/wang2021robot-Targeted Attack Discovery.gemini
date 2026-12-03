@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "RobOT performs untargeted exploration aimed solely at causing misclassification (prediction deviation). In its fuzzing optimization objective and test case collection criteria, it seeks to reduce the probability of the original label and only checks whether the perturbed test case receives any label different from the seed's original label (c'_1 != c_1), without targeting any specific predefined label or failure class.",
+  "evidence": "Page 6, Section III-E: 'The idea is to guide perturbation towards changing the original label (i.e., generating an adversarial example) whilst increasing the FOL value.' and Algorithm 3 (lines 18-19, 24-25): 'if c'_1 != c_1 then fuzz_result.append(x')'."
+}
+```

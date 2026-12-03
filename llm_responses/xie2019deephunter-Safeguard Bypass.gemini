@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepHunter is evaluated on standard pre-trained models (LeNet-1, LeNet-5, ResNet-20, VGG-16, MobileNet) and their quantized variants. The paper does not incorporate safeguards (such as adversarial training, input detectors, or safety alignments) into its fuzz targets, nor does it design for or demonstrate safeguard bypass.",
+  "evidence": "Page 7, Section 4, 'Datasets and DNN Models': 'For each dataset, we study several popular pre-trained DNN models used in previous work [9, 28, 31, 49], which achieve competitive test accuracy' (Table 1 lists LeNet-1, LeNet-5, ResNet-20, VGG-16, and MobileNet)."
+}
+```

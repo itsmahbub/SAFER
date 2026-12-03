@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoFuzz mutates simulator scenario parameters rather than normalized image tensors. It clips values and enforces grammar constraints, and its genetic mutation rounds discrete variables. However, the gradient-guided mutation algorithm does not explicitly describe rounding discrete fields, and the paper does not demonstrate that failures persist after saving and reloading scenarios. Thus, complete format-constraint enforcement and serialization reproducibility are not established.",
+  "evidence": "Section 5, p. 1866: “For discrete variables, we treat the value as continuous during the mutation and round later. We clip the values at specified boundary values.” Section 5, Algorithm 1 and p. 1867: gradient-guided perturbations are clipped to allowable input domains and projected against grammar constraints, but no rounding step is specified. Section 3, p. 1863: “Encoding the grammar in JSON format allows us to specify values for each field.”"
+}
+```

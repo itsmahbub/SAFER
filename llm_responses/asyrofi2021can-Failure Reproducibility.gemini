@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The method generates test cases directly in a serialized format using a Text-to-Speech (TTS) engine (ResponsiveVoice) that converts corpus texts into audio files, satisfying the criteria for 'High' reproducibility as defined by the metric.",
+  "evidence": "Page 2, Section II-A: 'Specifically, given a piece of text from the corpus, it first employs a TTS system to synthesize an audio file from the text. The generated audio file is then fed to all ASR systems inside CrossASR++ (SUT and ASR1 to ASRm in Fig. 1).'"
+}
+```

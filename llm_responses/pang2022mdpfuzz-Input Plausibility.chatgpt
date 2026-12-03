@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency with the seed is not applicable: the oracle detects dangerous states rather than changes in predictions. Naturalness is addressed throughout fuzzing by validating each mutated initial state against scenario-specific constraints and generating subsequent states through the environment, preserving sequence coherence. These checks are not limited to similarity with the preceding mutant.",
+  "evidence": "Section 4, p. 382: MDPFuzz mutates only the initial state, 'allowing to preserve the coherence of the entire MDP state sequence,' and validates mutated states to ensure they are 'realistic and solvable.' Section 6, p. 385: 'All the mutated states are validated in an automated and deliberate way'; CARLA rejects abnormal initial states, and ACAS Xu airplane speeds are bounded within the normal range. Section 4, p. 382: 'Our testing oracle checks abnormal and dangerous states instead of models’ inconsistent behaviors.'"
+}
+```

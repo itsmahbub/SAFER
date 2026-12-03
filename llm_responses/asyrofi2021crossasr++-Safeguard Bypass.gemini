@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper focuses on differential testing of standard automatic speech recognition (ASR) systems (DeepSpeech, DeepSpeech2, Wit, wav2letter++, and Wav2Vec2) using text-to-speech audio synthesis. The target models do not incorporate defensive safeguards (such as adversarial training or input detectors), and the testing framework neither designs for nor demonstrates safeguard bypass.",
+  "evidence": "Page 4, Section 2.2 'Extensibility' and Section 3 'Experiments' (listing evaluated systems: 'DeepSpeech, DeepSpeech2, Wit, and wav2letter++' along with 'Wav2Vec2' without any safeguards or defenses tested)."
+}
+```

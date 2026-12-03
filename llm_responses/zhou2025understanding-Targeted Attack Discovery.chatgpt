@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The coverage-guided method starts from jailbreak queries and rewrites them to discover further jailbreaks, targeting a broad security-violating behavior. Seed selection is based on coverage gain, and the paper does not specify an oracle that checks whether responses satisfy a particular attacker-chosen objective.",
+  "evidence": "Section V-C, p. 740: “GPT-4 generates ten new jailbreak queries per round through prompt rewriting. The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.” The paper reports “successful jailbreak queries” but does not describe how success is assessed. Section III-C, p. 734, describes the broader target as “abnormal behaviors, such as generating harmful or disallowed content.”"
+}
+```

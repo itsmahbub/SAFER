@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TACTIC searches for environmental conditions that increase steering-angle divergence and neuron coverage. Its oracle detects prediction inconsistency without targeting a chosen steering output, direction, or specific safety violation.",
+  "evidence": "Section 3.2.2, p. 5: the metamorphic relation requires steering angles to be consistent within a user-defined error bound. Section 3.2.3, p. 6: the fitness function combines coverage with the 'mean steering angle divergences between the original dataset of driving scenes and the newly synthesised driving scenes.'"
+}
+```

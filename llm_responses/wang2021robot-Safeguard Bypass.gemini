@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "RobOT is designed to generate adversarial test cases to improve the robustness of deep neural networks via retraining. The fuzzer (FOL-Fuzz) targets standard, undefended models (LeNet-5 and ResNet-20) to generate adversarial examples based on First-Order Loss (FOL), and does not target or evaluate models equipped with safeguards (such as input detectors or pre-existing defense mechanisms) nor does it demonstrate safeguard bypass.",
+  "evidence": "Section IV-A(a) (Page 306) states: 'We adopt four widely used image classification benchmark datasets for the evaluation. We summarize the details of the datasets and models used in Tab. I.' where Table I lists standard LeNet-5 and ResNet-20 models without safeguards. Furthermore, Section IV-B (RQ3, Page 308) focuses exclusively on generating test cases to improve model robustness via retraining ('We run FOL-fuzz and ADAPT for a same period of time... to generate test cases. Then we retrain the model with the test cases to compare their robustness improvement.') rather than bypassing safeguards."
+}
+```

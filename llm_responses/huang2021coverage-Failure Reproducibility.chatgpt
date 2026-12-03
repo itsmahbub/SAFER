@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "TEST RNN partially handles input constraints: MNIST pixel values are kept within the normalized range, and text and SMILES mutations produce discrete strings. However, the paper does not state that MNIST perturbations are quantized to image-file precision, or that video-frame mutations enforce format constraints. It also does not demonstrate that failures persist after saving and reloading inputs.",
+  "evidence": "Section VII-A.3, pp. 8–9: “For MNIST model, we add Gaussian noise to input image and round off the decimals around 0 and 1 to make the pixel value stay within the value range.” For IMDB, the paper states that EDA mutations ensure “the mutated text paragraphs are always valid”; for Lipophilicity, “The enumerated SMILES strings are the test cases.” For UCF101, it states: “we add Gaussian noise to the original video frames instead of the feature inputs to the LSTM layer.”"
+}
+```

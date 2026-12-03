@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepTest applies mutations directly to raw image pixel values using OpenCV and Photoshop filters (e.g., adjusting brightness and contrast by modifying pixel values directly, applying affine transformations such as translation and rotation, and applying convolution filters for blur, rain, and fog). However, the paper does not mention or explicitly enforce format constraints such as clipping pixel values to [0, 255] or rounding to integer precision.",
+  "evidence": "Section 3.2 ('Increasing Coverage with Synthetic Images', p. 306) states: 'An image’s brightness can be adjusted by adding/subtracting a constant parameter β to each pixel’s current value. Contrast represents the difference in brightness between different pixels in an image. One can adjust an image’s contrast by multiplying each pixel’s value by a constant parameter α.' Section 4 ('Image transformations', p. 308) adds: 'we leverage seven different types of simple image transformations: translation, scaling, horizontal shearing, rotation, contrast adjustment, brightness adjustment, and blurring. We use OpenCV to implement these transformations [7].'"
+}
+```

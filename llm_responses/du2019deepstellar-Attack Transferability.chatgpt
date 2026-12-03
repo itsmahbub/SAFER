@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepStellar guides fuzzing using coverage feedback from the RNN under test. Although the evaluation uses both MNIST-LSTM and MNIST-GRU, it reports their coverage and discovered failures separately and does not demonstrate that failures found on one model also occur on the other.",
+  "evidence": "Section 5.2, p. 482: “The inputs include the initial seeds I, the RNN-based DL system D and the abstract model M. The outputs are benign tests and failed tests for which D gives correct and incorrect inference respectively.” Section 6.5, p. 485: the evaluation uses seeds “correctly predicted by both MNIST-LTSM and MNIST-GRU”; Table 6 reports coverage and unique crashes separately for the two models."
+}
+```

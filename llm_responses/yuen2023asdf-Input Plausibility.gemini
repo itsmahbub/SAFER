@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "In accordance with the metric instructions, semantic consistency is not applicable because ASDF employs a differential testing oracle that detects failures through disagreements across ASR models rather than semantic equivalence with seed inputs. Regarding naturalness, ASDF preserves and validates realism: it uses structured linguistic transformations (such as tense/plurality modification and retrieving new sentences via WordHoard for homophones) and enforces a filtering mechanism via cross-referencing to discard low-quality, unrealistic texts that cannot be correctly transcribed by at least one ASR system. Furthermore, ASDF operates within a bounded two-iteration pipeline (mutating failed texts from the first iteration to test in the second), preventing cumulative distortion across iterations.",
+  "evidence": "Page 1 and Page 2, Section II (Tool Design) and Section IV (Usage): 'The pipeline involves two iterations.' ... 'It is important to note that cross-referencing is used to filter the low-quality, unrealistic texts resulting from text transformation. A transformed text input must be transcribed correctly by at least one ASR service to be deemed valid (or determinable); otherwise, it is deemed indeterminable and discarded.'"
+}
+```

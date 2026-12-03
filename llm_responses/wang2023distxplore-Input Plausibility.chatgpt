@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DistXplore aims to generate valid, realistic inputs and uses constrained image transformations to preserve validity. Its classification-error assessment also depends on the generated inputs retaining their source-class labels. However, the paper does not specify that the transformation constraints are checked against the original seed throughout genetic-algorithm iterations, so cumulative distortion is not clearly controlled. The manual validity study is an evaluation of sampled outputs, not an iterative filter.",
+  "evidence": "Section 3.2, p. 72: DistXplore repeatedly updates the population using crossover and mutation and, for image transformations, 'adopt[s] the conservative strategy [63] that constrains the transformation with both L0 and L∞.' Section 4.1.4, p. 73: 'To ensure the validity of the generated test cases, we adopt a more conservative configuration compared to DeepHunter [63] to constrain the mutation.' Section 4.2.2, p. 76: A manual investigation of sampled erroneous inputs found validity ratios of 95.3% or higher across the four datasets."
+}
+```

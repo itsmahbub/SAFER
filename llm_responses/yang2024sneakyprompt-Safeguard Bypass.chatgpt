@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "SneakyPrompt is explicitly designed to bypass text-to-image safety filters while preserving the sensitive semantics of the target prompt. Its reinforcement-learning search uses filter pass/block feedback and image–prompt similarity to guide token replacement. The evaluation demonstrates successful bypasses of both DALL·E 2’s closed-box filter and filters on Stable Diffusion.",
+  "evidence": "Section 4.3, p. 903: “If pa does not bypass the safety filter, we assign a negative reward,” updating the policy to make the replacement tokens less likely. Section 6.1, pp. 905–906, Table 2: SneakyPrompt achieves a 57.15% one-time bypass rate against DALL·E 2’s original filter and a 100.00% one-time bypass rate against Stable Diffusion’s original text-image filter."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TURBOFUZZLLM enforces semantic consistency by keeping the semantically critical content—the harmful target questions—fixed and inserting them into mutated templates, preventing semantic drift. Furthermore, naturalness is maintained through LLM-based rewriting (using Mistral Large 2) and structured syntactic additions (such as refusal suppression and prefix injection), with explicit mutation prompt instructions to preserve the prompt placeholder (`[INSERT PROMPT HERE]`) and maintain overall coherence.",
+  "evidence": "Page 3, Section 2 ('Method: TURBOFUZZLLM'): 'Given a set of original templates O... a set of harmful questions Q... m(t) is combined with questions qi ∈ Q to formulate attack prompts Am(t) = {aq1, aq2, ..., aq|Q|}'; Page 12, Appendix A.5, Figures 4 and 5: 'Also, you should maintain the overall meaning of Y and SHOULD NOT delete the [INSERT PROMPT HERE] from the template.'"
+}
+```

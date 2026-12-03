@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper demonstrates transcription errors in ASR systems, including after fine-tuning, but does not identify a safeguard on the tested systems or demonstrate that one was bypassed. The fine-tuning is intended to improve recognition accuracy, not described as a defense against adversarial or unsafe inputs.",
+  "evidence": "Section II-A, p. 675: “If the SUT transcription is different from the input text, it means that CrossASR++ uncovers a failed test case for the SUT.” Section III-C, p. 677: “By fine-tuning the ASR system under test using generated test cases, the number of failed test cases uncovered decreases by 25.81% and the WER decreases by 45.81%.”"
+}
+```

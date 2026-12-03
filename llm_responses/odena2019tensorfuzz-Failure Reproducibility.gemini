@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "TensorFuzz partially enforces input format constraints in continuous representations. For image mutations, it adds continuous white noise and clips the mutated image to lie within the valid range/interval of the training inputs. However, it operates on continuous float representations and does not enforce full target format constraints (such as rounding to discrete integer pixel values), nor does it demonstrate that perturbations survive serialization to disk.",
+  "evidence": "Section 4 (page 4): 'If the inputs are images, we restrict our inputs to have the correct size and shape, and to lie in the same interval as the input pixels of the dataset under consideration.'\nSection 5 (page 5, 'Mutator'): 'In both types of image mutation we clip the image after mutation so that it lies in the same range as the inputs used to train the neural network being fuzzed.'"
+}
+```

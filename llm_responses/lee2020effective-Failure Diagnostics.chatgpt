@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by comparing the diversity of incorrect labels found with neuron-coverage results across testing techniques and models. This is an aggregate correlation, not a per-failure explanation, and the paper does not trace the failures to underlying model vulnerabilities.",
+  "evidence": "Section 4.3, pp. 172–173: Table 3 reports the number of incorrectly classified labels and seed images producing adversarial inputs. The authors state that 'coverage and variety of labels are highly correlated, while coverage and the number of adversarial inputs are not correlated strongly.' They also report that Adapt found 109 incorrect labels for LeNet-5 with NC versus 91 with TKNC, and 15 for ResNet-50 with NC versus 38 with TKNC."
+}
+```

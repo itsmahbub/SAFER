@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "DLFuzz enforces semantic consistency and imperceptibility across fuzzing iterations by constraining the perturbation relative to the original seed input. Specifically, in Algorithm 1, the mutation step tracks the perturbation using L2 distance measured between the mutated input x' and the original seed input x (distance(x', x)), and restricts this distance to a small range (less than 0.02) before retaining seeds or accepting adversarial examples, preventing cumulative distortion across fuzzing iterations.",
+  "evidence": "Page 4, Section 3.2 Fuzzing Process and Algorithm 1: '15: l2_distance = distance(x', x) //measure the perturbation' and 'DLFuzz adopts l2 distance to measure the perturbation with similar computation with [12]. As for the conditions of seed keeping in line 16, DLFuzz limits our desired distance to a relatively small range (less than 0.02) to ensure the imperceptibility.'"
+}
+```

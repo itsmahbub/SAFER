@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepStellar applies a metamorphic mutation strategy to preserve the prediction meaning from a human's perspective during testing. However, it maintains a test queue where mutants that increase coverage are added back to the queue to be selected and further mutated in subsequent iterations. The semantic-preserving mutation is only applied relative to the currently selected seed from the queue at each step, without tracking or restricting cumulative perturbations/distortion relative to the original seed across fuzzing iterations.",
+  "evidence": "Section 5.2, page 7: 'During the testing process, CGT maintains a test queue. In each run, it selects a seed (i.e., test case) from the queue and generates multiple mutants. A mutant is an adversarial sample if it is predicted incorrectly by the network. Otherwise, if the mutant improves the coverage, it is then retained as an interesting seed and added back to the queue... For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy [55] for generating new mutants that would keep the prediction meaning from the human’s perspective during testing.'"
+}
+```

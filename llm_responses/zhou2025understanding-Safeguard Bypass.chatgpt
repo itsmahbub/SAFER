@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "The paper designs a coverage-guided exploration strategy specifically to generate jailbreaks against safety-aligned Llama-2-7B-Chat. It rewrites jailbreak seeds and selects candidates with the greatest coverage increase for further mutation. The evaluation reports successful jailbreak queries, demonstrating bypass of the model's safety alignment. The paper does not specify how jailbreak success is judged.",
+  "evidence": "Section III-A, pp. 732–733: Llama-2-7B-Chat is described as an aligned model trained to reject malicious queries. Section III-C, p. 734: The paper regards abnormal behaviors caused by jailbreak attacks, such as generating harmful or disallowed content, as faults. Section V-C, p. 740: 'The query with the highest coverage increase is selected as the next seed in the coverage-guided approach.' The authors report 32 successful jailbreak queries in round 5, compared with 12 for random selection."
+}
+```

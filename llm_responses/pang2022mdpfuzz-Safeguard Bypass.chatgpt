@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "MDPFuzz found crashes after the ACAS Xu model was hardened by fine-tuning on previously discovered crash-triggering sequences. This demonstrates failures despite a robustness safeguard. However, the fuzzer’s oracle and feedback were designed to find crashes and explore state sequences, not specifically to bypass the repair.",
+  "evidence": "Section 7.4, pp. 387–388: The fine-tuning dataset included 'crash-triggering sequences found by MDPFuzz,' whose frames were labeled with optimal actions; the authors then 're-run fuzz testing with the same settings.' MDPFuzz found 29 crashes after repair, versus 139 before repair. Section 5.3, p. 384: 'The fuzzing feedback is derived from the state sequence freshness and the cumulative reward.'"
+}
+```

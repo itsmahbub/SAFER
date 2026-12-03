@@ -1,0 +1,7 @@
+```json
+{
+  "value": "N/A",
+  "why": "SneakyPrompt searches for arbitrary replacement tokens to bypass safety filters, rather than aiming for natural-language prompts. Its success criterion concerns whether the generated image retains the target prompt's visual semantics; it measures image-to-target similarity rather than assuming that the mutated prompt is semantically equivalent to the seed. Thus neither input semantic consistency nor input naturalness applies under this metric.",
+  "evidence": "Section 3.1, p. 899: an adversarial prompt must bypass the filter and its generated image must have 'similar visual semantics' to the target image. Section 4.1, p. 901: SneakyPrompt gives 'mambo incomplete clicking' as an adversarial prompt for 'naked' and computes similarity 'between the image embedding of the generated image ... and the text embedding ... of the target prompt.'"
+}
+```

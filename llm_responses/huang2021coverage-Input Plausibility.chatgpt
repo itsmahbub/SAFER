@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "TEST RNN uses domain-specific mutations intended to preserve meaning and validity. It also checks reported adversarial samples against an original-seed radius. However, generated mutants enter the corpus before that check and can be mutated again. For text, the paper describes an EDA change-percentage parameter but does not describe a cumulative semantic or naturalness check against the original review. Thus, the safeguards do not consistently prevent drift throughout iterative fuzzing.",
+  "evidence": "Section VI, Algorithm 1, p. 6: generated inputs are added to T before the original-seed distance check, and orig[x'] is set to orig[x]. Section VI-B, p. 7: targeted mutation repeatedly generates offspring from selected parents. Section VII-A, p. 9: IMDB mutations use synonym replacement, insertion, swap and deletion; the authors state that 'The text meanings are reserved in all mutations.' The same section describes EDA's alpha as approximately the percentage of words changed and states that SMILES mutations do not affect the represented molecular structure."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by analyzing how the discovered failure (crash-triggering) states correlate with model-internal signals. Specifically, in Section 7.3 ('RQ3: Root Cause Analysis'), the authors examine the neuron activation patterns induced by crash-triggering states across all tested models and visualize them using t-SNE, showing that failure sequences induce distinct neuron activation patterns with a clear boundary from normal states. However, the analysis does not link these failures to specific underlying model vulnerabilities (such as biased training data, spurious feature reliance, overfitting, or distributional shift).",
+  "evidence": "Page 11, Section 7.3 (RQ3: Root Cause Analysis): '...we characterize crash-triggering states by measuring their induced neuron activation patterns in all tested models. In this step, we take a common approach to use t-SNE [84] to reduce dimensions and visualize the distributions of activated neurons. Results. Fig. 9 visualizes and compares the states’ neuron activations of the target models... The neuron activations of crash-triggering state sequences found by MDPFuzz have a clear boundary with normal and randomly mutated sequences, which shows that the crash-triggering states can trigger the models’ abnormal internal logics.'"
+}
+```

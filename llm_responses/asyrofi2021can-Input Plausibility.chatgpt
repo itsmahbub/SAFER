@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ uses a differential oracle, so semantic equivalence between mutated inputs and seeds is not applicable. It generates each audio directly from corpus text rather than repeatedly mutating prior audio, avoiding cumulative mutation drift. However, the paper does not describe a naturalness check for the synthesized speech. Requiring an ASR system to transcribe the audio correctly checks the audio-text pair's validity, but does not establish that the speech sounds natural or realistic.",
+  "evidence": "Section II-A, p. 675: CrossASR++ “employs a TTS system to synthesize an audio file from the text” and tags the pair as valid “if at least one of the ASR systems can successfully transcribe the audio.” Section III-A, p. 676: the input texts come from the Europarl corpus."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not test against DNNs or systems equipped with safeguards (such as adversarial training, input purification/detection, or safety alignments), nor does it demonstrate or design for safeguard bypass.",
+  "evidence": "Section VI-A ('Settings & DNNs & Datasets', Page 7) and Section VI-B ('Guiding Input Mutation in DNN Testing', Page 10) describe the tested models as standard discriminative and generative architectures (VGG16, ResNet50, MobileNetV2, BigGAN, and LSTM) trained standardly on CIFAR10, ImageNet, and IMDB without any deployed safeguards or defenses."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "MDPFuzz steers its exploration toward broad classes of safety- and security-violating behaviors (specifically defined as 'crashes' such as collisions in autonomous driving and aircraft control, or agent falling), guided by cumulative reward reduction and sequence freshness. It explicitly rejects untargeted prediction inconsistency/deviation objectives used in earlier DNN testing works, but it does not steer exploration toward specific, predefined attacker-chosen outcomes.",
+  "evidence": "Section 4 (page 381): 'Real-world models for solving MDPs can quickly recover from \"inconsistent\" predictions. This demands the creation of oracles over concrete and severe abnormal states, such as collisions in airplane control or autonomous driving... To ease reading, this paper refers to abnormal and dangerous states as \"crashes.\"' and Section 6 (page 385): 'Testing Oracles (Crash Definition). For RL and IL models in CARLA, we examine whether the model-controlled vehicle collides with other vehicles or buildings. For DNN-based ACAS Xu, we check collisions of the DNN-controlled airplane with other airplanes. For Coop Navi, we check collisions between MARL-controlled agents. For BipedalWalker, we check whether the RL-controlled walking agent falls...'"
+}
+```

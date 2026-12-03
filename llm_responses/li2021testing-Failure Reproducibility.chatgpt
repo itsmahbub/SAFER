@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TACTIC searches a latent style space and uses a GAN-based decoder to synthesize test images. The paper does not specify pixel-range clipping, integer rounding, or generation directly into a serialized image format. It also does not demonstrate that detected errors persist after saving and reloading the images.",
+  "evidence": "Section 3.1, pp. 3–4: MUNIT is an image-to-image translation framework based on GANs; to produce an image, it 'recombines the content c1 with a style vector s2 sampled from the style space S2 ... by the decoder G2 ... i.e., x2 = G2(c1, s2).' Section 3.3, p. 6: '(1+1) ES evolves the individual s via selection and reproduction.' Section 4.3, p. 8 evaluates image realism through a user study, but does not report a save-and-reload failure reproducibility test."
+}
+```

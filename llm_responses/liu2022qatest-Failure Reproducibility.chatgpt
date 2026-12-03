@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "QATest generates discrete natural-language questions through text transformations, including language-model-assisted word insertion and back translation. The resulting text is not subject to the floating-point rounding or clipping issue described by the metric. The paper does not report a save-and-reload reproducibility test, and text persistence does not guarantee that every transformation preserves meaning.",
+  "evidence": "PDF page 5, Section 3.2: QATest implements “three textual semantically consistent transformations.” PDF page 8, Section 4.3: “BERT ... is applied to assist in inserting words or phrases” and the back-translation operator translates the question into German and back to English. PDF page 6, Table 1 shows the resulting questions as text, including a keyboard mutation from “number” to “numbfr.”"
+}
+```

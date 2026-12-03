@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Semantic consistency is not applicable because CrossASR uses differential testing across multiple ASR models rather than a metamorphic oracle assuming semantic equivalence between mutated and seed inputs. Naturalness is applicable as the tool aims to generate realistic inputs (audio understandable to humans). CrossASR ensures naturalness across iterations by selecting real-world sentences from the Europarl corpus, normalizing the text to ensure proper pronunciation by TTS engines, and discarding potential TTS synthesis defects/unintelligible audio by labeling instances where all ASRs fail as 'indeterminable'. Furthermore, to be considered a failed test case, at least one other ASR must recognize the audio perfectly, ensuring the synthesized audio remains realistic and recognizable.",
+  "evidence": "Section II-A (p. 642) states: 'If the ASR-transcribed text does not match the text input to TTS and there is another ASR’s transcribed text that matches with the text input to TTS, CrossASR determines the speech audio as a failed test case. We consider cases where all ASRs’ transcribed texts differ from the input text as indeterminable cases – as possibly the error resides in the TTS.' Additionally, Section II-B (pp. 642–643) describes the text preprocessing: 'The Text Preprocessor lowercases the text, removes punctuation from it, and normalizes non-standard words... This normalization is intended to ensure that the text are pronounced properly by TTS.'"
+}
+```

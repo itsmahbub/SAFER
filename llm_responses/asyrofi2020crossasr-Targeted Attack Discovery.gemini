@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR performs untargeted exploration via differential testing across multiple ASR systems. Its objective is to discover generic correctness bugs—defined as any discrepancy where an ASR's transcription does not match the input text while another ASR matches it—guided by a failure probability predictor that selects texts likely to cause transcription failures, rather than steering exploration toward specific attacker-chosen transcriptions or defined safety/security failure classes.",
+  "evidence": "Section II-A, Page 3: 'Test Selection Engine performs differential testing by cross-referencing ASRs Transcribed Texts to detect incorrect behaviors of ASRs... Case 2: At least one of the ASR transcribed texts that matches with the input Text while at least one of the other ASR Transcribed Texts do not match with the input Text. In this case, CrossASR considers cases where the transcribed text does not match input text as failed test cases; it considers the other cases as successful test cases.'"
+}
+```

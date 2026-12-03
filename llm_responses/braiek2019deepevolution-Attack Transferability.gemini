@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not investigate or demonstrate whether the test cases or erroneous inputs generated for a model transfer to other independently trained models. The evaluation focuses exclusively on increasing coverage, detecting misclassifications on the subject models under test (LeNet and CifarNet), and exposing quantization discrepancies between a model and its 16-bit quantized version.",
+  "evidence": "Section V-A (page 456) states that only one model architecture was used per dataset ('For each dataset (i.e., MNIST and CIFAR-10), we took, respectively, the official open-source implementation of Tensorflow models, LeNet [3] and CifarNet [4]'), and the evaluations across RQ1, RQ2, and RQ3 (pages 456–457) evaluate the generated inputs solely against the model used during the search process and its quantized counterpart."
+}
+```

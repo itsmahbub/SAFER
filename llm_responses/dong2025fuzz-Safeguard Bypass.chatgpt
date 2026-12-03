@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer is explicitly designed to find safety-filter bypasses. It uses observed successes and failures to guide prompt mutation, ranks candidates by their estimated ability to bypass the filter, and checks both bypass and semantic similarity. The evaluation reports successful bypasses against multiple filters and DALL·E 3.",
+  "evidence": "Section 4.2, p. 378: the mutation agent identifies factors contributing to successful bypasses and 'uses this information to guide the mutation of the failed target prompt.' Section 4.4, p. 380: the oracle simulates safety filters and scores candidate prompts for bypass. Section 6.1 and Table 1, pp. 381–382: JailFuzzer achieved a 100% one-time bypass rate against SD1.4's text-image classifier and an 81.93% rate against DALL·E 3 using LLaVA and Vicuna."
+}
+```

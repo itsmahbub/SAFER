@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "CureFuzz steers exploration toward a broad class of safety-violating behavior—specifically catastrophic failures and crashes (such as vehicle collisions, aircraft collisions, agent collisions, or robot falls)—rather than arbitrary prediction inconsistencies. However, it does not steer testing toward a specific, attacker-chosen target state or objective.",
+  "evidence": "Page 5, Section 3.1: 'CureFuzz is designed to uncover crash-triggering scenarios that eventually lead to the crash of SDMs... Furthermore, our methodology focuses on catastrophic failure rather than minor deviations from optimal performance.' Page 6, Section 3.4: 'Because CureFuzz aims to find a diverse set of crashes, the energy of a seed cannot only reflect the novelty but also needs to consider the probability of triggering crashes.'"
+}
+```

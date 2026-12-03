@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates DLFuzz on multiple models independently (LeNet-1, LeNet-4, LeNet-5 for MNIST; VGG-16, VGG-19, ResNet50 for ImageNet) but does not test or demonstrate whether the adversarial inputs discovered on one model transfer to or induce failures in other unseen models.",
+  "evidence": "Page 4, Section 4.1 'Experiment Setup' states: 'the same as DeepXplore, DLFuzz tested three pre-trained models for each dataset, that is, LeNet-1 [10], LeNet-4 [10], LeNet-5 [10] for MNIST and VGG-16 [14], VGG-19 [14], ResNet50 [5] for ImageNet.' Throughout Section 4 ('Experiment') and Section 4.2 ('Result'), generated adversarial examples are only evaluated against the specific model under test and used for retraining, with no evaluation of cross-model transferability."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR++ generates speech directly from corpus texts rather than repeatedly mutating audio, so semantic consistency between mutants and seeds is not applicable and cumulative mutation drift does not arise. Its differential oracle filters out cases where no ASR matches the source text, but recognition by another ASR does not establish that the synthesized speech is natural. The paper reports no separate naturalness validation or constraint.",
+  "evidence": "Section 2.1, p. 1576: 'TTS is used to generate an audio file for each piece of selected text'; a test is failed if the SUT fails but 'at least one of the other ASR systems succeeds,' while it is indeterminable if all ASRs fail because 'a TTS may generate an invalid audio.' Section 2.2, p. 1576: 'more advanced TTSes generate fewer invalid audios.'"
+}
+```

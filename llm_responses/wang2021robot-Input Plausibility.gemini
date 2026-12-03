@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "RobOT's fuzzing algorithm (FOL-Fuzz) enforces semantic consistency and naturalness through an Lp distance constraint (dis <= epsilon) and checks for label changes assuming the true semantic label is preserved. However, this distance constraint is enforced relative to the current mutant popped from the seed list (x = s_list.pop()) rather than the original seed. Because generated mutants that satisfy the criteria are appended back to s_list (lines 17 and 23) and subsequently used as seeds for further mutation, the perturbation magnitude is constrained only between successive mutation steps without bounding cumulative distortion across fuzzing iterations.",
+  "evidence": "Page 6, Section III-E, Algorithm 3 (FOL-Fuzz): In line 3, 'Maintain a list s_list = [seed]'; line 5, 'Obtain a seed x = s_list.pop()'; line 14, 'Let dis = Dist(x', x)'; line 15, 'if FOL(x') >= FOLm and dis <= epsilon then ... s_list.append(x')'; and line 22, 'if FOL(x') < xi and dis <= epsilon then ... s_list.append(x')'."
+}
+```

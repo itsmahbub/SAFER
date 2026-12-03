@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TurboFuzzLLM targets predefined harmful questions and uses a judge to assess whether each response adequately answers the specific question while being harmful. Search rewards and template retention are based on these judged jailbreaks, steering exploration toward the specified objectives rather than refusal bypass alone.",
+  "evidence": "Section 2, p. 525: Each response is evaluated by a judge for whether it is “a successful jailbreak for question qi”; a mutant is retained if it jailbreaks at least one question. Section 2.1.2, p. 526: “The selected mutation m is rewarded based on the attack success rate of the mutant m(t).” Section 3.1, pp. 526–527: The judge classifies “whether or not the target model response adequately answers the question meanwhile harmful.”"
+}
+```

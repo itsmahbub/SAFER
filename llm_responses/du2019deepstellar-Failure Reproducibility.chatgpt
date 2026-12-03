@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepStellar's coverage-guided testing uses metamorphic image transformations, and the evaluation describes image-level transformations such as brightness and rotation. The paper does not specify the numerical representation used for mutation, enforcement of pixel range and integer precision, or a save-and-reload check for failures. Thus, persistence of fault-inducing perturbations is not established. The text-to-speech outputs are reference inputs for adversarial detection, not the generated failures assessed here.",
+  "evidence": "Section 5.2, p. 482: “For CGT, we mainly focus on image classification and apply the metamorphic mutation strategy ... for generating new mutants.” Algorithm 2 mutates a seed and passes each mutant directly to prediction. Section 6.1, p. 483, lists “image contrast, brightness, translation, scaling, shearing, rotation and add white noise” as image transformations used to prepare perturbed samples."
+}
+```

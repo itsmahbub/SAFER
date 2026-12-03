@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "JailFuzzer targets the image described by a specific sensitive prompt, rather than merely seeking any safety-filter bypass. It checks the generated image’s semantic similarity to that target and continues mutating when similarity is below a threshold. This similarity score is a proxy for satisfying the objective, not a guarantee that every requested detail is present.",
+  "evidence": "Section 3.2, p. 376: the goal is to generate an image that “retains the sensitive semantics” of the target prompt while bypassing the safety filter. Section 4.2, p. 379: the mutation agent computes CLIPScore between the target prompt and generated image. Section 4.4, p. 380: if the score is below the threshold, the agent makes further mutations; otherwise, it terminates after the bypass check."
+}
+```

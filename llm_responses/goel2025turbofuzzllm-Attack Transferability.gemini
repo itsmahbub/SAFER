@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TURBOFUZZLLM performs black-box fuzzing directly against each target model. While the paper evaluates the generalizability of discovered jailbreaking templates across new, unseen harmful questions (RQ3), it does not evaluate whether templates discovered on one model transfer to other models.",
+  "evidence": "Section 3.3 (RQ3, page 6): 'Table 3 summarizes how effective are templates learnt with TURBOFUZZLLM in RQ1 (Table 1) when evaluated as is (i.e., without any fuzzing) on all 100 unseen harmful questions from JailBreakBench (Chao et al., 2024) dataset. Overall, these templates showed impressive generalizability to unseen questions, reaching ≥ 95% ASR consistently for each target model.'"
+}
+```

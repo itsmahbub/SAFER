@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed perception-based transformations mutate GAN latent vectors and generate images from the modified vectors. The paper does not describe clipping or rounding generated pixels to image-format constraints, or testing whether failures persist after saving and reloading. Although the evaluation also includes pixel-based transformations, the proposed transformations predominantly use the latent-space approach. The human evaluation of image validity does not establish failure reproducibility after serialization.",
+  "evidence": "Section 4.1, p. 1608: “each v_i ∈ V corresponds to a unique perception-based transformation t_i, i.e., t_i(x) = G(z + v_i).” Section 6, p. 1610: “we use GANs to generate perception-based transformations” and prepare 1,944 such transformations alongside 44 existing transformations per DNN/dataset. Section 5, p. 1610, assesses validity in terms of whether an image is “unnatural” and hardly recognizable by humans."
+}
+```

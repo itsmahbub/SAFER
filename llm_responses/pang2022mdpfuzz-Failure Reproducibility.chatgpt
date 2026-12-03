@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "MDPFuzz mutates raw simulator scenario parameters, such as vehicle positions, rather than normalized image tensors. It validates states for realism and solvability and uses integer noise for discrete ground types. However, the paper does not specify a serialized input format or demonstrate that failures persist after saving and reloading mutated scenarios.",
+  "evidence": "Section 6, p. 385, MDP Initial State Sampling, Mutation, and Validation: the paper adds “small Gaussian float numbers from N(0, 1) to vehicles’ initial positions” and “small uniform integers from U(0, 4) to the ground type in BipedalWalker.” It also states that “CARLA validates and rejects abnormal initial states” and that all mutated initial states passed validation."
+}
+```

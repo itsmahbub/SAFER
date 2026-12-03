@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed approach (semSensFuzz / semImFuzz) performs untargeted and non-guided exploration. The fuzzing process uses random test and resource selection to mutate images, and the search objective is to discover general prediction inconsistencies and performance drops (measured by the drop in pixel-level classification accuracy between the original and mutated test cases) rather than steering toward a specific attacker-chosen output or predefined target failure class.",
+  "evidence": "On page 3, the authors describe the method as 'proposing and evaluating an approach for non-guided test generation...'. In Section 6.3 (page 10), inconsistencies are defined strictly as an untargeted drop in segmentation accuracy: 'drop = eval(Percep(r), interp) - eval(Percep(r'), interp')'. Furthermore, Section 6.4.1 (page 10) confirms that 'semImFuzz uses random test and resource selection', and Section 7 (page 12) notes that future work will explore how 'to guide mutation type and parameter selection to more quickly find inconsistencies.'"
+}
+```

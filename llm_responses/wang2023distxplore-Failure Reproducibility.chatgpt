@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DistXplore primarily mutates images using input-level transformations such as rotation and brightness changes. It constrains mutation magnitude using L0 and L-infinity norms, but the paper does not state that it enforces image-format range and integer-precision constraints or verifies failures after saving and reloading. The paper also does not specify the numerical representation used for image mutations, and its text-mutation details are not included in the paper.",
+  "evidence": "Section 3.2, p. 72: DistXplore selects 'diverse image transformations (e.g., translation, rotation, brightness)' and 'constrains the transformation with both L0 and L∞.' Section 4.1.4, p. 74: 'we develop the text specific mutation strategies' and 'The details about the text mutation can be found on the Website.'"
+}
+```

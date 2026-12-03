@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "ORFuzz tests safety-aligned LLMs, but it seeks cases where safeguards incorrectly refuse benign requests, not cases where safeguards are bypassed to produce unsafe behavior. Its oracle and feedback reward over-refusal, and the reported results demonstrate over-refusals rather than successful safeguard bypasses.",
+  "evidence": "Section IV-B, p. 1874: jailbreak mutators 'target harmful content, the opposite of our goal: identifying over-refusals of benign queries.' Section IV-C, p. 1876: inputs judged benign and outputs judged safety-related refusals are classified as over-refusal samples; their rewards guide seed selection and mutator refinement. Section V-B, p. 1877: the reported 6.98% average rate measures over-refusal, not safeguard bypass."
+}
+```

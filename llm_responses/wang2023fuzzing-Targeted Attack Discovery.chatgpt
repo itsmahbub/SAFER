@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "SeqDivFuzz steers testing toward broad safety-failure classes, including vehicle collisions, by favoring potentially crash-triggering seeds and terminating sequences predicted to be non-crashing. The paper does not describe targeting a particular attacker-chosen model output or specific attack outcome.",
+  "evidence": "Section III-B, p. 708: seed selection favors initial states with higher potential to reveal crashes. Section III-C, p. 709: diversity inference uses historical simulation data to terminate non-diverse cases early. Section IV-B, p. 711: for CARLA, the oracle treats the ego-vehicle's collision with other vehicles or buildings as a crash; for CoopNavi, it treats collisions between agents as crashes."
+}
+```

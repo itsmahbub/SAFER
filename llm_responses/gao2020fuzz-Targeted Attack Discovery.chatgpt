@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "Sensei uses genetic search to find image variants with high loss relative to the correct label for robustness training. It does not steer the search toward a specified incorrect label or other attacker-chosen objective. The paper focuses on natural variations rather than security-context attacks.",
+  "evidence": "Section 3.3.3, p. 1151: 'In Sensei, we define the fitness function based on the empirical loss of the DNN' and defines fitness as L(θ, x′, y). Section 2.3, p. 1149: 'this work targets robustness issues arising from natural, environmental perturbations ... and not perturbations ... constructed adversarially, in a security context.'"
+}
+```

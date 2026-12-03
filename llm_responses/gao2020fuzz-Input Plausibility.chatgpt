@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Sensei assumes that transformed images retain their original labels and aims to model natural variations. It validates transformation parameters against global bounds and applies each resulting transformation vector to the original image, preventing perturbations from accumulating across epochs. The paper does not describe a separate per-image semantic or realism check.",
+  "evidence": "Section 3.3.2, p. 1151: Each new chromosome is validated to ensure it is 'within the range of each transformation that we set globally'; Sensei 'always applies the resulting transformation vector (chromosome) on the original image ... to prevent the resulting data from being unrealistic.' Section 4.2, p. 1152: 'To make sure the translated images are visually similar to natural ones, we restrict the space of allowed perturbations'; the paper states that the listed image operations 'preserve the content of original image.'"
+}
+```

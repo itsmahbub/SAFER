@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper evaluates aggregate robust accuracy and retraining outcomes, but does not analyze the discovered fuzzing failures for class-level, input-feature, or model-internal patterns. Its decision-boundary explanation is a design intuition, while its discussion of dataset complexity and overfitting is not supported by an analysis of the discovered failures themselves.",
+  "evidence": "Page 37317, 'Agreement Mining': prediction agreement is described as suggesting that an input 'likely resides near the decision boundary' and as a 'proxy' for high-risk inputs. Page 37319, 'Same-Attack Validation': 'Robust accuracy, defined as the proportion of adversarial inputs correctly classified, is used to assess model resilience.' The same section notes weaker robustness on CIFAR-10 and SVHN and attributes it to input dimensionality and decision-boundary complexity, without analyzing individual fuzzing failures."
+}
+```

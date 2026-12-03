@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "HFUZZER steers its fuzzing process toward triggering a broader class of security-violating behavior—specifically package hallucinations (identifying non-existent or other-language packages that introduce supply chain risks). It calculates a Hallucination Score (HS) and adjusts seed/phrase powers to guide exploration toward tasks more likely to trigger package hallucinations. However, it does not steer generation toward a specific, predefined, attacker-chosen objective or target output (such as inducing the model to hallucinate an attacker-specified package name).",
+  "evidence": "Section II-B4 and II-B5 (pages 4–5): 'HFUZZER classifies packages recommended by the model and calculates the HS to measure the package hallucination triggering on the target model... HFUZZER adjusts the power of phrases based on the HS... Intuitively, similar to seeds for generating new coverage in fuzzing, these phrases are more likely to generate coding tasks that can trigger package hallucination in the model.'"
+}
+```

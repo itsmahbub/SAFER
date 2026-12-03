@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper focuses on data augmentation using genetic search/fuzzing to improve the robustness of DNN models against natural environmental variations during training. The evaluated target models are standard DNN architectures without safeguards (such as input detectors or safety filters), and the technique is neither designed to discover safeguard bypasses nor does it empirically demonstrate bypassing any safeguards.",
+  "evidence": "Section 2.3 (page 4): 'As discussed earlier, this work targets robustness issues arising from natural, environmental perturbations \u03b4 in the input data and not perturbations \u03b4 constructed adversarially, in a security context.' Section 4.1 (page 7): 'Except augmenting the training data, we do not change the original model architectures.'"
+}
+```

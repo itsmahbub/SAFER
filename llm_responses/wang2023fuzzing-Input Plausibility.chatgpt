@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "SeqDivFuzz uses conservative mutations of initial states and validity constraints, while letting the simulator generate subsequent states to preserve trajectory coherence. However, mutations are applied to selected corpus seeds, and the paper does not describe controlling cumulative perturbation relative to the original seed or independently validating realism across iterations. Semantic consistency with the seed is not applicable because the oracle checks for defined crashes rather than assuming equivalent outcomes.",
+  "evidence": "Section III-B, p. 708: SeqDivFuzz 'only mutates the initial state conservatively instead of mutating arbitrary intermediate states, to ensure the coherence and realism between sequential states'; it adds random noise and applies 'simple constrains to ensure the mutated initial states are valid and solvable.' Section III-B, pp. 708–709 and Fig. 2: seeds are selected from the corpus for mutation, and feedback retains mutated initial states. Section IV-B.2, p. 711: the testing oracles define crashes as collisions or falls, depending on the environment."
+}
+```

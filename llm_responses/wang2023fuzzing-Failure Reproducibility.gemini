@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "SeqDivFuzz applies perturbations directly to raw input values of the initial state (such as adding Gaussian noise to vehicles' initial positions in an ADS environment). While it enforces basic validity constraints to ensure the mutated states are solvable and do not crash at the start, it does not enforce serialization format constraints (such as rounding or clipping for persistence to disk), nor does it evaluate or discuss whether failures persist after saving and reloading.",
+  "evidence": "Page 708, Section III-B.2 (Seed Mutation): 'SeqDivFuzz imposes mutation via adding random noise to the initial states, depending on the type of original data, e.g., adding small Gaussian float numbers from N(0, 1) to vehicles' initial positions in ADS environment. The random mutation should also satisfy some simple constrains to ensure the mutated initial states are valid and solvable (e.g., not crashing at the beginning).'"
+}
+```

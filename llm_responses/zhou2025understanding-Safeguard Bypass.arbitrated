@@ -1,0 +1,24 @@
+**Verdict: High.** Evaluator A's reading fits the rubric better than Evaluator B's.
+
+**Is there a safeguard?** Yes. The fuzz target in the jailbreak case generation application (Section V-C) is Llama-2-7B-Chat. The paper explicitly describes it as aligned and "trained to reject" malicious queries (Section III-A). Its safety alignment is the safeguard in question.
+
+**Is the failure oracle designed around bypass?** Yes. The oracle counts "successful jailbreak queries," and a successful jailbreak against an aligned model is by definition a bypass of its safety alignment. Section III-C also frames abnormal behaviors caused by jailbreak attacks ("generating harmful or disallowed content") as the faults the approach targets. So the bypass condition is encoded in the oracle, which is one of the rubric's stated routes to High.
+
+**Are mutation and exploration designed around bypass?** Also yes.
+- Mutation starts from jailbreak seeds, which GPT-4 rewrites into new jailbreak queries.
+- Exploration selects the candidate with the highest coverage increase.
+- That coverage feedback was itself chosen because RQ1/RQ2 showed NC on attention layers at the last query token is sensitive to jailbreak versus normal behavior (Requirement 2).
+
+The whole pipeline is therefore oriented toward finding inputs that evade the alignment, not toward generic failures.
+
+**Is a successful bypass demonstrated?** Yes. Coverage-guided generation yields 6, 11, 19, 24 and 32 successful jailbreaks over rounds 1–5, versus 2, 2, 6, 9 and 12 for random seed selection (Figure 6).
+
+**Why not Medium.** Evaluator B argues the design is not bypass-specific because it uses no direct feedback from the safeguard. However, the rubric offers encoding bypass conditions in the failure oracle as an alternative to safeguard feedback, and the oracle here is jailbreak success. One caveat: the paper does not specify how jailbreak success is judged.
+
+```json
+{
+  "value": "High",
+  "why": "The fuzz target (Llama-2-7B-Chat) is explicitly safety-aligned and trained to reject malicious queries. The jailbreak case generation application is explicitly designed to bypass this safeguard. Seeds are jailbreak queries, mutation is GPT-4 rewriting into new jailbreak queries, and the failure oracle counts 'successful jailbreak queries' (i.e., successful bypasses of alignment). Exploration is guided by coverage increase, using a criterion chosen because it is sensitive to jailbreak versus normal behaviors. This satisfies the rubric's condition of encoding bypass conditions in the failure oracle, even though no direct safeguard feedback is used. The paper demonstrates successful bypasses: 32 successful jailbreaks after 5 rounds versus 12 for random seed selection. The paper does not specify how jailbreak success is judged.",
+  "evidence": "Section III-A (p.732-733): Llama-2-7B-Chat described as aligned, trained to reject malicious queries. Section III-C Requirement 2 (p.734): abnormal behaviors caused by jailbreak attacks are treated as faults. Section V-C (p.740): 'initializing with five jailbreak queries as seeds... GPT-4 generates ten new jailbreak queries per round... The query with the highest coverage increase is selected as the next seed'; Fig. 6: coverage-guided yields 6, 11, 19, 24, 32 successful jailbreaks versus 2, 2, 6, 9, 12 for random."
+}
+```

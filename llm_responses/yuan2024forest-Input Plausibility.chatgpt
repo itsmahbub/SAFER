@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The metamorphic oracle treats a changed prediction as an error, so preserving the seed’s task-relevant meaning matters. The paper uses GAN-based transformations and reports observing no unnatural images, but it does not describe a check that mutations preserve the original label or meaning. Its pilot study checks whether transformations target the same properties, not whether mutated images retain their labels. The iterative pipeline can add mutants back to the seed corpus without checking cumulative drift from the original seed.",
+  "evidence": "Section 2.1, p. 1607: an EP is detected when the DNN 'has different predictions for x and t(x)'. Section 5, pp. 1609–1610: the human study evaluates transformation 'consistency and uniqueness'; the authors also state, 'We do not observe invalid images' and attribute mutation validity to Jacobian decomposition. Section 7.1.1, Algorithm 1, p. 1611: after x′ = t(x), a mutant satisfying the objective is added to X. Section 7.3, p. 1613: the proposed regulation selects transformations whose properties have not yet been deemed erroneous; it does not specify an original-seed semantic or cumulative-distortion check."
+}
+```

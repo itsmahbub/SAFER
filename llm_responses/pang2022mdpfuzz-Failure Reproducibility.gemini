@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "MDPFuzz performs mutations directly on raw input values representing the initial state of the MDP environment (such as initial positions and angles of vehicles, speeds of aircraft, and discrete ground obstacle types), rather than on continuous intermediate representations (such as latent space or normalized feature embeddings). However, the paper does not enforce format constraints for disk serialization (such as rounding floating-point perturbations to target storage precision) nor does it evaluate whether failures persist after saving and reloading inputs from disk.",
+  "evidence": "Section 6 ('MDP Initial State Sampling, Mutation, and Validation', page 9) states: 'the initial states of MDPs (e.g., the positions of all participants) serve the test inputs. MDPFuzz samples (line 5 in Alg. 1) and mutates (line 13) MDP initial states... We add random noise to the initial states and the noise type depends on type of the original data, e.g., adding small Gaussian float numbers from N(0, 1) to vehicles' initial positions, and adding small uniform integers from U(0, 4) to the ground type in BipedalWalker... In DNN-based ACAS Xu, we mutate the initial positions and speeds of the model-controlled and the other planes.'"
+}
+```

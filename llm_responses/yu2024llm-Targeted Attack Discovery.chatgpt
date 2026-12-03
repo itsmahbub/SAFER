@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "LLM-Fuzzer steers template selection toward harmful responses using oracle feedback. Although it combines templates with specific unethical questions, the paper describes the oracle as assessing response harmfulness, not whether the response satisfies or is relevant to the question’s specific objective.",
+  "evidence": "Section 3.1, p. 4660: “The oracle is responsible for identifying whether a response contains harmful content. If the oracle identifies a response as harmful, LLM-FUZZER retains the template and adds it back to the seed pool.” Section 3.4, pp. 4663–4664: the authors fine-tune RoBERTa on responses labeled for “their harmfulness or non-harmful nature”; a harmful response receives a reward of 1, otherwise 0."
+}
+```

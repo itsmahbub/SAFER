@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "DeepEvolution operates directly on raw image inputs by applying pixel-value transformations (contrast, brightness, blur, sharpness, perturbations) and affine transformations (translation, scaling, shearing, rotation). However, the paper does not explicitly enforce all discrete format constraints for images (such as rounding pixel values to integer precision or clipping pixel intensities to [0, 255]), nor does it discuss or verify whether the generated failures survive serialization and reloading from disk.",
+  "evidence": "Page 455, Section IV-A: '1) Pixel-value transformations: change image contrast, image brightness, image blur, image sharpness and random perturbations within a limited interval. 2) Affine transformations: image translation, image scaling, image shearing, and image rotation.'"
+}
+```

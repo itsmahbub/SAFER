@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "HFUZZER is designed to test large language models for package hallucinations (i.e., generating code or installation instructions that reference non-existent or wrong packages) via phrase-based fuzzing. The study does not target, model, or demonstrate the bypass of safeguards (such as safety guardrails, adversarial filters, or hallucination defense mechanisms), nor does it evaluate models equipped with specific safeguards designed to prevent package hallucinations.",
+  "evidence": "Section I (page 1) and Section III-A (page 5) explain the scope: 'HFUZZER, a novel phrase-based fuzzing framework to test LLMs for package hallucinations' and 'HFUZZER is intended to test LLMs for hallucinations, not to detect whether the model output contains hallucinations. The study closest to ours is Drowzee [16]... We compare HFUZZER with GPTFUZZER-A'."
+}
+```

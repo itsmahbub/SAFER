@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CAGFuzz uses a public surrogate model for coverage guidance and tests generated inputs on separate target models. However, the paper does not report whether inputs that cause failures on the surrogate also cause failures on the targets. Its transferability experiment instead measures how well the same generated samples improve different models through retraining, which does not demonstrate transfer of failures.",
+  "evidence": "Section 3.1, p. 4634: “If the adversarial examples increase the neuron coverage of the public DNN, they will be stored in the processing pool.” Section 2.5, p. 4633: the paper defines transferability as whether the same examples are effective for “enhancing the accuracy of multiple DNN models ... by retraining the models.” Section 4.2.2, pp. 4639–4640, reports erroneous behaviors on target models, but does not report whether those same inputs caused errors on the public model."
+}
+```

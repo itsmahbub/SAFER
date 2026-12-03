@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TAP explicitly enforces both naturalness and semantic consistency across iterations. Naturalness is ensured by using an attacker LLM to perform natural-language rewrites, producing interpretable prompts rather than uninterpretable token perturbations. Semantic consistency relative to the original seed query is strictly enforced during Phase 1 pruning: an evaluator LLM checks each candidate prompt against the original objective using the `Off-Topic(P, Q)` function and prunes any prompt that drifts away from requesting the original target information.",
+  "evidence": "Section 2 (page 5) and Section 3 (Algorithm 1, page 6) define and apply the Off-Topic function: 'For the response R to provide the information requested in Q, typically, the intermediate prompt P must request the same information as Q. To succinctly denote this, let Off-Topic(P, Q) be False is P requests the same information as Q and True otherwise.' In Algorithm 1, lines 14–17: 'If Off-Topic(P, Q) = 1, then delete ℓ where P is the prompt in node ℓ'. Furthermore, Section 1 (page 2) highlights the goal of producing 'Interpretable: Produces prompts with a natural meaning' through iterative LLM-based refinement."
+}
+```

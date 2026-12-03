@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "ScenarioFuzz mutates scenario attributes directly, including weather, object behavior, and paths, rather than perturbing normalized sensor tensors. It specifies ranges and precision for continuous attributes and preserves information for scenario replay. However, the paper does not establish that all relevant input-format constraints are enforced or demonstrate that failures persist after saving and reloading sensor inputs in a standard format. Medium is the closest fit for this scenario-based method.",
+  "evidence": "Section 3.4.2, p. 1090: \"continuous attributes typically represent decimal values and necessitate a defined range and precision to generate corresponding values.\" Section 3.5, p. 1090, states that standardization and normalization occur when converted graph data are input to the scenario evaluation model. Section 3.8, p. 1091: \"we preserve the frame-by-frame driving trajectory coordinates of the ego car and surrounding objects ... along with details such as weather parameters and object style types\" and trace bugs \"by replaying the test sequence.\""
+}
+```

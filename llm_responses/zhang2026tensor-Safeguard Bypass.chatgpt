@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The fuzzer discovers classification robustness violations, but the paper does not identify safeguards on the evaluated models or demonstrate that any were bypassed. Its input and output specification layers are part of the testing framework, not demonstrated defenses against adversarial inputs.",
+  "evidence": "Section 4.1, p. 1324: The wrapped model uses an InputSpecLayer to enforce feasible input constraints and an OutputSpecLayer to evaluate the output specification. Section 4.4, p. 1327: 'in our experiments the evaluated property is top-1 (classification) robustness.' Section 5, p. 1327, lists the evaluated CNN and ResNet models without identifying adversarial safeguards."
+}
+```

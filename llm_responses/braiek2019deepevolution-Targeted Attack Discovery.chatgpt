@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepEvolution guides exploration using neuron-coverage fitness and reports misclassifications or disagreements between original and quantized models. The paper does not describe targeting an attacker-chosen label or a specific safety or security violation.",
+  "evidence": "Section IV.B, p. 456 defines the search fitness as 'Fitness = α × NLNC + β × NGNC,' measuring local and global neuron coverage. Section V.C–D, p. 457 describes finding 'misclassified synthetic inputs' and 'difference-inducing inputs that expose potential quantization defects.'"
+}
+```

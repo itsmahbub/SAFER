@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Adapt enforces input plausibility across fuzzing iterations by constraining the perturbation of mutated inputs directly relative to the original seed input. Specifically, the mutation acceptance check `Constraint(I, I')` verifies that the distance (e.g., L2 distance) between the initial input I and the mutated input I' remains within a specified bound (maintaining an average L2-distance within 0.05). This bounds cumulative distortion across iterations and ensures that generated adversarial inputs remain natural and semantically consistent with the original seed image.",
+  "evidence": "In Section 2.3 (page 4), the paper states: 'At line 12, the algorithm checks whether the new input I' is able to cover new neurons, and whether it satisfies a given constraint (Constraint) on test cases. For example, Constraint(I, I') is true if L2 distance between I and I' is less than a certain threshold.' Furthermore, in Section 4.1 (page 7), it confirms: 'All the techniques, including Adapt, performed testing while maintaining the L2-distance between the initial and mutated inputs within 0.05 on average.'"
+}
+```

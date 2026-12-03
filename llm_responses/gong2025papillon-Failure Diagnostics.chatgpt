@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper provides partial diagnostic insight by testing how jailbreak success varies with prompt-length limits and by examining whether successful prompts transfer across models. These experiments characterize failure patterns, but do not trace the failures to underlying model vulnerabilities or training causes.",
+  "evidence": "Section 5.3, p. 2411, reports: “As the prompt length increases, the attack success rate improves.” Table 15, p. 2420, reports GPT-3.5 turbo attack success rates of 60% and 90% at prompt-length limits of 50 and 200 tokens, respectively. Section 5.4, p. 2412, reports that prompts generated against Baichuan2-7B achieve a 70% attack success rate against Vicuna-7B-chat."
+}
+```

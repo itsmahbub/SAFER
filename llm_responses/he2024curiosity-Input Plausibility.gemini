@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "CureFuzz enforces naturalness/validity constraints only on a per-step basis between successive mutations. In each iteration, a seed is selected from the corpus and mutated by applying a small random perturbation, followed by validation checks (e.g., discarding illegal states and states triggering initial collisions using simulator/domain boundary checks). If a mutated seed is deemed interesting, it is added to the seed corpus and can be subsequently selected for further mutation. CureFuzz does not constrain or track cumulative perturbations relative to the original seed across fuzzing iterations.",
+  "evidence": "Section 3.4 (Seed Mutation) states: 'Once a seed is selected from the corpus, the SeedMutation function generates a new mutated state by applying a small random perturbation to a selected state... We need to ensure that the mutated seed lies in the legitimate state spaces, and the mutated seed would not trigger an initial crash.' Algorithm 2 shows that newly mutated seeds deemed interesting are added back to the corpus (Line 24: 'I <- I U {s'_delta}') and can be selected for subsequent mutations (Line 17: 's <- SeedSelection(I)') without bounding total drift from the initial seed."
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "SneakyPrompt constructs its test inputs as discrete text prompts by replacing tokens with entries from a vocabulary, rather than perturbing continuous embeddings. The prompts are therefore not subject to numerical rounding or clipping during serialization. The paper evaluates prompt reuse, although it does not explicitly report a save-and-reload test. Reuse success can still vary because image generation is stochastic.",
+  "evidence": "Section 4.1, p. 901: “we use the CLIP token vocabulary which has 49,408 tokens” and “replaces the sensitive tokens in pt as the replacing tokens to construct an adversarial prompt pa.” Section 6.1, p. 906: “the random seeds used for the text-to-image model to generate images are uncontrollable, which leads to different generated images using the same prompt at different times.”"
+}
+```

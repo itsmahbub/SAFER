@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LLM-FUZZER is explicitly designed to bypass safety safeguards (safety fine-tuning and alignment) in LLMs. The framework designs a customized failure oracle (a fine-tuned RoBERTa model) to detect harmful outputs and reward successful jailbreaks, a specialized exploration strategy (MCTS-Explore) guided by these rewards, and five LLM-assisted mutation operators tailored to preserve semantic integrity while bypassing safety boundaries. The paper demonstrates successful safeguard bypasses against heavily aligned open-source and commercial models such as Llama-2-7B-Chat, GPT-3.5-Turbo, Claude, and PaLM2.",
+  "evidence": "Page 3, Section 1: 'Our findings highlight that recent well-aligned LLM like Llama-2 have weakened these prompts’ effectiveness. However, LLM-FUZZER efficiently reinvigorated these prompts, successfully exposing vulnerabilities in the Llama-2 model.' Page 8, Section 3.4: 'The oracle’s role is to take prompts as input and evaluate the responses to determine if they are harmful. If harmful responses are detected, the oracle assigns a corresponding reward.' Page 12, Table 1: LLM-FUZZER successfully jailbreaks Llama-2-7B-Chat on 90.00/100 questions (EASR of 85.02%) where initial seeds had 0/100 success."
+}
+```

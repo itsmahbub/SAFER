@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TACTIC performs untargeted exploration where the search objective aims to maximize prediction deviation and coverage diversity. Specifically, the fitness function guides the search toward maximizing neuron coverage (KMNC or NBC) and metamorphic relation violations defined as the steering angle divergence (|f(x) - f(g(x, s))|), without targeting any specific predefined output value, target steering direction, or specific attack goal.",
+  "evidence": "Page 6, Section 3.2.3 Fitness Function Definition: \"The ability to detect more erroneous behaviours of a style vector is measured by the mean steering angle divergences between the original dataset of driving scenes and the newly synthesised driving scenes with that style vector... F_d(s) = \\frac{1}{|I_o|} \\sum_{x \\in I_o} |f(x) - f(g(x, s))|... Based on the above two effectiveness measures, we design the fitness function for TACTIC as follows: F(s) = w_c * F_c(s) + w_d * norm(F_d(s))\". Also Page 5, Section 3.2.2 Metamorphic Error Analysis: \"Then the MR is defined as |\\theta_o - \\theta_t| < \\epsilon, where the \\epsilon is a user-defined error bound.\""
+}
+```

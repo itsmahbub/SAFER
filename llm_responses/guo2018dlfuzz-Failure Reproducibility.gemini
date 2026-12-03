@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DLFuzz generates adversarial inputs using gradient-based mutations applied directly to the in-memory continuous floating-point representation of inputs (e.g., measuring perturbations with L2 distances as small as 0.0097 to 0.02). The paper does not implement or mention any input format constraint enforcement, such as clipping mutated values to valid input ranges or rounding them to discrete integer pixel values, nor does it evaluate whether the generated adversarial inputs persist after serialization to disk.",
+  "evidence": "Page 4, Section 3.2, Algorithm 1 and text: 'x′ = xs + perturbation //mutated input obtained', 'DLFuzz adopts l2 distance to measure the perturbation with similar computation with [12]. As for the conditions of seed keeping in line 16, DLFuzz limits our desired distance to a relatively small range (less than 0.02) to ensure the imperceptibility.' No clipping, rounding, or serialization checks are described."
+}
+```

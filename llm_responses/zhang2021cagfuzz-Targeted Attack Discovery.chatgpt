@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CAGFuzz uses neuron coverage and image-feature similarity to guide exploration, and detects errors as changes in classification or incorrect predictions. It does not steer generation toward an attacker-chosen target label or another specific safety or security violation.",
+  "evidence": "Section 2.5, p. 4633: an error is defined as an inconsistency between the model outputs for the original and adversarial inputs, expressed as DNN(x) ≠ DNN(x_adv). Section 3.4, p. 4637: 'neuron coverage feedback is used to determine whether the newly generated adversarial examples should be placed in the processing pool for further mutations.' Section 4.2.2, p. 4639: 'If the classification of an adversarial example is incorrect, we consider it as an erroneous behavior of the target DNN.'"
+}
+```

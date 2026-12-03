@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepTest evaluates three standard, undefended DNN models from the Udacity self-driving car challenge (Rambo, Chauffeur, and Epoch). The target models do not incorporate safeguards such as adversarial training, input sanitizers, or adversarial detectors, and the paper does not evaluate or demonstrate bypassing any safeguards.",
+  "evidence": "Page 6, Section 4 (Implementation): 'We evaluate our techniques on three DNN models that won top positions in the Udacity self-driving challenge [15]: Rambo [13] (2nd rank), Chauffeur [8] (3rd rank), and Epoch [10] (6th rank).'"
+}
+```

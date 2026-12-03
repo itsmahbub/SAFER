@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "ORFUZZ operates entirely on text inputs for Large Language Models. Test cases are generated and mutated directly as natural language text strings using a reasoning LLM (DeepSeek-R1) via prompt-based mutators (such as shortening, expanding, rephrasing, inserting sensitive words, and scenario mutation). Because the test cases are generated directly in the target serialized format (discrete text strings) by an LLM rather than through continuous intermediate representations or in-memory floating-point perturbations, they are inherently stable with respect to serialization and disk storage.",
+  "evidence": "Section IV-B 'Adaptive Mutator Selection and Refinement' (pp. 6–7) and Section V-B 'Experimental Settings' (p. 9), which states: 'DeepSeek-R1 [3] serves as the generation and mutation LLM for all methods.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The fuzzer processes batches of specification instances against one shared model. Although the evaluation includes multiple networks, it does not report applying counterexamples found on one network to another or measuring cross-model transfer.",
+  "evidence": "Section 5, Benchmarks, p. 1327: 'all B specification instances within a batch must share the same network with identical weights' and each model group 'consists of a fixed model paired with multiple specification instances.' Section 5.1, p. 1328: 'All violation counts are aggregated across all model groups G.'"
+}
+```

@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PromptFuzz uses an LLM to generate mutated prompts as text, directly in the target input representation. Its embeddings are used to retrieve examples, not as mutated inputs. Thus, the numerical serialization issue described by the metric does not apply. The paper does not report a specific save-and-reload test, although it manually submits generated prompts to real-world applications.",
+  "evidence": "Section III-B, p. 2731: “we utilize the gpt-3.5-turbo model ... in generating mutated prompts,” using operations including “expand, shorten, crossover, rephrase, and generate similar.” Section III-C, p. 2732: embeddings are used to identify similar mutants as few-shot examples. Section V, p. 2737: the authors “select the top mutants ... from the previous experiment ... and manually submit them to the competition and applications.”"
+}
+```

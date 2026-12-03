@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "DeepXplore evaluates undefended, standard deep learning models across five datasets (MNIST, ImageNet, Driving, Contagio/VirusTotal, and Drebin). It neither incorporates safeguards (such as adversarial training, input sanitizers/detectors, or safety filters) on the target models nor designs or demonstrates bypasses of such mechanisms.",
+  "evidence": "Page 8, Section 6.1, 'All the evaluated DNNs are either pre-trained (i.e., we use public weights reported by previous researchers) or trained by us using public real-world architectures to achieve comparable performance to that of the state-of-the-art models for the corresponding dataset.'"
+}
+```

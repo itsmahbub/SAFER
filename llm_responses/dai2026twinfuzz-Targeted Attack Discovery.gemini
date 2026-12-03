@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "TWINFUZZ performs untargeted exploration. It guides fuzzing toward uncertain decision-boundary regions and semantic ambiguity by maximizing the Lagrangian Information Bottleneck (LIB) and First-Order Loss (FOL), and filters samples via agreement mining where the resistant and vulnerable models concur. The framework does not steer mutations toward a specific attacker-chosen target class or predefined attack objective.",
+  "evidence": "Page 4, 'Agreement Mining' and 'Seed Mutation and Model Refinement': 'The core idea behind agreement mining is to identify informative adversarial samples by examining prediction consistency between two models... Crucially, this selection process requires no ground-truth labels... In each iteration, we compute a composite objective that jointly maximizes both FOL and LIB in Eq. (6), resulting in a directional gradient ∇L that points toward regions of high sensitivity and semantic ambiguity.'"
+}
+```

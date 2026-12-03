@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "TensorFuzz enforces input plausibility across fuzzing iterations by constraining perturbations relative to the original seed. Specifically, the mutator can constrain the difference between a mutated element and the original seed from which it descended to an $L_\\infty$ norm ball, ensuring that inputs maintain class semantics and natural plausibility rather than degrading into out-of-domain data.",
+  "evidence": "Section 5 (Details of the TensorFuzz Library, Mutator, page 5): 'The second is to add white noise, but to constrain the difference between the mutated element and the original element from which it is descended to have a user-configurable $L_\\infty$ norm. This type of constrained mutation can be useful if we want to find inputs that satisfy some objective function, but are still plausibly of the same “class” as the original input that was used as a seed.' Also in Section 6 (page 7): 'We then ran the fuzzer with mutations restricted to lie in a radius 0.4 infinity norm ball surrounding the seed images... We restrict to inputs near seed images because these inputs nearly all have unambiguous class semantics. It is less interesting if two versions of the model disagree on out-of-domain garbage data with no true class.'"
+}
+```

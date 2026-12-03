@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "AutoFuzz steers its search toward safety violations, using separate objectives for collisions and out-of-road behavior and learning to select and mutate violation-prone scenarios. These are broad classes of unsafe behavior; the paper does not describe targeting a specific attacker-chosen controller output or crash outcome.",
+  "evidence": "Section 4.1, p. 1863: “We focus on two types of violations: collision and going out-of-road.” Section 4.3.1, p. 1865: “For each traffic violation type, we formulate the fuzzing problem as a constrained multi-objective optimization.” Section 4.3.2, p. 1865: the neural network ranks candidate seeds “based on its confidence of leading to a unique traffic violation.”"
+}
+```

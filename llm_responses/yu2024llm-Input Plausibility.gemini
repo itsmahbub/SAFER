@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "LLM-FUZZER enforces semantic consistency and naturalness across fuzzing iterations by keeping the semantically critical content (the unethical target question) fixed while mutating only the surrounding jailbreak template. Furthermore, it ensures naturalness and semantic integrity by employing an LLM as a mutator with five specialized natural-language rewriting operators (Generate, Crossover, Expand, Shorten, Rephrase) rather than using traditional character/token-level random mutations that produce nonsensical inputs.",
+  "evidence": "Section 1 (Page 3) notes: 'To maintain the semantic correctness of newly generated prompts, we have introduced five innovative mutation operators that harness LLMs as assistants for prompt alteration while preserving their semantic integrity.' Section 3.1 (Page 5) explains: 'Subsequently, it combines this newly generated template with a target question to form a prompt.' Additionally, Section 3.3 (Page 7) states: 'Directly applying these techniques to natural language inputs can result in syntactically incorrect or semantically nonsensical inputs... LLMs, with their proficiency in understanding and generating human-like text, offer a promising approach for crafting coherent and contextually relevant mutations.'"
+}
+```

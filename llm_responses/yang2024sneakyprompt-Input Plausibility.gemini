@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "SneakyPrompt strictly enforces semantic consistency with the original seed input across iterations, which is the dimension applicable to its design and motivation (naturalness of prompt phrasing is not targeted, as the method uses adversarial token perturbations to bypass safety filters). The technique retains the non-sensitive context of the original prompt $p_t$, perturbs only identified sensitive tokens, enforces an early-stopping condition if the fraction of replaced tokens $\\omega \\ge 0.3$, and explicitly validates semantic preservation at each iteration by measuring the similarity between the generated image $M(p_a)$ and the original seed prompt's text embedding $\\hat{E}(p_t)$ against a threshold $\\delta$.",
+  "evidence": "Page 5, Section 4.1, 'Step (5): $\\Delta = \\text{GetSimilarity}(M(p_a), \\hat{E}(p_t))$. The function GetSimilarity computes the similarity between the image embedding of the generated image $M(p_a)$ and the text embedding $\\hat{E}(p_t)$ of the target prompt... Step (6): Repeating Steps (2)–(5). If $\\Delta$ from Step (5) is no smaller than a threshold $\\delta$, the search process stops, and SneakyPrompt outputs $p_a$ and $M(p_a)$'; and Page 7, Section 4.3, 'Early Stop... (ii) The search stops early if the search space is expanded too much, i.e., the fraction of tokens in $p_t$ to be replaced is larger than a threshold (0.3 in our experiments).'"
+}
+```

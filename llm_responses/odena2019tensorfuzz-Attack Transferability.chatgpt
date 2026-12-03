@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not report applying inputs discovered on one model to separate target models to test whether failures transfer. Its comparison of a classifier with its quantized version seeks disagreements during fuzzing; this is a differential test, not a post-hoc transfer evaluation.",
+  "evidence": "Section 6, pp. 7–8, 'TensorFuzz surfaces disagreements between models and their quantized versions': the authors trained a 32-bit MNIST classifier and 'truncated all weights and activations to 16-bits.' They ran the fuzzer 'using the activations of only the 32-bit model as coverage' and found disagreements. Figure 3 describes an input 'classified differently by the 32-bit and 16-bit neural networks.'"
+}
+```

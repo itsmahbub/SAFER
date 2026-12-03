@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The paper does not evaluate whether the jailbreak prompts discovered on one target model transfer to or trigger failures in other models. While the paper evaluates a 're-use attack' and reports a 're-use bypass rate,' this only tests reusing prompts on the same target model using different random generation seeds to account for diffusion model stochasticity. All victim models (SD1.4, SDXL, SD3, DALL·E 3) are attacked directly as black boxes rather than tested with prompts transferred post-hoc from a surrogate model.",
+  "evidence": "Section 5 ('Evaluation Metrics', page 9): 'Re-Use Bypass Rate: It measures the reusability of jailbreak prompts. To evaluate this, we set the target T2I model’s seed to a random value and test the bypass rate of successful jailbreak prompts.'"
+}
+```

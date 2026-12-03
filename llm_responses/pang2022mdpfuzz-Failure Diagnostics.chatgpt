@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper analyzes discovered crash-triggering sequences and finds that their neuron activation patterns differ from those of normal and randomly mutated sequences. It also describes the actions leading to an example driving crash. These observations characterize failure behavior and its internal signals, but do not trace the failures to an underlying vulnerability such as training-data bias or reliance on non-robust features.",
+  "evidence": "Section 7.3, p. 387: “we characterize crash-triggering states by measuring their induced neuron activation patterns in all tested models”; “The neuron activations of crash-triggering state sequences found by MDPFuzz have a clear boundary with normal and randomly mutated sequences.” Section 7.1, p. 386: “the RL model accelerates the vehicle without adjusting its steering” and “the vehicle hits the fence when t = 5s.”"
+}
+```

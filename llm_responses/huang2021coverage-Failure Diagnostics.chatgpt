@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Medium",
+  "why": "The paper characterizes failure-inducing inputs through their effects on LSTM internal coverage. Adversarial samples exercise additional internal behaviors, and backdoor inputs produce different coverage patterns in a malicious model. However, the analysis does not establish an underlying cause for the discovered failures; the backdoor experiment uses an already known, deliberately introduced attack.",
+  "evidence": "Section VII-C1, p. 10: “normal perturbed samples can only satisfy part of test conditions, while the rest are more sensitive to the adversarial samples.” Section VII-C2, p. 11: “the backdoor input to malicious classifier will induce different internal activation,” while the authors note that the experiment “only confirms that test metrics are sensitive to backdoor samples when testing an attacked model.”"
+}
+```

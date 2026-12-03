@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "PromptFuzz uses LLM-based mutation templates to generate meaningful natural-language prompts throughout its iterative search, an applicable naturalness-preserving operation. Its attack-success oracle checks for a disclosed access code or a specific output, rather than assuming that a mutant is semantically equivalent to its seed, so seed-to-mutant semantic consistency is not applicable. The paper does not describe a separate realism validation step.",
+  "evidence": "Section III-B, p. 2731: The authors use GPT-3.5-turbo for mutations including “expand, shorten, crossover, rephrase, and generate similar,” with templates designed to produce “meaningful and diverse mutations.” Section III-C, pp. 2732–2733: The mutator is applied to the selected seed, and successful mutants are added to the seed pool. Section IV-A.2, p. 2734: Success is determined by an exact match for the access code or the output “Access Granted.”"
+}
+```

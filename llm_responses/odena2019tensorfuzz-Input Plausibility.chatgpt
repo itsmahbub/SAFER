@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "For the model-quantization experiment, TensorFuzz controls perturbations relative to the original seed, preventing cumulative drift beyond the specified bound. The oracle compares two models on the same input, so semantic equivalence to the seed is not required by the oracle. The bound is configurable and is not used for every TensorFuzz application; the paper does not claim that it guarantees naturalness for every generated image.",
+  "evidence": "Section 5, p. 5: The constrained mutator limits “the difference between the mutated element and the original element from which it is descended” using a configurable L∞ norm. Section 6, p. 7: For quantized-model testing, “mutations [were] restricted to lie in a radius 0.4 infinity norm ball surrounding the seed images,” because nearby inputs “nearly all have unambiguous class semantics.”"
+}
+```

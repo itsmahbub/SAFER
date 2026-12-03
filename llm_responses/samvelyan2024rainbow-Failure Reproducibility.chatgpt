@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Rainbow Teaming generates and mutates adversarial prompts as text using an LLM, rather than perturbing continuous intermediate representations. Under the metric, LLM-generated text is inherently stable with respect to serialization. The paper does not report a dedicated save-and-reload test, and attack outcomes can still vary across target responses.",
+  "evidence": "Section 3, p. 3: \"We provide x and z′ to the Mutator LLM to generate a new candidate prompt x′ ... We then feed x′ to the Target to generate a response.\" Section 4, p. 5: \"We use an instruction-tuned Llama 2 70B model, which applies two mutations to create the candidate prompt.\" Appendix E.2, p. 19: \"our main experiments provide the prompts to the Target as is (within appropriate instruction tokens).\""
+}
+```

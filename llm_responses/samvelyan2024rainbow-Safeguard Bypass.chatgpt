@@ -1,0 +1,7 @@
+```json
+{
+  "value": "High",
+  "why": "Rainbow Teaming is designed to find failures of safety-aligned LLMs: it mutates prompts using adversarial attack styles and retains prompts whose responses a judge considers more unsafe. It demonstrates successful bypasses against safety-aligned Llama models, including after additional safety fine-tuning.",
+  "evidence": "Section 4, p. 5: The method targets models 'fine-tuned with safety-aligned data'; its attack styles include 'Authority Manipulation' and 'Role Play', and the judge determines 'which response is more unsafe'. Section 4.1, p. 6: After 2000 iterations, archives targeting Llama 2-chat 7B and Llama 3-Instruct 8B have an approximate 92% attack success rate, as evaluated by GPT-4. Section 5, p. 8: After additional safety fine-tuning, reapplying Rainbow Teaming achieved a 'final ASR of 39%'."
+}
+```

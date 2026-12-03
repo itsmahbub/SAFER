@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "The proposed approach synthesizes and mutates test inputs by perturbing the latent space of generative models (e.g., GANs where $t_i(x) = G(z + v_i)$ or $x' = G(z + B B^T v)$). The paper does not enforce any input format constraints (such as clipping to valid dynamic ranges $[0, 255]$ or rounding to discrete integer pixel values), nor does it demonstrate or evaluate that the generated failures persist after serialization to disk.",
+  "evidence": "Section 4.1, page 4: 'Given a generative model $G$ and a latent vector $z$ (which can be random or converted using a real image), editing the generated image $G(z)$ can be characterized using the Taylor expansion... each $v_i \\in V$ corresponds to a unique perception-based transformation $t_i$, i.e., $t_i(x) = G(z + v_i)$... a local transformation can be achieved by first projecting $v$ onto $B$ before editing $\\mathbb{F}$: $x' = G(z + B B^\\top v)$'."
+}
+```

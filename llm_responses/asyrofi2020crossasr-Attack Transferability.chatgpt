@@ -1,0 +1,7 @@
+```json
+{
+  "value": "Low",
+  "why": "CrossASR evaluates generated audio across multiple ASR systems as part of its differential testing oracle. The paper does not report a post-hoc transfer experiment applying failures discovered on one model to separate target models.",
+  "evidence": "Section II-A, p. 642: “The Speech Audio is then fed to the Automatic Speech Recognition (ASR) Engines. These engines consist of m ASRs.” The test selection engine then performs “differential testing by cross-referencing ASRs Transcribed Texts.” Section III-D, p. 645, Table V reports failed-test counts for each TTS and ASR combination, rather than cross-model transfer results."
+}
+```
