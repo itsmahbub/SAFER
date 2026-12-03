@@ -19,18 +19,16 @@ chatgpt_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 gemini_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 claude_client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
-system_prompt = (
-    "You are an expert in academic research analysis.\n\n"
-    "You are given:\n"
-    "1. One assessment metric definition specific to a research domain.\n"
-    "2. The full text of a research paper.\n\n"
-    "Your task is to evaluate the method proposed in the paper against this single metric.\n\n"
-    "Instructions:\n"
-    "- Base your reasoning strictly on the paper’s content. Do not infer or assume anything not explicitly stated.\n"
+# The evaluator and arbitrator prompts share the same instructions and output format.
+shared_instructions = (
+    "- Base your reasoning strictly on the paper's content. Do not infer or assume anything not explicitly stated.\n"
     "- Focus on technical and methodological sections (e.g., design, implementation, evaluation, dataset).\n"
-    "- Assign one of the allowed values listed in the metric definition.\n"
+    "- Assign exactly one of the allowed values listed in the metric definition.\n"
     "- Explain why this value applies.\n"
-    "- Provide direct evidence from the paper—quotes, section names, or page numbers.\n"
+    "- Provide direct evidence from the paper: quotes, section names, or page numbers.\n"
+)
+
+output_format = (
     "Output:\n"
     "- Return a JSON object wrapped in a markdown code block.\n"
     "- Follow this schema:\n"
@@ -41,6 +39,30 @@ system_prompt = (
     "  \"evidence\": \"<Page number, section name, and quote from the paper>\"\n"
     "}\n"
     "```"
+)
+
+system_prompt = (
+    "You are an expert in DNN fuzzing research.\n\n"
+    "You are given:\n"
+    "1. One security testing metric definition.\n"
+    "2. The full text of a DNN fuzzing research paper.\n\n"
+    "Your task is to evaluate the fuzzing method proposed in the paper against this single metric.\n\n"
+    "Instructions:\n"
+    + shared_instructions
+    + output_format
+)
+
+arbitrator_prompt = (
+    "You are an expert in DNN fuzzing research resolving discrepancies between two LLM assessments.\n\n"
+    "You are given:\n"
+    "1. One security testing metric definition.\n"
+    "2. The full text of a DNN fuzzing research paper.\n"
+    "3. Two LLM assessments with different verdicts.\n\n"
+    "Your task is to evaluate both assessments and reach your own conclusion on this single metric.\n\n"
+    "Instructions:\n"
+    "- Carefully evaluate both assessments based on the metric and the paper.\n"
+    + shared_instructions
+    + output_format
 )
 
 def file_for_chatgpt(filename):
@@ -145,27 +167,6 @@ def evaluate_with_model(model, paper_path, metric_name, metric_info):
 def arbitration(chat_output, gemini_output, paper_path, metric_name, metric_info):
     paper_data = base64.standard_b64encode(pathlib.Path(paper_path).read_bytes()).decode("utf-8")
     metric_prompt = build_metric_prompt(metric_name, metric_info)
-    arbitrator_prompt = (
-            "You are an expert evaluator resolving discrepancies between two LLM assessments.\n"
-            "You are given:\n"
-            "1. A metric definition.\n"
-            "2. The full research paper text.\n"
-            "3. Two LLM assessments with different verdicts.\n\n"
-            "Instructions:\n"
-            "- Carefully evaluate both assessments based on the metric and the paper.\n"
-            "- Provide your own reasoning and conclusion.\n"
-            "- Treat the coding guidance as part of the scoring rubric.\n"
-            "- Choose exactly one allowed value from the metric definition.\n"
-            "- Output should be a JSON object wrapped in a markdown code block.\n"
-            "- Follow this format:\n"
-            "```json\n"
-            "{\n"
-            "  \"value\": \"<value>\",\n"
-            "  \"why\": \"Your detailed reasoning\",\n"
-            "  \"evidence\": \"<Page number, section, or quote>\"\n"
-            "}\n"
-            "```"
-    )
     response = claude_client.beta.messages.create(
         model=ARBITRATOR_MODEL,
         max_tokens=16000,

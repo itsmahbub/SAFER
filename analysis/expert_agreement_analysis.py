@@ -31,7 +31,7 @@ for paper in papers:
         entries = [
             {"file": fname,
              "value": datasets[fname][paper]["assessments"][metric]["manual"]["value"],
-             "why":   datasets[fname][paper]["assessments"][metric]["manual"]["why"]}
+             "why":   datasets[fname][paper]["assessments"][metric]["manual"].get("why", "")}
             for fname in filenames
         ]
         total += 1

@@ -3,12 +3,13 @@
         "key": "he2024curiosity",
         "name": "CureFuzz",
         "year": "2024",
-        "citation_count": "19",
+        "citation_count": "29",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
                     "value": "Medium",
-                    "evidence": "Finds 55 faults in the repaired ACAS Xu model without being designed to bypass that protection"
+                    "why": "Finds 55 faults in the repaired ACAS Xu model without being designed to bypass that protection",
+                    "evidence": ""
                 },
                 "chatgpt": {
                     "value": "Medium",
@@ -158,7 +159,7 @@
         "key": "zhou2025understanding",
         "name": "Zhou et al.",
         "year": "2025",
-        "citation_count": "10",
+        "citation_count": "17",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -314,7 +315,7 @@
         "key": "gong2025papillon",
         "name": "PAPILLON",
         "year": "2025",
-        "citation_count": "12",
+        "citation_count": "39",
         "conf/journal": "USENIX Security",
         "assessments": {
             "Safeguard Bypass": {
@@ -469,7 +470,7 @@
         "key": "yuan2023revisiting",
         "name": "NLC",
         "year": "2023",
-        "citation_count": "47",
+        "citation_count": "64",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -625,7 +626,7 @@
         "key": "xie2019deephunter",
         "name": "DeepHunter",
         "year": "2019",
-        "citation_count": "582",
+        "citation_count": "626",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -781,7 +782,7 @@
         "key": "guo2018dlfuzz",
         "name": "DLFuzz",
         "year": "2018",
-        "citation_count": "396",
+        "citation_count": "437",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -938,7 +939,7 @@
         "key": "yu2024llm",
         "name": "LLM-Fuzzer",
         "year": "2024",
-        "citation_count": "101",
+        "citation_count": "178",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1094,7 +1095,7 @@
         "key": "tian2018deeptest",
         "name": "DeepTest",
         "year": "2018",
-        "citation_count": "1955",
+        "citation_count": "2075",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1250,7 +1251,7 @@
         "key": "yuen2023asdf",
         "name": "ASDF",
         "year": "2023",
-        "citation_count": "10",
+        "citation_count": "12",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1406,7 +1407,7 @@
         "key": "odena2019tensorfuzz",
         "name": "TensorFuzz",
         "year": "2019",
-        "citation_count": "468",
+        "citation_count": "501",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1562,7 +1563,7 @@
         "key": "asyrofi2020crossasr",
         "name": "CrossASR",
         "year": "2020",
-        "citation_count": "29",
+        "citation_count": "36",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1718,7 +1719,7 @@
         "key": "asyrofi2021crossasr++",
         "name": "CrossASR++",
         "year": "2021",
-        "citation_count": "27",
+        "citation_count": "30",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -1874,7 +1875,7 @@
         "key": "asyrofi2021can",
         "name": "Asyrofi et al.",
         "year": "2021",
-        "citation_count": "19",
+        "citation_count": "20",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2030,7 +2031,7 @@
         "key": "pei2017deepxplore",
         "name": "DeepXplore",
         "year": "2017",
-        "citation_count": "1991",
+        "citation_count": "2136",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2187,7 +2188,7 @@
         "key": "gao2020fuzz",
         "name": "Sensei",
         "year": "2020",
-        "citation_count": "191",
+        "citation_count": "206",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2343,7 +2344,7 @@
         "key": "you2023regression",
         "name": "DRFuzz",
         "year": "2023",
-        "citation_count": "38",
+        "citation_count": "43",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2499,7 +2500,7 @@
         "key": "zhang2019life",
         "name": "LipFuzzer",
         "year": "2019",
-        "citation_count": "86",
+        "citation_count": "94",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2655,7 +2656,7 @@
         "key": "woodlief2022semantic",
         "name": "semSensFuzz",
         "year": "2022",
-        "citation_count": "23",
+        "citation_count": "26",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2811,7 +2812,7 @@
         "key": "lee2020effective",
         "name": "ADAPT",
         "year": "2020",
-        "citation_count": "91",
+        "citation_count": "100",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -2967,7 +2968,7 @@
         "key": "braiek2019deepevolution",
         "name": "DeepEvolution",
         "year": "2019",
-        "citation_count": "63",
+        "citation_count": "65",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3123,7 +3124,7 @@
         "key": "ma2021hdtest",
         "name": "HDTest",
         "year": "2021",
-        "citation_count": "43",
+        "citation_count": "48",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3279,7 +3280,7 @@
         "key": "du2019deepstellar",
         "name": "DeepStellar",
         "year": "2019",
-        "citation_count": "210",
+        "citation_count": "225",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3435,7 +3436,7 @@
         "key": "huang2021coverage",
         "name": "TESTRNN",
         "year": "2021",
-        "citation_count": "71",
+        "citation_count": "75",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3592,7 +3593,7 @@
         "key": "li2021testing",
         "name": "TACTIC",
         "year": "2021",
-        "citation_count": "64",
+        "citation_count": "69",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3749,7 +3750,7 @@
         "key": "wang2023distxplore",
         "name": "DistXplore",
         "year": "2023",
-        "citation_count": "21",
+        "citation_count": "28",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -3905,7 +3906,7 @@
         "key": "liu2022qatest",
         "name": "QATest",
         "year": "2022",
-        "citation_count": "28",
+        "citation_count": "36",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -4061,7 +4062,7 @@
         "key": "zhang2020towards",
         "name": "KuK",
         "year": "2020",
-        "citation_count": "112",
+        "citation_count": "121",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -4217,7 +4218,7 @@
         "key": "pang2022mdpfuzz",
         "name": "MDPFuzz",
         "year": "2022",
-        "citation_count": "54",
+        "citation_count": "79",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -4375,7 +4376,7 @@
         "year": "2025",
         "conf/journal": "ASE",
         "type": "conference",
-        "citation_count": "1",
+        "citation_count": "7",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -4529,7 +4530,7 @@
         "key": "wang2021robot",
         "name": "RobOT",
         "year": "2021",
-        "citation_count": "103",
+        "citation_count": "118",
         "conf/journal": "ICSE",
         "type": "conference",
         "assessments": {
@@ -4685,7 +4686,7 @@
         "key": "yang2024sneakyprompt",
         "name": "SneakyPrompt",
         "year": "2024",
-        "citation_count": "247",
+        "citation_count": "368",
         "conf/journal": "SP",
         "type": "conference",
         "assessments": {
@@ -4843,7 +4844,7 @@
         "year": "2026",
         "conf/journal": "AAAI",
         "type": "conference",
-        "citation_count": "0",
+        "citation_count": "1",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -4999,7 +5000,7 @@
         "year": "2021",
         "conf/journal": "TSE",
         "type": "journal",
-        "citation_count": "47",
+        "citation_count": "56",
         "assessments": {
             "Safeguard Bypass": {
                 "manual": {
@@ -5153,7 +5154,7 @@
         "key": "yuan2024forest",
         "name": "Yuan et al.",
         "year": "2024",
-        "citation_count": "4",
+        "citation_count": "7",
         "conf/journal": "ISSTA",
         "type": "conference",
         "assessments": {
